@@ -92,7 +92,7 @@ svg{display:block}
   <div class="bar"><input id="q" type="search" placeholder="Search folders, photos, sizes" aria-label="Search"></div>
   <div id="view"><p class="note">Loading the team’s folders…</p></div>
 </main>
-<button id="fab"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New photo</button>
+<button id="fab"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
 <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="fLib" accept="image/*" hidden>
 
@@ -124,7 +124,7 @@ svg{display:block}
 .dot.on{box-shadow:0 0 0 2px #fff}
 .sz{width:34px;height:44px;border-radius:8px;background:#223047;font-weight:700;font-size:13px}
 .sz.on{background:#eef3f9;color:#111}
-#tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#111a26;padding-bottom:env(safe-area-inset-bottom)}
+#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#111a26;padding-bottom:env(safe-area-inset-bottom)}
 #tools button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;color:#a9b5c4}
 #tools button.on{color:var(--green)}
 #tools .ic{width:26px;height:26px}
@@ -152,6 +152,7 @@ svg{display:block}
   <nav id="tools">
     <button data-t="sel"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3l13 8-6 1.5L10 19z"/></svg>Select</button>
     <button data-t="dim"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7v10M21 7v10M4 12h16"/><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>Dimension</button>
+    <button data-t="line"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18L20 6" stroke-width="3"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="6" r="1.5"/></svg>Line</button>
     <button data-t="arrow"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9"/></svg>Arrow</button>
     <button data-t="angle"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16M4 20L15 5"/><path d="M10 20a6 6 0 00-2.4-4.8"/></svg>Angle</button>
     <button data-t="text"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg>Text</button>
@@ -221,7 +222,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=v=>{v=+v;return Number.isFinite(v)?Math.round(v*10)/10:0};
 const g=v=>{v=+v;return Number.isFinite(v)?+v.toFixed(4):0};
-const COLORS=['#ffd60a','#ff3b30','#2fd0ff','#ffffff','#8ce000','#ff8a00'];
+const COLORS=['#ffd60a','#111111','#ff3b30','#2fd0ff','#ffffff','#8ce000','#ff8a00'];
+const isPlan=p=>!!p&&p.kind==='plan';
+const gridCache=new Map();
+function gridURL(w,h){const k=w+'x'+h;if(gridCache.has(k))return gridCache.get(k);const c=Math.round(Math.max(w,h)/64),C=c*4;
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><defs><pattern id='a' width='${c}' height='${c}' patternUnits='userSpaceOnUse'><path d='M${c} 0H0V${c}' fill='none' stroke='#dde6f0' stroke-width='1.2'/></pattern><pattern id='b' width='${C}' height='${C}' patternUnits='userSpaceOnUse'><rect width='${C}' height='${C}' fill='url(#a)'/><path d='M${C} 0H0V${C}' fill='none' stroke='#b8c9dc' stroke-width='2'/></pattern></defs><rect width='100%' height='100%' fill='#fff'/><rect width='100%' height='100%' fill='url(#b)'/></svg>`;
+ const u='data:image/svg+xml,'+encodeURIComponent(svg);gridCache.set(k,u);return u}
 const FR=['1/16','1/8','3/16','1/4','5/16','3/8','7/16','1/2','9/16','5/8','11/16','3/4','13/16','7/8','15/16'];
 const SZ=[.7,1,1.5];
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
@@ -232,6 +238,7 @@ const IC={
  trash:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
  cam:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  pic:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+ plan:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h7v8M14 4v6h7"/></svg>',
  folder:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H9l2 2.5h8.5A1.5 1.5 0 0121 9v9.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/></svg>',
  fplus:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H9l2 2.5h8.5A1.5 1.5 0 0121 9v9.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/><path d="M12 11v6M9 14h6"/></svg>',
  back:'<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -259,9 +266,10 @@ const sv=$('#sv'),ptrs=new Map();
 const banner=t=>{const b=$('#banner');b.textContent=t||'';b.hidden=!t};
 const byId=id=>photos.find(p=>p.id===id);
 const okImg=u=>typeof u==='string'&&u.startsWith('data:image/')?u:'';
-const src=p=>okImg(p.thumb);
+const src=p=>isPlan(p)?gridURL(+p.w||1600,+p.h||1200):okImg(p.thumb);
 const imgCache=new Map();
 async function fullImg(p){
+ if(isPlan(p))return src(p);
  if(imgCache.has(p.id))return imgCache.get(p.id);
  try{const s=await FS.getDoc(FS.doc(fdb,COL.images,p.id));const d=s.exists()?okImg(s.data().data):'';if(d){imgCache.set(p.id,d);return d}}catch(e){}
  return src(p);
@@ -330,11 +338,17 @@ const fmtDeg=d=>(Math.round(d*10)/10)+'°';
 function itemsSvg(list,w,h){const u=Math.max(+w||1,+h||1)/500;return Array.isArray(list)?list.map(it=>{try{return itemSvg(it,u)}catch(e){return''}}).join(''):''}
 function itemSvg(it,u){
  if(!it||typeof it!=='object')return'';
- const c=COLORS.includes(it.c)?it.c:COLORS[0],K=SZ[it.sz]??1,sw=1.5*u*K,hw=sw+1.6*u,fs=16*u*K;
- const line=d=>`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="${g(hw)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${g(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
- const fill=d=>`<path d="${d}" fill="${c}" stroke="#000" stroke-opacity=".45" stroke-width="${g(u*.9)}" stroke-linejoin="round" paint-order="stroke"/>`;
- const txt=(x,y,s,rot,size)=>`<text x="${f(x)}" y="${f(y)}"${rot?` transform="rotate(${f(rot)} ${f(x)} ${f(y)})"`:''} font-size="${g(size)}" fill="${c}" stroke="#000" stroke-opacity=".65" stroke-width="${g(size*.22)}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="700">${esc(s)}</text>`;
+ const c=COLORS.includes(it.c)?it.c:COLORS[0],K=SZ[it.sz]??1,sw=(it.t==='line'?3:1.5)*u*K,hw=sw+1.6*u,fs=16*u*K,hl=c==='#111111'?'#fff':'#000';
+ const line=d=>`<path d="${d}" fill="none" stroke="${hl}" stroke-opacity=".45" stroke-width="${g(hw)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${g(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const fill=d=>`<path d="${d}" fill="${c}" stroke="${hl}" stroke-opacity=".45" stroke-width="${g(u*.9)}" stroke-linejoin="round" paint-order="stroke"/>`;
+ const txt=(x,y,s,rot,size)=>`<text x="${f(x)}" y="${f(y)}"${rot?` transform="rotate(${f(rot)} ${f(x)} ${f(y)})"`:''} font-size="${g(size)}" fill="${c}" stroke="${hl}" stroke-opacity=".75" stroke-width="${g(size*.22)}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="700">${esc(s)}</text>`;
  const P=(x,y)=>`${f(x)} ${f(y)}`;
+ if(it.t==='line'){
+  const x1=+it.x1||0,y1=+it.y1||0,x2=+it.x2||0,y2=+it.y2||0,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L,lab=String(it.label||'').slice(0,40);
+  let out=line(`M${P(x1,y1)}L${P(x2,y2)}`);
+  if(lab){let rot=Math.atan2(dy,dx)*180/Math.PI;if(rot>90)rot-=180;if(rot<=-90)rot+=180;const s=py>0?-1:1,o=fs*.8+sw;out+=txt((x1+x2)/2+px*s*o,(y1+y2)/2+py*s*o,lab,rot,fs)}
+  return out;
+ }
  if(it.t==='dim'||it.t==='arrow'){
   const x1=+it.x1||0,y1=+it.y1||0,x2=+it.x2||0,y2=+it.y2||0,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux;
   const ah=Math.min(7*u*K,L*.35),aw=ah*.45;
@@ -393,7 +407,7 @@ function renderGallery(){
   const list=(groups.get(id)||[]).filter(p=>!q||matches(p,q));
   v.innerHTML=`<div class="fhd"><button class="back" data-go="home">${IC.back}All folders</button></div>
   <div class="ftl">${IC.folder}<h2>${esc(id?folderName(id):'Unfiled')}<small>${plural((groups.get(id)||[]).length,'photo')}</small></h2>${id?`<button class="ib2" id="fMenu" aria-label="Folder options">${IC.more}</button>`:''}</div>
-  ${list.length?`<div class="grid">${list.map(p=>card(p,false)).join('')}</div>`:q?'<p class="note">No photos in this folder match the search.</p>':id?`<div class="note">${IC.cam}<h3>No photos here yet</h3><p>Tap <b>New photo</b> — it will be saved in this folder.</p></div>`:'<p class="note">No unfiled photos.</p>'}${!id&&list.length?'<p class="tip">New photos always go into a folder. Move these into the right folder with the ⋯ button on each photo.</p>':''}`;
+  ${list.length?`<div class="grid">${list.map(p=>card(p,false)).join('')}</div>`:q?'<p class="note">No photos in this folder match the search.</p>':id?`<div class="note">${IC.cam}<h3>No photos here yet</h3><p>Tap <b>New</b> to add a photo or draw a plan — it will be saved in this folder.</p></div>`:'<p class="note">No unfiled photos.</p>'}${!id&&list.length?'<p class="tip">New photos always go into a folder. Move these into the right folder with the ⋯ button on each photo.</p>':''}`;
  }else if(q){
   const fl=folders.filter(x=>String(x.name||'').toLowerCase().includes(q)),pl=photos.filter(p=>matches(p,q));
   v.innerHTML=`${fl.length?`<div class="sec"><h2>Folders</h2></div><div class="grid">${fl.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}</div>`:''}
@@ -472,11 +486,24 @@ function onData(){
 
 /* ---------- new photo ---------- */
 $('#fab').addEventListener('click',()=>{
- sheet(`<div class="shh"><h3>New photo</h3><button class="x" data-close>Cancel</button></div><div class="srow" style="margin-top:4px"><button class="btn big pri" id="nCam">${IC.cam}Take photo</button><button class="btn big" id="nLib">${IC.pic}From gallery</button></div><p class="tip">If <b>Take photo</b> opens your gallery instead of the camera, open this page in Chrome (Android) or Safari (iPhone) rather than inside another app.</p>`,r=>{
+ sheet(`<div class="shh"><h3>Add to this folder</h3><button class="x" data-close>Cancel</button></div><div class="srow" style="margin-top:4px"><button class="btn big pri" id="nCam">${IC.cam}Take photo</button><button class="btn big" id="nLib">${IC.pic}From gallery</button></div><div class="srow"><button class="btn big" id="nPlan">${IC.plan}Draw a plan</button></div><p class="tip">If <b>Take photo</b> opens your gallery instead of the camera, open this page in Chrome (Android) or Safari (iPhone) rather than inside another app.</p>`,r=>{
   r.querySelector('#nCam').onclick=()=>$('#fCam').click();
   r.querySelector('#nLib').onclick=()=>$('#fLib').click();
+  r.querySelector('#nPlan').onclick=()=>planSheet();
  });
 });
+function planSheet(){
+ const pre=curFolder&&curFolder!=='unfiled'?curFolder:'';
+ sheet(`<div class="shh"><h3>New plan</h3><button class="x" data-close>Cancel</button></div><p class="tip" style="margin-top:0">A blank grid sheet. Draw walls with <b>Line</b> and add sizes with <b>Dimension</b>.</p><label>Title<input type="text" id="pt" maxlength="80"></label><label>Folder${folderSelect('pf',pre)}</label><label>Sheet</label><div class="seg" id="po"><button data-o="l" class="on">Landscape</button><button data-o="p">Portrait</button><button data-o="s">Square</button></div><div class="srow"><button class="btn pri" id="pok">Create plan</button></div>`,r=>{
+  r.querySelector('#pt').value='Plan '+new Date().toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});wireFolderSelect(r,'pf');
+  let o='l';r.querySelector('#po').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;o=b.dataset.o;r.querySelectorAll('#po button').forEach(x=>x.classList.toggle('on',x===b))};
+  r.querySelector('#pok').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;
+   try{const fid=await readFolderSelect(r,'pf'),[w,h]=o==='p'?[1200,1600]:o==='s'?[1400,1400]:[1600,1200],id=uid(),now=Date.now();
+    pendingOpen=id;await put('photos',id,{kind:'plan',title:r.querySelector('#pt').value.trim()||'Plan',folder:fid,project:'',w,h,items:[],notes:'',locked:false,createdBy:me,createdDevice:deviceId,createdAt:now,updatedAt:now,updatedBy:me});
+    closeSheet();location.hash='photo-'+id}
+   catch(e){b.disabled=false;toast(folderErr(e))}};
+ });
+}
 async function processImage(file){
  const url=URL.createObjectURL(file);
  try{const img=new Image();img.src=url;await img.decode();const iw=img.naturalWidth,ih=img.naturalHeight;
@@ -525,8 +552,9 @@ function openEd(id){
  const p=byId(id);if(!p)return;pendingOpen=null;if(cur===id)return;if(cur)flush();
  cur=id;meta=p;W=+p.w||1000;H=+p.h||1000;items=Array.isArray(p.items)?JSON.parse(JSON.stringify(p.items)):[];
  hist=[JSON.stringify(items)];hi=0;sel=null;draft=null;tool='sel';dirty=false;
+ if(isPlan(p)){if(color==='#ffd60a'||color==='#ffffff')color='#111111'}else if(color==='#111111')color=COLORS.includes(ls.get('am-color'))&&ls.get('am-color')!=='#111111'?ls.get('am-color'):COLORS[0];
  const im=$('#pimg');im.setAttribute('href',src(p));fullImg(p).then(u=>{if(cur===id&&u)im.setAttribute('href',u)});im.setAttribute('width',W);im.setAttribute('height',H);
- $('#etitle').textContent=p.title||'Photo';setStat('');$('#ed').classList.add('on');document.body.classList.add('noscroll');
+ $('#etitle').textContent=p.title||(isPlan(p)?'Plan':'Photo');setStat('');$('#ed').classList.add('on');document.body.classList.add('noscroll');
  setLocked(!!p.locked);updUndo();setTool('sel',true);
  requestAnimationFrame(()=>{fit();render();ctx()});
 }
@@ -562,7 +590,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 function render(){$('#its').innerHTML=itemsSvg(draft?items.concat([draft]):items,W,H);hud()}
 function handles(it){
  if(!it)return[];
- if(it.t==='dim'||it.t==='arrow')return[{k:['x1','y1'],x:+it.x1,y:+it.y1},{k:['x2','y2'],x:+it.x2,y:+it.y2}];
+ if(it.t==='dim'||it.t==='arrow'||it.t==='line')return[{k:['x1','y1'],x:+it.x1,y:+it.y1},{k:['x2','y2'],x:+it.x2,y:+it.y2}];
  if(it.t==='angle')return[{k:['x','y'],x:+it.x,y:+it.y},{k:['ax','ay'],x:+it.ax,y:+it.ay},{k:['bx','by'],x:+it.bx,y:+it.by}];
  return[];
 }
@@ -584,7 +612,7 @@ function dSeg(p,ax,ay,bx,by){ax=+ax;ay=+ay;bx=+bx;by=+by;const dx=bx-ax,dy=by-ay
 function hitTest(p,tol){
  const u=Math.max(W,H)/500;
  for(let i=items.length-1;i>=0;i--){const it=items[i];let hit=false;
-  if(it.t==='dim'||it.t==='arrow')hit=dSeg(p,it.x1,it.y1,it.x2,it.y2)<tol;
+  if(it.t==='dim'||it.t==='arrow'||it.t==='line')hit=dSeg(p,it.x1,it.y1,it.x2,it.y2)<tol;
   else if(it.t==='angle')hit=dSeg(p,it.x,it.y,it.ax,it.ay)<tol||dSeg(p,it.x,it.y,it.bx,it.by)<tol;
   else if(it.t==='text'){const b=bbox(it,u);hit=p.x>b.x-tol&&p.x<b.x+b.w+tol&&p.y>b.y-tol&&p.y<b.y+b.h+tol}
   else if(it.t==='pen'&&it.pts)for(let j=1;j<it.pts.length&&!hit;j++)hit=dSeg(p,it.pts[j-1][0],it.pts[j-1][1],it.pts[j][0],it.pts[j][1])<tol;
@@ -592,15 +620,27 @@ function hitTest(p,tol){
  return null;
 }
 function mk(t,p){const b={id:uid(),t,c:color,sz:size};
- if(t==='dim'||t==='arrow')Object.assign(b,{x1:p.x,y1:p.y,x2:p.x,y2:p.y,label:''});
+ if(t==='dim'||t==='arrow'||t==='line'){const q=snapEnd(p,null);Object.assign(b,{x1:q.x,y1:q.y,x2:q.x,y2:q.y,label:''})}
  else if(t==='angle')Object.assign(b,{x:p.x,y:p.y,ax:p.x,ay:p.y,bx:p.x,by:p.y,label:''});
  else if(t==='pen')b.pts=[[p.x,p.y]];
  else if(t==='text')Object.assign(b,{x:p.x,y:p.y,text:''});
  return b;}
 function grow(d,p,s){
- if(d.t==='dim'||d.t==='arrow'){d.x2=p.x;d.y2=p.y}
+ if(d.t==='dim'||d.t==='arrow'||d.t==='line'){const q=snapSeg(d.x1,d.y1,p,d.id);d.x2=q.x;d.y2=q.y}
  else if(d.t==='angle'){d.ax=p.x;d.ay=p.y;d.bx=d.x-(p.y-d.y);d.by=d.y+(p.x-d.x)}
  else if(d.t==='pen'){const l=d.pts[d.pts.length-1];if(Math.hypot(p.x-l[0],p.y-l[1])>2.5/s)d.pts.push([p.x,p.y])}
+}
+/* plan snapping: ends join other line ends, and lines lock to 0/90 degrees */
+function snapEnd(p,skip){
+ if(!isPlan(meta))return p;const tol=16/scale();let best=null,bd=tol;
+ for(const it of items){if(it.id===skip||!('x1' in it))continue;for(const[x,y]of[[it.x1,it.y1],[it.x2,it.y2]]){const d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;best={x:+x,y:+y,snap:1}}}}
+ return best||p;
+}
+function snapSeg(ax,ay,p,skip){
+ if(!isPlan(meta))return p;const e=snapEnd(p,skip);if(e.snap)return e;
+ const dx=p.x-ax,dy=p.y-ay,a=Math.atan2(dy,dx),q=Math.round(a/(Math.PI/2))*(Math.PI/2);
+ if(Math.abs(a-q)<8*Math.PI/180){const L=dx*Math.cos(q)+dy*Math.sin(q);return{x:ax+L*Math.cos(q),y:ay+L*Math.sin(q)}}
+ return p;
 }
 const KEYS=['x1','y1','x2','y2','x','y','ax','ay','bx','by'];
 function moveIt(it,o,dx,dy){for(const k of KEYS)if(k in o)it[k]=o[k]+(k.includes('y')?dy:dx);if(o.pts)it.pts=o.pts.map(p=>[p[0]+dx,p[1]+dy])}
@@ -644,7 +684,7 @@ sv.addEventListener('pointermove',e=>{
  if(!gest.moved&&gest.t!=='new')return;
  const p=toImg(e);
  if(gest.t==='pan'){const s=scale();vb.x=gest.vx-(e.clientX-gest.sx)/s;vb.y=gest.vy-(e.clientY-gest.sy)/s;applyVB()}
- else if(gest.t==='h'){const it=getSel();if(!it)return;const x=p.x+gest.dx,y=p.y+gest.dy;it[gest.k[0]]=x;it[gest.k[1]]=y;render();loupe({x,y},e)}
+ else if(gest.t==='h'){const it=getSel();if(!it)return;let q={x:p.x+gest.dx,y:p.y+gest.dy};if('x1' in it){const o=gest.k[0]==='x1'?[it.x2,it.y2]:[it.x1,it.y1];q=snapSeg(+o[0],+o[1],q,it.id)}const x=q.x,y=q.y;it[gest.k[0]]=x;it[gest.k[1]]=y;render();loupe({x,y},e)}
  else if(gest.t==='mv'){const it=getSel();if(it){moveIt(it,gest.o,p.x-gest.s.x,p.y-gest.s.y);render()}}
  else if(gest.t==='new'&&draft){grow(draft,p,scale());render();loupe(p,e)}
 });
@@ -658,7 +698,7 @@ function up(e){
  else if(G.t==='tap'){if(!G.moved)textSheet(mk('text',G.p),true)}
  else if(G.t==='new'){const d=draft;draft=null;
   if(!d||tooSmall(d,scale())){render();toast(tool==='pen'?'Draw with one finger':'Press and drag to draw');return}
-  roundIt(d);items.push(d);sel=d.id;commit();render();ctx();
+  roundIt(d);items.push(d);sel=d.t==='line'?null:d.id;commit();render();ctx();
   if(d.t==='dim')measureSheet(d);
  }
 }
@@ -667,14 +707,14 @@ sv.addEventListener('wheel',e=>{if(!cur)return;e.preventDefault();const r=sv.get
 $('#fitb').onclick=fit;
 
 /* ---------- tools & context bar ---------- */
-const HINT={sel:'Tap a mark to select it · drag to move · pinch to zoom',dim:'Press and drag across the part to dimension it',arrow:'Press and drag to draw an arrow',angle:'Drag along one edge, then move the third handle onto the other edge',text:'Tap where the note should go',pen:'Draw freehand with one finger'};
+const HINT={line:'Drag to draw a line or wall — on plans it locks straight and joins other lines',sel:'Tap a mark to select it · drag to move · pinch to zoom',dim:'Press and drag across the part to dimension it',arrow:'Press and drag to draw an arrow',angle:'Drag along one edge, then move the third handle onto the other edge',text:'Tap where the note should go',pen:'Draw freehand with one finger'};
 let hintT=0;
 function setTool(t,quiet){tool=t;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(!quiet){const h=$('#hint');h.textContent=HINT[t];h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),3200)}}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;setTool(tool===t&&t!=='sel'?'sel':t)});
 function ctx(){
  const it=locked?null:getSel(),el=$('#ctx');
  if(!it){el.hidden=true;el.innerHTML='';return}
- el.hidden=false;const lab={dim:'Size',text:'Edit',angle:'Label'}[it.t];
+ el.hidden=false;const lab={dim:'Size',line:'Size',text:'Edit',angle:'Label'}[it.t];
  el.innerHTML=`${lab?`<button class="cb" data-a="edit">${IC.edit}<span>${lab}</span></button>`:''}<span class="dots">${COLORS.map(c=>`<button class="dot${c===it.c?' on':''}" data-a="c" data-v="${c}" style="--c:${c}" aria-label="Colour ${c}"></button>`).join('')}</span><span class="szs">${['S','M','L'].map((l,i)=>`<button class="sz${(it.sz??1)===i?' on':''}" data-a="sz" data-v="${i}" aria-label="Size ${l}">${l}</button>`).join('')}</span><button class="cb del" data-a="del">${IC.trash}<span>Delete</span></button>`;
 }
 function delSel(){if(!sel)return;items=items.filter(i=>i.id!==sel);sel=null;commit();render();ctx()}
@@ -683,7 +723,7 @@ $('#ctx').addEventListener('click',e=>{
  if(a==='del')delSel();
  else if(a==='c'){it.c=b.dataset.v;color=it.c;ls.set('am-color',color);commit();render();ctx()}
  else if(a==='sz'){it.sz=+b.dataset.v;size=it.sz;ls.set('am-size',size);commit();render();ctx()}
- else if(a==='edit'){if(it.t==='dim')measureSheet(it);else if(it.t==='text')textSheet(it,false);else if(it.t==='angle')angleSheet(it)}
+ else if(a==='edit'){if(it.t==='dim'||it.t==='line')measureSheet(it);else if(it.t==='text')textSheet(it,false);else if(it.t==='angle')angleSheet(it)}
 });
 addEventListener('keydown',e=>{
  if(!cur||$('#shw').classList.contains('on')||$('#xv').classList.contains('on'))return;
@@ -753,7 +793,7 @@ function angleSheet(it){
 /* ---------- details, copy, export ---------- */
 function measText(){
  const fnm=folderName(folderOf(meta)),out=[`${meta.title||'Photo'}${fnm?' — '+fnm:''}`];let n=0;
- items.forEach(it=>{if(it.t==='dim'&&it.label)out.push(`${++n}. ${it.label}`);else if(it.t==='angle')out.push(`Angle: ${it.label||fmtDeg(angDeg(it).deg)}`);else if(it.t==='text'&&it.text)out.push(`Note: ${String(it.text).replace(/\n/g,' ')}`)});
+ items.forEach(it=>{if((it.t==='dim'||it.t==='line')&&it.label)out.push(`${++n}. ${it.label}`);else if(it.t==='angle')out.push(`Angle: ${it.label||fmtDeg(angDeg(it).deg)}`);else if(it.t==='text'&&it.text)out.push(`Note: ${String(it.text).replace(/\n/g,' ')}`)});
  if(meta.notes)out.push('',String(meta.notes));return out.join('\n');
 }
 async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){sheet(`<div class="shh"><h3>Copy this text</h3><button class="x" data-close>Close</button></div><textarea id="ct" readonly style="min-height:200px"></textarea>`,r=>{const c=r.querySelector('#ct');c.value=t;c.select()})}}
