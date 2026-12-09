@@ -323,6 +323,7 @@ const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set
 
 /* ---------- storage: Firebase project arcwood-apps ---------- */
 const FB_CFG={apiKey:"AIzaSyA_9_dL9OrFjJOvDaSJ3p3Wr_iiHUPLuBI",authDomain:"arcwood-apps.firebaseapp.com",projectId:"arcwood-apps",storageBucket:"arcwood-apps.firebasestorage.app",messagingSenderId:"772248471002",appId:"1:772248471002:web:e6b56be27a393f5ce2ace3"};
+const RECAPTCHA_KEY='6LfqxUMuAAAAAJlc7hmQU5stjeqKdnzgiU4eenV4';
 const TEAM_EMAIL='team@arcwoodmillwork.com',ADMIN_EMAIL='payam.arcwood@gmail.com',FBU='https://www.gstatic.com/firebasejs/12.0.0/';
 const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media'};
 let fbApp=null,FS=null,FA=null,fdb=null,fauth=null,me=ls.get('am-name',''),mode='loading',unsubs=[];
@@ -401,7 +402,7 @@ $('#who').addEventListener('click',()=>nameSheet(false));
 (async()=>{
  try{
   const[A,Au,F]=await Promise.all([import(FBU+'firebase-app.js'),import(FBU+'firebase-auth.js'),import(FBU+'firebase-firestore.js')]);
-  FA=Au;FS=F;const app=A.initializeApp(FB_CFG);fbApp=app;fauth=Au.getAuth(app);
+  FA=Au;FS=F;const app=A.initializeApp(FB_CFG);fbApp=app;acReady=!RECAPTCHA_KEY?Promise.resolve():import(FBU+'firebase-app-check.js').then(C=>C.initializeAppCheck(app,{provider:new C.ReCaptchaV3Provider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})).catch(e=>console.warn('App Check',e));fauth=Au.getAuth(app);
   try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.getFirestore(app)}
   Au.onAuthStateChanged(fauth,u=>{
    if(u){showLogin(false);$('#who').hidden=false;$('#who').textContent=(me||'Your name')+(isAdmin()?' · Admin':'');startData();renderGallery();if(!me)nameSheet(true)}
@@ -652,8 +653,8 @@ function rfolderMenu(fo){
 async function removeReport(r){for(const m of rMedia(r))await del('rmedia',m.id).catch(()=>{});await del('reports',r.id)}
 
 /* ---------- AI: dictation, voice-note text, translation ---------- */
-let aiMod=null;
-async function ai(){if(aiMod)return aiMod;const M=await import(FBU+'firebase-ai.js');aiMod={M,a:M.getAI(fbApp,{backend:new M.GoogleAIBackend()})};return aiMod}
+let aiMod=null,acReady=Promise.resolve();
+async function ai(){if(aiMod)return aiMod;await acReady;const M=await import(FBU+'firebase-ai.js');aiMod={M,a:M.getAI(fbApp,{backend:new M.GoogleAIBackend()})};return aiMod}
 const AI_MODELS=['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash'];
 async function gen(parts){
  const{M,a}=await ai();let last;
