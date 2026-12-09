@@ -402,7 +402,7 @@ $('#who').addEventListener('click',()=>nameSheet(false));
 (async()=>{
  try{
   const[A,Au,F]=await Promise.all([import(FBU+'firebase-app.js'),import(FBU+'firebase-auth.js'),import(FBU+'firebase-firestore.js')]);
-  FA=Au;FS=F;const app=A.initializeApp(FB_CFG);fbApp=app;acReady=!RECAPTCHA_KEY?Promise.resolve():import(FBU+'firebase-app-check.js').then(C=>C.initializeAppCheck(app,{provider:new C.ReCaptchaV3Provider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})).catch(e=>console.warn('App Check',e));fauth=Au.getAuth(app);
+  FA=Au;FS=F;const app=A.initializeApp(FB_CFG);fbApp=app;acReady=!RECAPTCHA_KEY?Promise.resolve():import(FBU+'firebase-app-check.js').then(C=>C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})).catch(e=>console.warn('App Check',e));fauth=Au.getAuth(app);
   try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.getFirestore(app)}
   Au.onAuthStateChanged(fauth,u=>{
    if(u){showLogin(false);$('#who').hidden=false;$('#who').textContent=(me||'Your name')+(isAdmin()?' · Admin':'');startData();renderGallery();if(!me)nameSheet(true)}
