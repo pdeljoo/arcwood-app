@@ -42,6 +42,9 @@ svg{display:block}
 .hd .app{border-left:2px solid #dfe5ee;padding-left:16px}
 .hd .app b{display:block;white-space:nowrap;font:700 26px/1 'Barlow Condensed',sans-serif;color:var(--navy)}
 .hd .app small{color:#5f6875;font-size:13px}
+.hlogo{display:block;flex:none}
+.homeb{margin-left:auto;width:40px;height:36px;border-radius:18px;background:#e8eef7;color:#185095;display:grid;place-items:center;flex:none}.homeb .ic{width:20px;height:20px}
+.homeb:not([hidden])+.whob{margin-left:6px}
 .whob{margin-left:auto;height:36px;padding:0 12px;border-radius:18px;background:#e8eef7;color:#185095;font-weight:600;font-size:13px;max-width:30vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 .homeg{display:grid;gap:14px;margin-top:6px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:16px;padding:22px 20px;min-height:132px}
@@ -126,14 +129,15 @@ svg{display:block}
 #fab .ic{stroke-width:2.4}
 </style>
 <header class="hd"><div class="hin">
-  <img src="logo.png" alt="Arcwood Millwork Inc">
+  <a href="#home" class="hlogo" aria-label="Home"><img src="logo.png" alt="Arcwood Millwork Inc"></a>
   <div class="app"><b>Measure</b><small>Site photos with dimensions, shared with the shop</small></div>
+  <a href="#home" id="homeB" class="homeb" aria-label="Home" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></a>
   <button id="who" class="whob" hidden></button>
 </div></header>
 <div id="banner" hidden></div>
 <main class="band">
-  <div class="bar"><input id="q" type="search" placeholder="Search folders, photos, sizes" aria-label="Search"></div>
-  <div id="view"><p class="note">Loading the team’s folders…</p></div>
+  <div class="bar"><input id="q" type="search" placeholder="Search projects, photos, sizes" aria-label="Search"></div>
+  <div id="view"><p class="note">Loading…</p></div>
 </main>
 <button id="fab"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
 <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
@@ -145,6 +149,7 @@ svg{display:block}
 .top{display:flex;align-items:center;gap:2px;padding:6px 6px;padding-top:calc(6px + env(safe-area-inset-top));background:#111a26;border-bottom:2px solid var(--navy)}
 .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;flex:none}
 .ib:disabled{opacity:.3}
+@media(max-width:430px){#ed .ib{width:38px}#ed .top{gap:0;padding-inline:2px}}
 .ib.on{color:var(--green)}
 .ttl{flex:1;display:flex;flex-direction:column;line-height:1.2;padding:0 4px;overflow:hidden}
 .ttl b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -181,7 +186,7 @@ svg{display:block}
 </style>
 <section id="ed" aria-label="Photo editor">
   <div class="top">
-    <button class="ib" id="eBack" aria-label="Back to photos"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib" id="eBack" aria-label="Back to photos"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="eHome" aria-label="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></button>
     <div class="ttl"><b id="etitle">Photo</b><small id="estat"></small></div>
     <button class="ib" id="eUndo" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
     <button class="ib" id="eRedo" aria-label="Redo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
@@ -263,7 +268,7 @@ svg{display:block}
   <p id="xhint"></p>
   <div class="srow"><button class="btn" id="xClose">Close</button><button class="btn" id="xCopy">Copy sizes</button><button class="btn pri" id="xSave">Share / Save</button></div>
 </div>
-<section id="rep" aria-label="Daily report"><div class="top"><button class="ib" id="rBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl"><b id="rTitle">Report</b><small id="rSub"></small></div><button class="rsave" id="rSave">Save</button></div><div class="rbody" id="rBody"></div></section>
+<section id="rep" aria-label="Daily report"><div class="top"><button class="ib" id="rBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="rHome" aria-label="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></button><div class="ttl"><b id="rTitle">Report</b><small id="rSub"></small></div><button class="rsave" id="rSave">Save</button></div><div class="rbody" id="rBody"></div></section>
 <div id="lb" role="dialog" aria-label="Photo"><img id="lbImg" alt="Report photo"></div>
 <input type="file" id="rCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="rLib" accept="image/*" multiple hidden>
@@ -370,7 +375,7 @@ $('#lf').addEventListener('submit',async e=>{
  b.disabled=false;b.textContent='Sign in';
 });
 function nameSheet(first){
- sheet(`<div class="shh"><h3>${first?'Welcome':'Your name'}</h3>${first?'':'<button class="x" data-close>Cancel</button>'}</div><p class="tip" style="margin-top:0">Your name goes on the photos you add, so the team knows who took them.</p><label>Your name<input type="text" id="nm" maxlength="40" placeholder="e.g. Payam"></label><div class="srow"><button class="btn pri" id="nmok">Save</button></div>${first?'':'<div class="srow"><button class="btn warn" id="so">Sign out of this phone</button></div>'+(isAdmin()?'<p class="tip">This phone is signed in as admin: you can delete any photo or folder. Sign out to go back to the team login.</p>':'<div class="adm"><h4>Admin sign-in</h4><p class="tip" style="margin:0 0 6px">Only for the admin. Typing “Admin” as your name doesn’t make you admin.</p><div style="display:flex;gap:6px"><input type="password" id="apw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Admin password" aria-label="Admin password"><button class="btn" id="ashow" style="flex:none;width:72px;height:46px;margin-top:4px">Show</button></div><p id="aerr" class="tip" style="color:#e5533f"></p><div class="srow"><button class="btn" id="adm">Sign in as admin</button></div></div>')}`,r=>{
+ sheet(`<div class="shh"><h3>${first?'Welcome':'Your name'}</h3>${first?'':'<button class="x" data-close>Cancel</button>'}</div><p class="tip" style="margin-top:0">Your name goes on the photos you add, so the team knows who took them.</p><label>Your name<input type="text" id="nm" maxlength="40" placeholder="e.g. Payam"></label><div class="srow"><button class="btn pri" id="nmok">Save</button></div>${first?'':'<div class="srow"><button class="btn warn" id="so">Sign out of this phone</button></div>'+(isAdmin()?'<p class="tip">This phone is signed in as admin: you can delete any photo, report or project. Sign out to go back to the team login.</p>':'<div class="adm"><h4>Admin sign-in</h4><p class="tip" style="margin:0 0 6px">Only for the admin. Typing “Admin” as your name doesn’t make you admin.</p><div style="display:flex;gap:6px"><input type="password" id="apw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Admin password" aria-label="Admin password"><button class="btn" id="ashow" style="flex:none;width:72px;height:46px;margin-top:4px">Show</button></div><p id="aerr" class="tip" style="color:#e5533f"></p><div class="srow"><button class="btn" id="adm">Sign in as admin</button></div></div>')}`,r=>{
   const i=r.querySelector('#nm');i.value=me;setTimeout(()=>i.focus(),80);
   const go=()=>{const v=i.value.trim().slice(0,40);if(!v){i.focus();return}me=v;ls.set('am-name',v);$('#who').textContent=v+(isAdmin()?' · Admin':'');closeSheet()};
   r.querySelector('#nmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
@@ -477,17 +482,17 @@ function renderGallery(){
   const id=curFolder==='unfiled'?'':curFolder;
   if(id&&!folders.some(x=>x.id===id)){if(gotF||mode==='local'){location.hash='folders'}return}
   const list=(groups.get(id)||[]).filter(p=>!q||matches(p,q));
-  v.innerHTML=`<div class="fhd"><button class="back" data-go="home">${IC.back}All folders</button></div>
-  <div class="ftl">${IC.folder}<h2>${esc(id?folderName(id):'Unfiled')}<small>${plural((groups.get(id)||[]).length,'photo')}</small></h2>${id?`<button class="ib2" id="fMenu" aria-label="Folder options">${IC.more}</button>`:''}</div>
-  ${list.length?`<div class="grid">${list.map(p=>card(p,false)).join('')}</div>`:q?'<p class="note">No photos in this folder match the search.</p>':id?`<div class="note">${IC.cam}<h3>No photos here yet</h3><p>Tap <b>New</b> to add a photo or draw a plan — it will be saved in this folder.</p></div>`:'<p class="note">No unfiled photos.</p>'}${!id&&list.length?'<p class="tip">New photos always go into a folder. Move these into the right folder with the ⋯ button on each photo.</p>':''}`;
+  v.innerHTML=`<div class="fhd"><button class="back" data-go="home">${IC.back}All projects</button></div>
+  <div class="ftl">${IC.folder}<h2>${esc(id?folderName(id):'Unfiled')}<small>${plural((groups.get(id)||[]).length,'photo')}</small></h2>${id?`<button class="ib2" id="fMenu" aria-label="Project options">${IC.more}</button>`:''}</div>
+  ${list.length?`<div class="grid">${list.map(p=>card(p,false)).join('')}</div>`:q?'<p class="note">No photos in this project match the search.</p>':id?`<div class="note">${IC.cam}<h3>No photos here yet</h3><p>Tap <b>New</b> to add a photo or draw a plan — it will be saved in this project.</p></div>`:'<p class="note">No unfiled photos.</p>'}${!id&&list.length?'<p class="tip">New photos always go into a project. Move these into the right project with the ⋯ button on each photo.</p>':''}`;
  }else if(q){
   const fl=folders.filter(x=>String(x.name||'').toLowerCase().includes(q)),pl=photos.filter(p=>matches(p,q));
-  v.innerHTML=`${fl.length?`<div class="sec"><h2>Folders</h2></div><div class="grid">${fl.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}</div>`:''}
+  v.innerHTML=`${fl.length?`<div class="sec"><h2>Projects</h2></div><div class="grid">${fl.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}</div>`:''}
   <div class="sec"><h2>${plural(pl.length,'photo')}</h2></div>${pl.length?`<div class="grid">${pl.map(p=>card(p,true)).join('')}</div>`:'<p class="note">No photos match this search.</p>'}`;
  }else{
   const unf=groups.get('');
-  v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>Measurement folders</h2><button class="lnk" id="newF">${IC.fplus}New folder</button></div>
-  ${folders.length||unf.length?`<div class="grid">${folders.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}${unf.length?fcard('','Unfiled',unf):''}</div>`:`<div class="note">${IC.fplus}<h3>Start with a folder</h3><p>Make one folder per project — for example the job name — then open it to add photos.</p></div>`}
+  v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>Projects</h2><button class="lnk" id="newF">${IC.fplus}New project</button></div>
+  ${folders.length||unf.length?`<div class="grid">${folders.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}${unf.length?fcard('','Unfiled',unf):''}</div>`:`<div class="note">${IC.fplus}<h3>Start with a project</h3><p>Make one project per job — for example the job name — then open it to add photos and plans.</p></div>`}
   ${photos.length?`<div class="sec"><h2>Recent photos</h2></div><div class="grid">${photos.slice(0,8).map(p=>card(p,true)).join('')}</div>`:''}`;
  }
  $('#fab').hidden=!(curFolder&&curFolder!=='unfiled'&&folders.some(x=>x.id===curFolder));
@@ -504,12 +509,12 @@ $('#view').addEventListener('click',e=>{
  if(e.target.closest('#fMenu'))folderMenu(folders.find(x=>x.id===curFolder));
 });
 function folderSheet(fo){
- sheet(`<div class="shh"><h3>${fo?'Rename folder':'New folder'}</h3><button class="x" data-close>Cancel</button></div><label>Folder name<input type="text" id="fn" maxlength="80" placeholder="e.g. NV Vet Clinic – Reception"></label><div class="srow"><button class="btn pri" id="fok">${fo?'Save':'Create folder'}</button></div>`,r=>{
+ sheet(`<div class="shh"><h3>${fo?'Rename project':'New project'}</h3><button class="x" data-close>Cancel</button></div><label>Project name<input type="text" id="fn" maxlength="80" placeholder="e.g. NV Vet Clinic – Reception"></label><div class="srow"><button class="btn pri" id="fok">${fo?'Save':'Create project'}</button></div>`,r=>{
   const inp=r.querySelector('#fn');inp.value=fo?fo.name||'':'';setTimeout(()=>inp.focus(),60);
   const go=async()=>{const name=inp.value.trim();if(!name){inp.focus();return}
    const dup=folders.find(x=>x.id!==(fo&&fo.id)&&String(x.name).trim().toLowerCase()===name.toLowerCase());
-   if(dup){toast('A folder with that name already exists');return}
-   try{if(fo){await upd('folders',fo.id,{name,updatedAt:Date.now()});closeSheet();toast('Folder renamed')}
+   if(dup){toast('A project with that name already exists');return}
+   try{if(fo){await upd('folders',fo.id,{name,updatedAt:Date.now()});closeSheet();toast('Project renamed')}
     else{const id=await newFolder(name);closeSheet();location.hash='folder-'+id}}
    catch(err){toast(err&&err.code==='quota_exceeded'?'Storage is full':'Couldn’t save — try again')}};
   r.querySelector('#fok').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
@@ -517,18 +522,18 @@ function folderSheet(fo){
 }
 function folderMenu(fo){
  if(!fo)return;const list=photos.filter(p=>folderOf(p)===fo.id),adm=isAdmin();
- sheet(`<div class="shh"><h3>${esc(fo.name)}</h3><button class="x" data-close>Close</button></div><div class="srow"><button class="btn" id="fRen">Rename folder</button></div>${adm?`<div class="srow"><button class="btn warn" id="fDel">Delete folder</button></div><p class="tip">${list.length?`Deleting the folder also deletes its ${plural(list.length,'photo')} for everyone. This can’t be undone.`:'This folder is empty.'}</p>`:'<p class="tip">Only the admin can delete folders.</p>'}`,r=>{
+ sheet(`<div class="shh"><h3>${esc(fo.name)}</h3><button class="x" data-close>Close</button></div><div class="srow"><button class="btn" id="fRen">Rename project</button></div>${adm?`<div class="srow"><button class="btn warn" id="fDel">Delete project</button></div><p class="tip">${list.length?`Deleting the project also deletes its ${plural(list.length,'photo')} for everyone. This can’t be undone.`:'This project is empty.'}</p>`:'<p class="tip">Only the admin can delete projects.</p>'}`,r=>{
   r.querySelector('#fRen').onclick=()=>folderSheet(fo);
   const d=r.querySelector('#fDel');if(!d)return;
-  d.onclick=async()=>{if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent=list.length?`Tap again to delete the folder and ${plural(list.length,'photo')}`:'Tap again to delete';return}
+  d.onclick=async()=>{if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent=list.length?`Tap again to delete the project and ${plural(list.length,'photo')}`:'Tap again to delete';return}
    d.disabled=true;d.textContent='Deleting…';
-   try{for(const p of list)await removePhoto(p);await del('folders',fo.id);closeSheet();location.hash='folders';toast('Folder deleted')}
+   try{for(const p of list)await removePhoto(p);await del('folders',fo.id);closeSheet();location.hash='folders';toast('Project deleted')}
    catch(err){d.disabled=false;d.textContent='Try again';toast('Couldn’t delete — try again')}};
  });
 }
 function photoMenu(p){
  if(!p)return;const dl=canDel(p);
- sheet(`<div class="shh"><h3>${esc(p.title||'Photo')}</h3><button class="x" data-close>Close</button></div><div class="srow"><button class="btn pri" id="pOpen">Open</button></div><label>Move to folder${folderSelect('pm',folderOf(p))}</label><div class="srow"><button class="btn" id="pMove">Move</button></div>${dl?'<div class="srow"><button class="btn warn" id="pDel">Delete photo</button></div>':'<p class="tip">Only the phone that took this photo, or the admin, can delete it.</p>'}`,r=>{
+ sheet(`<div class="shh"><h3>${esc(p.title||'Photo')}</h3><button class="x" data-close>Close</button></div><div class="srow"><button class="btn pri" id="pOpen">Open</button></div><label>Move to project${folderSelect('pm',folderOf(p))}</label><div class="srow"><button class="btn" id="pMove">Move</button></div>${dl?'<div class="srow"><button class="btn warn" id="pDel">Delete photo</button></div>':'<p class="tip">Only the phone that took this photo, or the admin, can delete it.</p>'}`,r=>{
   wireFolderSelect(r,'pm');
   r.querySelector('#pOpen').onclick=()=>{closeSheet();location.hash='photo-'+p.id};
   r.querySelector('#pMove').onclick=async()=>{try{const fid=await readFolderSelect(r,'pm');if(fid!==folderOf(p))await patch(p.id,{folder:fid,project:''});closeSheet();toast('Moved to '+folderName(fid))}catch(e){toast(folderErr(e))}};
@@ -539,9 +544,9 @@ async function confirmDelete(btn,p,before){
  if(!btn.classList.contains('arm')){btn.classList.add('arm');btn.textContent='Tap again to delete for everyone';return}
  btn.disabled=true;try{before&&before();await removePhoto(p);toast('Photo deleted')}catch(e){btn.disabled=false;toast('Couldn’t delete — try again')}
 }
-const folderErr=e=>e&&e.code==='noname'?'Type a name for the new folder':e&&e.code==='nofolder'?'Choose a folder first':'Couldn’t save — try again';
+const folderErr=e=>e&&e.code==='noname'?'Type a name for the new project':e&&e.code==='nofolder'?'Choose a project first':'Couldn’t save — try again';
 function folderSelect(id,selected){
- return`<select id="${id}">${selected&&folders.some(x=>x.id===selected)?'':`<option value="" disabled${folders.length?' selected':''}>Choose a folder…</option>`}${folders.map(x=>`<option value="${esc(x.id)}"${x.id===selected?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new"${folders.length?'':' selected'}>+ New folder…</option></select><input type="text" id="${id}n" maxlength="80" placeholder="New folder name"${folders.length?' hidden':''}>`;
+ return`<select id="${id}">${selected&&folders.some(x=>x.id===selected)?'':`<option value="" disabled${folders.length?' selected':''}>Choose a project…</option>`}${folders.map(x=>`<option value="${esc(x.id)}"${x.id===selected?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new"${folders.length?'':' selected'}>+ New project…</option></select><input type="text" id="${id}n" maxlength="80" placeholder="New project name"${folders.length?' hidden':''}>`;
 }
 function wireFolderSelect(r,id){const s=r.querySelector('#'+id),n=r.querySelector('#'+id+'n');s.onchange=()=>{n.hidden=s.value!=='__new';if(!n.hidden)n.focus()}}
 async function readFolderSelect(r,id){const s=r.querySelector('#'+id);if(!s.value)throw Object.assign(new Error('folder'),{code:'nofolder'});if(s.value!=='__new')return s.value;const nm=r.querySelector('#'+id+'n').value.trim();if(!nm)throw Object.assign(new Error('name'),{code:'noname'});return newFolder(nm)}
@@ -562,7 +567,8 @@ function setHeader(){
  const t={home:['Arcwood','Site tools, shared with the shop'],measure:['Measure','Site photos with dimensions, shared with the shop'],reports:['Daily Report','End-of-day reports from the install team']}[section]||['Arcwood',''];
  $('.hd .app b').textContent=t[0];$('.hd .app small').textContent=t[1];
  $('.band .bar').hidden=section==='home';
- $('#q').placeholder=section==='reports'?'Search reports':'Search folders, photos, sizes';
+ $('#homeB').hidden=section==='home';
+ $('#q').placeholder=section==='reports'?'Search reports':'Search projects, photos, sizes';
 }
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayLabel=s=>{if(!/^\d{4}-\d\d-\d\d$/.test(s||''))return'No date';const[y,m,d]=s.split('-').map(Number),dt=new Date(y,m-1,d);if(s===todayStr())return'Today';const yd=new Date();yd.setDate(yd.getDate()-1);if(dt.toDateString()===yd.toDateString())return'Yesterday';return dt.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric',year:y===new Date().getFullYear()?undefined:'numeric'})};
@@ -599,7 +605,7 @@ function renderReports(){
  $('#fab').hidden=true;
  if(q){const list=reports.filter(mt);v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>${plural(list.length,'report')}</h2></div>${list.length?rlist(list):'<p class="note">No reports match the search.</p>'}`;return}
  v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>Projects</h2><button class="lnk" id="newRF">${IC.fplus}New project</button></div>
-  ${rfolders.length?`<div class="plist">${rfolders.map(fo=>{const rs=reports.filter(r=>r.folder===fo.id),last=rs.reduce((a,r)=>r.date>a?r.date:a,'');return`<button class="pcard" data-rf="${esc(fo.id)}">${IC.report}<span><b>${esc(fo.name)}</b><small>${plural(rs.length,'report')}${last?' · last: '+esc(dayLabel(last)):''}</small></span></button>`}).join('')}</div>`:`<div class="note">${IC.fplus}<h3>Start with a project</h3><p>Make one folder per project, then open it to add the day’s reports.</p></div>`}`;
+  ${rfolders.length?`<div class="plist">${rfolders.map(fo=>{const rs=reports.filter(r=>r.folder===fo.id),last=rs.reduce((a,r)=>r.date>a?r.date:a,'');return`<button class="pcard" data-rf="${esc(fo.id)}">${IC.report}<span><b>${esc(fo.name)}</b><small>${plural(rs.length,'report')}${last?' · last: '+esc(dayLabel(last)):''}</small></span></button>`}).join('')}</div>`:`<div class="note">${IC.fplus}<h3>Start with a project</h3><p>Make one project per job, then open it to add the day’s reports.</p></div>`}`;
 }
 function reportsClick(e){
  const g2=e.target.closest('[data-go2]');if(g2){location.hash=g2.dataset.go2;return true}
@@ -726,11 +732,12 @@ function closeReport(force){
  repOpen=null;repMedia=[];repDirty=false;$('#rep').classList.remove('on');$('#lb').classList.remove('on');document.body.classList.remove('noscroll');$('#rBody').innerHTML='';return true;
 }
 $('#rBack').addEventListener('click',()=>{const f=curRF;if(closeReport(false))location.hash=f?'rfolder-'+f:'reports'});
+$('#rHome').addEventListener('click',()=>{if(closeReport(false))location.hash='home'});
 
 /* ---------- new photo ---------- */
 $('#fab').addEventListener('click',()=>{
  if(section==='reports'){if(curRF)location.hash='report-new';return}
- sheet(`<div class="shh"><h3>Add to this folder</h3><button class="x" data-close>Cancel</button></div><div class="srow" style="margin-top:4px"><button class="btn big pri" id="nCam">${IC.cam}Take photo</button><button class="btn big" id="nLib">${IC.pic}From gallery</button></div><div class="srow"><button class="btn big" id="nPlan">${IC.plan}Draw a plan</button></div><p class="tip">If <b>Take photo</b> opens your gallery instead of the camera, open this page in Chrome (Android) or Safari (iPhone) rather than inside another app.</p>`,r=>{
+ sheet(`<div class="shh"><h3>Add to this project</h3><button class="x" data-close>Cancel</button></div><div class="srow" style="margin-top:4px"><button class="btn big pri" id="nCam">${IC.cam}Take photo</button><button class="btn big" id="nLib">${IC.pic}From gallery</button></div><div class="srow"><button class="btn big" id="nPlan">${IC.plan}Draw a plan</button></div><p class="tip">If <b>Take photo</b> opens your gallery instead of the camera, open this page in Chrome (Android) or Safari (iPhone) rather than inside another app.</p>`,r=>{
   r.querySelector('#nCam').onclick=()=>$('#fCam').click();
   r.querySelector('#nLib').onclick=()=>$('#fLib').click();
   r.querySelector('#nPlan').onclick=()=>planSheet();
@@ -738,7 +745,7 @@ $('#fab').addEventListener('click',()=>{
 });
 function planSheet(){
  const pre=curFolder&&curFolder!=='unfiled'?curFolder:'';
- sheet(`<div class="shh"><h3>New plan</h3><button class="x" data-close>Cancel</button></div><p class="tip" style="margin-top:0">A blank grid sheet. Draw walls with <b>Line</b> and add sizes with <b>Dimension</b>.</p><label>Title<input type="text" id="pt" maxlength="80"></label><label>Folder${folderSelect('pf',pre)}</label><label>Sheet</label><div class="seg" id="po"><button data-o="l" class="on">Landscape</button><button data-o="p">Portrait</button><button data-o="s">Square</button></div><div class="srow"><button class="btn pri" id="pok">Create plan</button></div>`,r=>{
+ sheet(`<div class="shh"><h3>New plan</h3><button class="x" data-close>Cancel</button></div><p class="tip" style="margin-top:0">A blank grid sheet. Draw walls with <b>Line</b> and add sizes with <b>Dimension</b>.</p><label>Title<input type="text" id="pt" maxlength="80"></label><label>Project${folderSelect('pf',pre)}</label><label>Sheet</label><div class="seg" id="po"><button data-o="l" class="on">Landscape</button><button data-o="p">Portrait</button><button data-o="s">Square</button></div><div class="srow"><button class="btn pri" id="pok">Create plan</button></div>`,r=>{
   r.querySelector('#pt').value='Plan '+new Date().toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});wireFolderSelect(r,'pf');
   let o='l';r.querySelector('#po').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;o=b.dataset.o;r.querySelectorAll('#po button').forEach(x=>x.classList.toggle('on',x===b))};
   r.querySelector('#pok').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;
@@ -762,7 +769,7 @@ async function onFile(e){
  closeSheet();toast('Preparing photo…');
  let img;try{img=await processImage(file)}catch(err){toast('That file couldn’t be opened as a photo');return}
  const pv=img.url,pre=curFolder&&curFolder!=='unfiled'?curFolder:'';
- sheet(`<div class="shh"><h3>New photo</h3><button class="x" data-close>Cancel</button></div><img class="pv" alt="" src="${pv}"><label>Title<input type="text" id="nt" maxlength="80"></label><label>Folder${folderSelect('nf',pre)}</label><div class="srow"><button class="btn pri" id="nok">Save and start measuring</button></div>`,r=>{
+ sheet(`<div class="shh"><h3>New photo</h3><button class="x" data-close>Cancel</button></div><img class="pv" alt="" src="${pv}"><label>Title<input type="text" id="nt" maxlength="80"></label><label>Project${folderSelect('nf',pre)}</label><div class="srow"><button class="btn pri" id="nok">Save and start measuring</button></div>`,r=>{
   r.querySelector('#nt').value=defTitle();wireFolderSelect(r,'nf');
   r.querySelector('#nok').onclick=async ev=>{
    const b=ev.currentTarget;b.disabled=true;b.textContent='Uploading…';
@@ -816,6 +823,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
 const toFolderOf=p=>{location.hash=p?'folder-'+(folderOf(p)||'unfiled'):'folders'};
 addEventListener('hashchange',route);
 $('#eBack').onclick=()=>toFolderOf(meta);
+$('#eHome').onclick=()=>{location.hash='home'};
 
 function setStat(t,err){const s=$('#estat');s.textContent=t;s.classList.toggle('err',!!err)}
 $('#estat').onclick=()=>{if($('#estat').classList.contains('err'))flush()};
@@ -1058,7 +1066,7 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Cop
 $('#eInfo').onclick=()=>{
  if(!meta)return;
  sheet(`<div class="shh"><h3>Photo details</h3><button class="x" data-close>Close</button></div>
- <label>Title<input type="text" id="it" maxlength="80"></label><label>Folder${folderSelect('if',folderOf(meta))}</label><label>Notes<textarea id="inn" maxlength="2000" placeholder="Anything the shop should know"></textarea></label>
+ <label>Title<input type="text" id="it" maxlength="80"></label><label>Project${folderSelect('if',folderOf(meta))}</label><label>Notes<textarea id="inn" maxlength="2000" placeholder="Anything the shop should know"></textarea></label>
  <div class="ml" id="iml"></div>
  <div class="srow"><button class="btn" id="icp">Copy sizes</button><button class="btn pri" id="isv">Save</button></div>
  ${canDel(meta)?'<div class="srow"><button class="btn warn" id="idel">Delete photo</button></div>':''}
