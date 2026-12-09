@@ -40,9 +40,46 @@ svg{display:block}
 .hin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .hd img{height:54px;width:auto;display:block}
 .hd .app{border-left:2px solid #dfe5ee;padding-left:16px}
-.hd .app b{display:block;font:700 26px/1 'Barlow Condensed',sans-serif;color:var(--navy)}
+.hd .app b{display:block;white-space:nowrap;font:700 26px/1 'Barlow Condensed',sans-serif;color:var(--navy)}
 .hd .app small{color:#5f6875;font-size:13px}
 .whob{margin-left:auto;height:36px;padding:0 12px;border-radius:18px;background:#e8eef7;color:#185095;font-weight:600;font-size:13px;max-width:30vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.homeg{display:grid;gap:14px;margin-top:6px}
+.hcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:16px;padding:22px 20px;min-height:132px}
+.hcard+.hcard{border-left-color:var(--blue)}
+.hcard .hic .ic{width:36px;height:36px;color:var(--navy);stroke-width:1.6}
+.hcard b{font:700 30px/1.05 'Barlow Condensed',sans-serif;color:var(--ink);margin-top:6px}.hcard small{color:var(--mut);font-size:14px}
+.plist{display:grid;gap:10px}
+.pcard{display:flex;align-items:center;gap:14px;text-align:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:14px 16px}
+.pcard .ic{width:28px;height:28px;color:var(--navy);flex:none}.pcard b{display:block;font-size:16px}.pcard small{color:var(--mut);font-size:13px}
+.dayh{font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:20px 0 8px;color:var(--ink)}
+.rgrid{display:grid;gap:10px}
+.rcard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rh{display:flex;justify-content:space-between;gap:8px}.rh b{font-size:15px}.rh small{color:var(--mut);font-size:12px;white-space:nowrap}
+.rtx{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.rth{display:flex;gap:6px;align-items:center}.rth img{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#0b1118}
+.rth i{font-style:normal;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:2px}.rth .au .ic{width:16px;height:16px}
+#rep{position:fixed;inset:0;z-index:22;background:var(--bg);display:none;flex-direction:column}
+#rep.on{display:flex}
+#rep .top{color:#eef3f9}
+.rsave{height:40px;padding:0 18px;border-radius:20px;background:var(--green);color:#0a2a12;font-weight:700;flex:none;margin-right:4px}
+.rsave:disabled{opacity:.5}
+.rbody{flex:1;overflow:auto;padding:16px max(5vw,16px) calc(40px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
+.rl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:12px}
+.rl input,.rl textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;font-size:16px;color:var(--ink);font-weight:400}
+.rl textarea{min-height:150px;resize:vertical;line-height:1.5}
+.rmh{margin:18px 0 8px;font-size:14px}
+.rmed{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.mi{position:relative;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.mi img{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+.mi.au{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 44px 6px 8px}.mi.au audio{flex:1;height:40px;min-width:0}.mi.au small{color:var(--mut);font-size:12px}
+.mx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px}
+.radd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.radd .btn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;height:48px}.radd .ic{width:20px;height:20px}
+.radd .btn.rec{background:#d0311f;color:#fff}
+.rdate{font:700 26px/1.1 'Barlow Condensed',sans-serif;margin:0 0 4px}
+.rview{white-space:pre-wrap;font-size:16px;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+#lb{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:12px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain}
 #login{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #login[hidden]{display:none}
 .lbox{width:min(380px,100%);background:var(--card);border-radius:18px;padding:28px 22px;border-top:5px solid var(--green);box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center}
@@ -117,6 +154,10 @@ svg{display:block}
 #sv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 24px);background:rgba(0,0,0,.7);padding:7px 12px;border-radius:16px;font-size:13px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 #hint.on{opacity:1}
+#shapes{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;background:rgba(10,15,22,.85);padding:4px;border-radius:14px}
+#shapes[hidden]{display:none}
+#shapes button{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600;color:#c6d0dc}
+#shapes button.on{background:#223047;color:var(--green)}
 #loupe{position:absolute;top:10px;left:10px;width:128px;height:128px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.6);background:#000;display:none;pointer-events:none}
 #loupe.on{display:block}#loupe.right{left:auto;right:10px}
 #lsv{width:100%;height:100%}
@@ -130,8 +171,8 @@ svg{display:block}
 .dot.on{box-shadow:0 0 0 2px #fff}
 .sz{width:34px;height:44px;border-radius:8px;background:#223047;font-weight:700;font-size:13px}
 .sz.on{background:#eef3f9;color:#111}
-#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#111a26;padding-bottom:env(safe-area-inset-bottom)}
-#tools button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;color:#a9b5c4}
+#tools{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:#111a26;padding-bottom:env(safe-area-inset-bottom)}
+#tools button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:11px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;color:#a9b5c4}
 #tools button.on{color:var(--green)}
 #tools .ic{width:26px;height:26px}
 #lockbar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#111a26;font-size:14px;color:#c6d0dc}
@@ -151,6 +192,7 @@ svg{display:block}
   <div id="stage">
     <svg id="sv" preserveAspectRatio="xMinYMin meet"><g id="scene"><image id="pimg" preserveAspectRatio="none"/><g id="its"></g></g><g id="hud"></g></svg>
     <div id="hint"></div>
+    <div id="shapes" hidden><button data-k="rect" class="on"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>Rectangle</button><button data-k="ellipse"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Circle</button></div>
     <div id="loupe"><svg id="lsv" preserveAspectRatio="xMidYMid slice"><rect x="-1e6" y="-1e6" width="2e6" height="2e6" fill="#000"/><use href="#scene"/><g id="lx"></g></svg></div>
     <button id="fitb">Fit</button>
   </div>
@@ -162,6 +204,7 @@ svg{display:block}
     <button data-t="arrow"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9"/></svg>Arrow</button>
     <button data-t="angle"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16M4 20L15 5"/><path d="M10 20a6 6 0 00-2.4-4.8"/></svg>Angle</button>
     <button data-t="text"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg>Text</button>
+    <button data-t="shape"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="10" height="9" rx="1"/><circle cx="16" cy="15" r="5"/></svg>Shape</button>
     <button data-t="pen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Pen</button>
   </nav>
   <div id="lockbar"><span>Locked so nothing moves by accident.</span><button id="unlock">Unlock</button></div>
@@ -220,6 +263,10 @@ svg{display:block}
   <p id="xhint"></p>
   <div class="srow"><button class="btn" id="xClose">Close</button><button class="btn" id="xCopy">Copy sizes</button><button class="btn pri" id="xSave">Share / Save</button></div>
 </div>
+<section id="rep" aria-label="Daily report"><div class="top"><button class="ib" id="rBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl"><b id="rTitle">Report</b><small id="rSub"></small></div><button class="rsave" id="rSave">Save</button></div><div class="rbody" id="rBody"></div></section>
+<div id="lb" role="dialog" aria-label="Photo"><img id="lbImg" alt="Report photo"></div>
+<input type="file" id="rCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="rLib" accept="image/*" multiple hidden>
 <div id="toast"></div>
 <div id="login" hidden><div class="lbox"><img src="logo.png" alt="Arcwood Millwork Inc"><h1>Measure</h1><p>Enter the Arcwood team password.</p><form id="lf"><input type="password" id="lpw" autocomplete="current-password" placeholder="Team password" aria-label="Team password"><button class="btn pri" id="lbtn">Sign in</button><p id="lerr"></p></form></div></div>
 
@@ -246,6 +293,9 @@ const IC={
  cam:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  pic:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
  plan:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 12h7v8M14 4v6h7"/></svg>',
+ report:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>',
+ ruler:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></svg>',
+ mic:'<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
  folder:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H9l2 2.5h8.5A1.5 1.5 0 0121 9v9.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/></svg>',
  fplus:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 014.5 5H9l2 2.5h8.5A1.5 1.5 0 0121 9v9.5a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z"/><path d="M12 11v6M9 14h6"/></svg>',
  back:'<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -258,11 +308,12 @@ const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set
 /* ---------- storage: Firebase project arcwood-apps ---------- */
 const FB_CFG={apiKey:"AIzaSyA_9_dL9OrFjJOvDaSJ3p3Wr_iiHUPLuBI",authDomain:"arcwood-apps.firebaseapp.com",projectId:"arcwood-apps",storageBucket:"arcwood-apps.firebasestorage.app",messagingSenderId:"772248471002",appId:"1:772248471002:web:e6b56be27a393f5ce2ace3"};
 const TEAM_EMAIL='team@arcwoodmillwork.com',ADMIN_EMAIL='payam.arcwood@gmail.com',FBU='https://www.gstatic.com/firebasejs/11.0.2/';
-const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images'};
+const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media'};
 let FS=null,FA=null,fdb=null,fauth=null,me=ls.get('am-name',''),mode='loading',unsubs=[];
 let deviceId=ls.get('am-device','');if(!deviceId){deviceId=uid()+uid();ls.set('am-device',deviceId)}
 const isAdmin=()=>!!(fauth&&fauth.currentUser&&fauth.currentUser.email===ADMIN_EMAIL);
 const canDel=p=>!!p&&(isAdmin()||(!!p.createdDevice&&p.createdDevice===deviceId));
+let section='home',reports=[],rfolders=[],curRF=null,repDenied=false,gotR=false;
 let photos=[],folders=[],pendingOpen=null,curFolder=null,fQ='',gotP=false,gotF=false;
 let onSheetClose=null;
 let cur=null,meta=null,items=[],draft=null,sel=null,tool='sel',locked=false;
@@ -304,9 +355,12 @@ function startData(){
  if(unsubs.length)return;
  const fail=e=>{if(e&&e.code==='permission-denied'){banner('Your sign-in was refused. Sign in again with the team password.');FA.signOut(fauth)}else banner('Lost the connection to the server. Reload the page to reconnect.')};
  unsubs.push(FS.onSnapshot(FS.query(FS.collection(fdb,COL.photos),FS.orderBy('updatedAt','desc'),FS.limit(1000)),s=>{gotP=true;mode='cloud';banner('');photos=s.docs.map(x=>({...x.data(),id:x.id}));onData()},fail));
+ const rfail=e=>{repDenied=true;gotR=true;renderGallery()};
+ unsubs.push(FS.onSnapshot(FS.query(FS.collection(fdb,COL.reports),FS.orderBy('updatedAt','desc'),FS.limit(1000)),s=>{gotR=true;repDenied=false;reports=s.docs.map(x=>({...x.data(),id:x.id}));onReports()},rfail));
+ unsubs.push(FS.onSnapshot(FS.collection(fdb,COL.rfolders),s=>{rfolders=s.docs.map(x=>({...x.data(),id:x.id})).sort(byName);onReports()},rfail));
  unsubs.push(FS.onSnapshot(FS.collection(fdb,COL.folders),s=>{gotF=true;mode='cloud';folders=s.docs.map(x=>({...x.data(),id:x.id})).sort(byName);onData()},fail));
 }
-function stopData(){unsubs.forEach(u=>u());unsubs=[];photos=[];folders=[];mode='loading';imgCache.clear();closeEd();renderGallery()}
+function stopData(){unsubs.forEach(u=>u());unsubs=[];photos=[];folders=[];reports=[];rfolders=[];closeReport(true);mode='loading';imgCache.clear();closeEd();renderGallery()}
 function showLogin(on){$('#login').hidden=!on;document.body.classList.toggle('noscroll',on);if(on)setTimeout(()=>$('#lpw').focus(),80)}
 $('#lf').addEventListener('submit',async e=>{
  e.preventDefault();const pw=$('#lpw').value,err=$('#lerr'),b=$('#lbtn');if(!pw||!FA)return;
@@ -351,6 +405,12 @@ function itemSvg(it,u){
  const fill=d=>`<path d="${d}" fill="${c}" stroke="${hl}" stroke-opacity=".45" stroke-width="${g(u*.9)}" stroke-linejoin="round" paint-order="stroke"/>`;
  const txt=(x,y,s,rot,size)=>`<text x="${f(x)}" y="${f(y)}"${rot?` transform="rotate(${f(rot)} ${f(x)} ${f(y)})"`:''} font-size="${g(size)}" fill="${c}" stroke="${hl}" stroke-opacity=".75" stroke-width="${g(size*.22)}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="700">${esc(s)}</text>`;
  const P=(x,y)=>`${f(x)} ${f(y)}`;
+ if(it.t==='rect'||it.t==='ellipse'){
+  const x1=+it.x1||0,y1=+it.y1||0,x2=+it.x2||0,y2=+it.y2||0;
+  if(it.t==='rect')return line(`M${P(x1,y1)}H${f(x2)}V${f(y2)}H${f(x1)}Z`);
+  const cx=(x1+x2)/2,cy=(y1+y2)/2,rx=Math.abs(x2-x1)/2||.1,ry=Math.abs(y2-y1)/2||.1;
+  return line(`M${P(cx-rx,cy)}A${f(rx)} ${f(ry)} 0 1 0 ${P(cx+rx,cy)}A${f(rx)} ${f(ry)} 0 1 0 ${P(cx-rx,cy)}Z`);
+ }
  if(it.t==='line'){
   const x1=+it.x1||0,y1=+it.y1||0,x2=+it.x2||0,y2=+it.y2||0,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L,lab=String(it.label||'').slice(0,40);
   let out=line(`M${P(x1,y1)}L${P(x2,y2)}`);
@@ -405,7 +465,11 @@ function fcard(id,name,list){
 const matches=(p,q)=>[p.title,folderName(folderOf(p)),p.project,p.notes,...(Array.isArray(p.items)?p.items:[]).map(i=>i&&(i.label||i.text)||'')].join(' ').toLowerCase().includes(q);
 function renderGallery(){
  const v=$('#view');
- if(mode==='loading'){v.innerHTML='<p class="note">Loading the team’s folders…</p>';$('#fab').hidden=true;return}
+ setHeader();
+ if(mode==='loading'){v.innerHTML='<p class="note">Loading…</p>';$('#fab').hidden=true;return}
+ if(section==='home'){renderHome();return}
+ if(section==='reports'){renderReports();return}
+ $('#fab').lastChild.textContent='New';
  const groups=new Map(folders.map(x=>[x.id,[]]));groups.set('',[]);
  photos.forEach(p=>groups.get(folderOf(p)).push(p));
  const q=fQ.trim().toLowerCase();
@@ -422,7 +486,7 @@ function renderGallery(){
   <div class="sec"><h2>${plural(pl.length,'photo')}</h2></div>${pl.length?`<div class="grid">${pl.map(p=>card(p,true)).join('')}</div>`:'<p class="note">No photos match this search.</p>'}`;
  }else{
   const unf=groups.get('');
-  v.innerHTML=`<div class="sec"><h2>Folders</h2><button class="lnk" id="newF">${IC.fplus}New folder</button></div>
+  v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>Measurement folders</h2><button class="lnk" id="newF">${IC.fplus}New folder</button></div>
   ${folders.length||unf.length?`<div class="grid">${folders.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}${unf.length?fcard('','Unfiled',unf):''}</div>`:`<div class="note">${IC.fplus}<h3>Start with a folder</h3><p>Make one folder per project — for example the job name — then open it to add photos.</p></div>`}
   ${photos.length?`<div class="sec"><h2>Recent photos</h2></div><div class="grid">${photos.slice(0,8).map(p=>card(p,true)).join('')}</div>`:''}`;
  }
@@ -434,7 +498,8 @@ $('#view').addEventListener('click',e=>{
  const m=e.target.closest('.cm');if(m){photoMenu(byId(m.dataset.m));return}
  const c=e.target.closest('.card');if(c){location.hash='photo-'+c.dataset.id;return}
  const fc=e.target.closest('.fcard');if(fc){fQ='';$('#q').value='';location.hash='folder-'+fc.dataset.f;return}
- if(e.target.closest('[data-go]')){location.hash='folders';return}
+ const go=e.target.closest('[data-go]');if(go){location.hash={apphome:'home',rhome:'reports'}[go.dataset.go]||'folders';return}
+ if(reportsClick(e))return;
  if(e.target.closest('#newF')){folderSheet(null);return}
  if(e.target.closest('#fMenu'))folderMenu(folders.find(x=>x.id===curFolder));
 });
@@ -492,8 +557,179 @@ function onData(){
  }else if(pendingOpen)route();
 }
 
+/* ---------- app home and daily reports ---------- */
+function setHeader(){
+ const t={home:['Arcwood','Site tools, shared with the shop'],measure:['Measure','Site photos with dimensions, shared with the shop'],reports:['Daily Report','End-of-day reports from the install team']}[section]||['Arcwood',''];
+ $('.hd .app b').textContent=t[0];$('.hd .app small').textContent=t[1];
+ $('.band .bar').hidden=section==='home';
+ $('#q').placeholder=section==='reports'?'Search reports':'Search folders, photos, sizes';
+}
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayLabel=s=>{if(!/^\d{4}-\d\d-\d\d$/.test(s||''))return'No date';const[y,m,d]=s.split('-').map(Number),dt=new Date(y,m-1,d);if(s===todayStr())return'Today';const yd=new Date();yd.setDate(yd.getDate()-1);if(dt.toDateString()===yd.toDateString())return'Yesterday';return dt.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric',year:y===new Date().getFullYear()?undefined:'numeric'})};
+const rfName=id=>((rfolders.find(x=>x.id===id)||{}).name||'');
+const canEditR=r=>!!r&&(isAdmin()||(!!r.createdDevice&&r.createdDevice===deviceId));
+const rMedia=r=>Array.isArray(r.media)?r.media.filter(m=>m&&typeof m==='object'):[];
+function renderHome(){
+ const td=reports.filter(r=>r.date===todayStr()).length;
+ $('#view').innerHTML=`<div class="homeg">
+  <button class="hcard" data-go2="reports"><span class="hic">${IC.report}</span><b>Daily Report</b><small>${repDenied?'Needs a rules update by the admin':td?plural(td,'report')+' today':'End-of-day reports from site'}</small></button>
+  <button class="hcard" data-go2="folders"><span class="hic">${IC.ruler}</span><b>Measurement</b><small>${plural(photos.length,'photo')} and plans</small></button></div>`;
+ $('#fab').hidden=true;
+}
+function rcard(r){
+ const md=rMedia(r),ph=md.filter(m=>m.type==='photo'),au=md.filter(m=>m.type==='audio');
+ return`<button class="rcard" data-r="${esc(r.id)}"><span class="rh"><b>${esc(r.createdBy||'Someone')}</b><small>${esc(when(r.createdAt))}${r.updatedAt&&r.createdAt&&r.updatedAt-r.createdAt>60000?' · edited':''}</small></span>${r.text?`<span class="rtx">${esc(String(r.text).slice(0,300))}</span>`:''}${md.length?`<span class="rth">${ph.slice(0,4).map(m=>`<img alt="" src="${esc(okImg(m.thumb))}">`).join('')}${ph.length>4?`<i>+${ph.length-4}</i>`:''}${au.length?`<i class="au">${IC.mic}${au.length}</i>`:''}</span>`:''}</button>`;
+}
+function rlist(list){
+ const by=new Map();list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0)).forEach(r=>{const k=r.date||'';if(!by.has(k))by.set(k,[]);by.get(k).push(r)});
+ return[...by].map(([d,rs])=>`<h3 class="dayh">${esc(dayLabel(d))}</h3><div class="rgrid">${rs.map(rcard).join('')}</div>`).join('');
+}
+function renderReports(){
+ const v=$('#view'),q=fQ.trim().toLowerCase(),mt=r=>!q||[r.text,r.createdBy,rfName(r.folder),dayLabel(r.date)].join(' ').toLowerCase().includes(q);
+ if(repDenied){v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="note">${IC.report}<h3>Daily Report isn’t switched on yet</h3><p>The admin needs to add the Daily Report rules in Firebase. Then reload this page.</p></div>`;$('#fab').hidden=true;return}
+ if(curRF){
+  const fo=rfolders.find(x=>x.id===curRF);
+  if(!fo){if(gotR)location.hash='reports';else v.innerHTML='<p class="note">Loading…</p>';$('#fab').hidden=true;return}
+  const all=reports.filter(r=>r.folder===curRF),list=all.filter(mt);
+  v.innerHTML=`<div class="fhd"><button class="back" data-go="rhome">${IC.back}All projects</button></div>
+  <div class="ftl">${IC.report}<h2>${esc(fo.name)}<small>${plural(all.length,'report')}</small></h2><button class="ib2" id="rfMenu" aria-label="Project options">${IC.more}</button></div>
+  ${list.length?rlist(list):q?'<p class="note">No reports match the search.</p>':`<div class="note">${IC.report}<h3>No reports yet</h3><p>At the end of the day, tap <b>New report</b> and add what you did, with photos or a voice note.</p></div>`}`;
+  $('#fab').hidden=false;$('#fab').lastChild.textContent='New report';return;
+ }
+ $('#fab').hidden=true;
+ if(q){const list=reports.filter(mt);v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>${plural(list.length,'report')}</h2></div>${list.length?rlist(list):'<p class="note">No reports match the search.</p>'}`;return}
+ v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>Projects</h2><button class="lnk" id="newRF">${IC.fplus}New project</button></div>
+  ${rfolders.length?`<div class="plist">${rfolders.map(fo=>{const rs=reports.filter(r=>r.folder===fo.id),last=rs.reduce((a,r)=>r.date>a?r.date:a,'');return`<button class="pcard" data-rf="${esc(fo.id)}">${IC.report}<span><b>${esc(fo.name)}</b><small>${plural(rs.length,'report')}${last?' · last: '+esc(dayLabel(last)):''}</small></span></button>`}).join('')}</div>`:`<div class="note">${IC.fplus}<h3>Start with a project</h3><p>Make one folder per project, then open it to add the day’s reports.</p></div>`}`;
+}
+function reportsClick(e){
+ const g2=e.target.closest('[data-go2]');if(g2){location.hash=g2.dataset.go2;return true}
+ const rf=e.target.closest('[data-rf]');if(rf){location.hash='rfolder-'+rf.dataset.rf;return true}
+ const rc=e.target.closest('[data-r]');if(rc){location.hash='report-'+rc.dataset.r;return true}
+ if(e.target.closest('#newRF')){rfolderSheet(null);return true}
+ if(e.target.closest('#rfMenu')){rfolderMenu(rfolders.find(x=>x.id===curRF));return true}
+ return false;
+}
+function onReports(){if(section==='reports'||section==='home')renderGallery();if(repOpen&&repOpen!=='new'&&!repDirty){const r=reports.find(x=>x.id===repOpen);if(!r){closeReport(true);location.hash=curRF?'rfolder-'+curRF:'reports'}}else if(repPending)route()}
+function rfolderSheet(fo){
+ sheet(`<div class="shh"><h3>${fo?'Rename project':'New project'}</h3><button class="x" data-close>Cancel</button></div><label>Project name<input type="text" id="rfn" maxlength="80" placeholder="e.g. NexxMD Clinic"></label><div class="srow"><button class="btn pri" id="rfok">${fo?'Save':'Create project'}</button></div>`,r=>{
+  const i=r.querySelector('#rfn');i.value=fo?fo.name||'':'';setTimeout(()=>i.focus(),60);
+  const go=async()=>{const name=i.value.trim().slice(0,80);if(!name){i.focus();return}
+   if(rfolders.some(x=>x.id!==(fo&&fo.id)&&String(x.name).trim().toLowerCase()===name.toLowerCase())){toast('A project with that name already exists');return}
+   try{if(fo){await upd('rfolders',fo.id,{name,updatedAt:Date.now()});closeSheet();toast('Project renamed')}
+    else{const id=uid(),now=Date.now();await put('rfolders',id,{name,createdAt:now,createdBy:me,updatedAt:now});closeSheet();location.hash='rfolder-'+id}}
+   catch(err){toast(err&&err.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t save — try again')}};
+  r.querySelector('#rfok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
+ });
+}
+function rfolderMenu(fo){
+ if(!fo)return;const list=reports.filter(r=>r.folder===fo.id),adm=isAdmin();
+ sheet(`<div class="shh"><h3>${esc(fo.name)}</h3><button class="x" data-close>Close</button></div><div class="srow"><button class="btn" id="rfRen">Rename project</button></div>${adm?`<div class="srow"><button class="btn warn" id="rfDel">Delete project</button></div><p class="tip">${list.length?`Deleting also deletes its ${plural(list.length,'report')} for everyone. This can’t be undone.`:'This project has no reports.'}</p>`:'<p class="tip">Only the admin can delete projects.</p>'}`,r=>{
+  r.querySelector('#rfRen').onclick=()=>rfolderSheet(fo);
+  const d=r.querySelector('#rfDel');if(!d)return;
+  d.onclick=async()=>{if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent=list.length?`Tap again to delete the project and ${plural(list.length,'report')}`:'Tap again to delete';return}
+   d.disabled=true;d.textContent='Deleting…';
+   try{for(const x of list)await removeReport(x);await del('rfolders',fo.id);closeSheet();location.hash='reports';toast('Project deleted')}
+   catch(err){d.disabled=false;d.textContent='Try again';toast('Couldn’t delete — try again')}};
+ });
+}
+async function removeReport(r){for(const m of rMedia(r))await del('rmedia',m.id).catch(()=>{});await del('reports',r.id)}
+
+/* report page */
+let repOpen=null,repPending=null,repMedia=[],repDirty=false,repRec=null;
+const mediaCache=new Map();
+async function loadMedia(id){if(mediaCache.has(id))return mediaCache.get(id);try{const s=await FS.getDoc(FS.doc(fdb,COL.rmedia,id));const d=s.exists()?s.data().data:'';const ok=typeof d==='string'&&(d.startsWith('data:image/')||d.startsWith('data:audio/'))?d:'';if(ok)mediaCache.set(id,ok);return ok}catch(e){return''}}
+function openReport(id){
+ const isNew=id==='new';
+ if(isNew&&!curRF){location.hash='reports';return}
+ const r=isNew?null:reports.find(x=>x.id===id);
+ if(!isNew&&!r){repPending=id;if(gotR){repPending=null;location.hash=curRF?'rfolder-'+curRF:'reports'}return}
+ repPending=null;if(repOpen===id)return;
+ repOpen=id;repDirty=false;repMedia=r?rMedia(r).map(m=>({...m})):[];
+ if(r&&r.folder)curRF=r.folder;
+ const ed=isNew||canEditR(r);
+ $('#rTitle').textContent=isNew?'New report':(r.createdBy||'Report');$('#rSub').textContent=rfName(isNew?curRF:r.folder);
+ $('#rSave').hidden=!ed;$('#rSave').disabled=false;$('#rSave').textContent='Save';
+ const b=$('#rBody');
+ if(ed){
+  b.innerHTML=`<label class="rl">Date<input type="date" id="rDate"></label>
+  <p class="tip" style="margin:4px 0 0">Report by <b>${esc(isNew?me:(r.createdBy||''))}</b></p>
+  <label class="rl">What was done today<textarea id="rText" maxlength="5000" placeholder="Work done, any problems, materials needed…"></textarea></label>
+  <h4 class="rmh">Photos and voice notes</h4><div id="rMedia" class="rmed"></div>
+  <div class="radd"><button class="btn" id="rCamB">${IC.cam}Photo</button><button class="btn" id="rLibB">${IC.pic}Gallery</button><button class="btn" id="rRec">${IC.mic}<span>Voice</span></button></div>
+  <p class="tip">Up to 12 photos and voice notes. Voice notes can be up to 2 minutes.</p>
+  ${isNew?'':'<div class="srow"><button class="btn warn" id="rDel">Delete report</button></div>'}`;
+  b.querySelector('#rDate').value=r?r.date||todayStr():todayStr();b.querySelector('#rText').value=r?r.text||'':'';
+  b.querySelector('#rDate').onchange=b.querySelector('#rText').oninput=()=>{repDirty=true};
+  b.querySelector('#rCamB').onclick=()=>$('#rCam').click();b.querySelector('#rLibB').onclick=()=>$('#rLib').click();
+  b.querySelector('#rRec').onclick=toggleRec;
+  const d=b.querySelector('#rDel');if(d)d.onclick=async()=>{if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='Tap again to delete this report';return}d.disabled=true;try{repDirty=false;const rr=r;closeReport(true);location.hash='rfolder-'+rr.folder;await removeReport(rr);toast('Report deleted')}catch(e){toast('Couldn’t delete — try again')}};
+ }else{
+  b.innerHTML=`<p class="rdate">${esc(dayLabel(r.date))}</p><p class="tip" style="margin:0">Report by <b>${esc(r.createdBy||'')}</b> · ${esc(new Date(+r.createdAt||Date.now()).toLocaleString())}</p>
+  ${r.text?`<div class="rview"></div>`:''}<div id="rMedia" class="rmed"></div><p class="tip">Only the phone that sent this report, or the admin, can change it.</p>`;
+  if(r.text)b.querySelector('.rview').textContent=r.text;
+ }
+ drawMedia(ed);
+ $('#rep').classList.add('on');document.body.classList.add('noscroll');b.scrollTop=0;
+}
+function drawMedia(ed){
+ const box=$('#rMedia');if(!box)return;const list=repMedia.filter(m=>!m.removed);
+ box.innerHTML=list.length?list.map(m=>m.type==='photo'?`<div class="mi"><img alt="Photo" src="${esc(okImg(m.thumb))}" data-full="${esc(m.id)}">${ed?`<button class="mx" data-rm="${esc(m.id)}" aria-label="Remove">✕</button>`:''}</div>`:`<div class="mi au"><audio controls preload="none" data-au="${esc(m.id)}"></audio><small>${m.dur?Math.round(m.dur)+' s':''}</small>${ed?`<button class="mx" data-rm="${esc(m.id)}" aria-label="Remove">✕</button>`:''}</div>`).join(''):(ed?'':'<p class="tip">No photos or voice notes.</p>');
+ box.querySelectorAll('audio[data-au]').forEach(a=>{const m=repMedia.find(x=>x.id===a.dataset.au);if(m.data)a.src=m.data;else loadMedia(m.id).then(u=>{if(u)a.src=u})});
+}
+$('#rBody').addEventListener('click',async e=>{
+ const rm=e.target.closest('[data-rm]');if(rm){const m=repMedia.find(x=>x.id===rm.dataset.rm);if(m){if(m.isNew)repMedia=repMedia.filter(x=>x!==m);else m.removed=true;repDirty=true;drawMedia(true)}return}
+ const im=e.target.closest('[data-full]');if(im){const m=repMedia.find(x=>x.id===im.dataset.full);$('#lbImg').src=okImg(m.thumb);$('#lb').classList.add('on');const u=m.data||await loadMedia(m.id);if(u&&$('#lb').classList.contains('on'))$('#lbImg').src=u}
+});
+$('#lb').addEventListener('click',()=>$('#lb').classList.remove('on'));
+async function addRepPhotos(files){
+ for(const file of files){
+  if(repMedia.filter(m=>!m.removed).length>=12){toast('Up to 12 items per report');break}
+  try{const im=await processImage(file,240,.6);repMedia.push({id:uid(),type:'photo',thumb:im.thumb,data:im.url,isNew:true});repDirty=true;drawMedia(true)}catch(e){toast('A file couldn’t be opened as a photo')}
+ }
+}
+const onRepFiles=e=>{const fl=[...(e.target.files||[])];e.target.value='';if(fl.length)addRepPhotos(fl)};
+$('#rCam').addEventListener('change',onRepFiles);$('#rLib').addEventListener('change',onRepFiles);
+async function toggleRec(){
+ const btn=$('#rRec');if(!btn)return;
+ if(repRec){repRec.stop();return}
+ if(repMedia.filter(m=>!m.removed).length>=12){toast('Up to 12 items per report');return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('Voice recording isn’t supported in this browser');return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Allow the microphone to record a voice note');return}
+ const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ const rec=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}),chunks=[],t0=Date.now();
+ repRec=rec;btn.classList.add('rec');const lab=btn.querySelector('span');
+ const tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);lab.textContent='Stop '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=120)rec.stop()},250);
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());repRec=null;btn.classList.remove('rec');lab.textContent='Voice';
+  const blob=new Blob(chunks,{type:rec.mimeType||type||'audio/webm'}),dur=(Date.now()-t0)/1000;if(dur<1)return;
+  const fr=new FileReader();fr.onload=()=>{const u=String(fr.result).replace(/^data:audio\/[^;,]*(;codecs=[^;,]*)?/,m=>m.split(';codecs')[0]);if(u.length>950000){toast('That voice note is too long — keep it under 2 minutes');return}repMedia.push({id:uid(),type:'audio',data:u,dur,isNew:true});repDirty=true;drawMedia(true)};fr.readAsDataURL(blob)};
+ rec.start();
+}
+$('#rSave').addEventListener('click',async()=>{
+ const b=$('#rSave'),text=($('#rText')||{}).value||'',date=($('#rDate')||{}).value||todayStr(),live=repMedia.filter(m=>!m.removed);
+ if(!text.trim()&&!live.length){toast('Write what was done, or add a photo or voice note');return}
+ if(repRec){toast('Stop the voice recording first');return}
+ b.disabled=true;b.textContent='Saving…';
+ try{
+  const isNew=repOpen==='new',rid=isNew?uid():repOpen,now=Date.now();
+  for(const m of repMedia){if(m.removed&&!m.isNew)await del('rmedia',m.id).catch(()=>{});else if(m.isNew&&!m.removed){await put('rmedia',m.id,{data:m.data,type:m.type,report:rid,createdAt:now});mediaCache.set(m.id,m.data)}}
+  const media=live.map(m=>m.type==='photo'?{id:m.id,type:'photo',thumb:m.thumb}:{id:m.id,type:'audio',dur:Math.round(m.dur||0)});
+  if(isNew)await put('reports',rid,{folder:curRF,date,text:text.trim(),media,createdBy:me,createdDevice:deviceId,createdAt:now,updatedAt:now,updatedBy:me});
+  else await upd('reports',rid,{date,text:text.trim(),media,updatedAt:now,updatedBy:me});
+  repDirty=false;const f=curRF;closeReport(true);location.hash='rfolder-'+f;toast('Report saved');
+ }catch(e){b.disabled=false;b.textContent='Save';toast(e&&e.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t save — check the connection and try again')}
+});
+function closeReport(force){
+ if(!repOpen)return true;
+ if(!force&&repDirty){sheet(`<div class="shh"><h3>Discard changes?</h3></div><p class="tip" style="margin-top:0">This report hasn’t been saved.</p><div class="srow"><button class="btn" data-close>Keep editing</button><button class="btn warn" id="dsc">Discard</button></div>`,r=>{r.querySelector('#dsc').onclick=()=>{repDirty=false;closeSheet();const f=curRF;closeReport(true);location.hash=f?'rfolder-'+f:'reports'}});return false}
+ if(repRec){try{repRec.stop()}catch(e){}}
+ repOpen=null;repMedia=[];repDirty=false;$('#rep').classList.remove('on');$('#lb').classList.remove('on');document.body.classList.remove('noscroll');$('#rBody').innerHTML='';return true;
+}
+$('#rBack').addEventListener('click',()=>{const f=curRF;if(closeReport(false))location.hash=f?'rfolder-'+f:'reports'});
+
 /* ---------- new photo ---------- */
 $('#fab').addEventListener('click',()=>{
+ if(section==='reports'){if(curRF)location.hash='report-new';return}
  sheet(`<div class="shh"><h3>Add to this folder</h3><button class="x" data-close>Cancel</button></div><div class="srow" style="margin-top:4px"><button class="btn big pri" id="nCam">${IC.cam}Take photo</button><button class="btn big" id="nLib">${IC.pic}From gallery</button></div><div class="srow"><button class="btn big" id="nPlan">${IC.plan}Draw a plan</button></div><p class="tip">If <b>Take photo</b> opens your gallery instead of the camera, open this page in Chrome (Android) or Safari (iPhone) rather than inside another app.</p>`,r=>{
   r.querySelector('#nCam').onclick=()=>$('#fCam').click();
   r.querySelector('#nLib').onclick=()=>$('#fLib').click();
@@ -512,12 +748,12 @@ function planSheet(){
    catch(e){b.disabled=false;toast(folderErr(e))}};
  });
 }
-async function processImage(file){
+async function processImage(file,thS=420,thQ=.7){
  const url=URL.createObjectURL(file);
  try{const img=new Image();img.src=url;await img.decode();const iw=img.naturalWidth,ih=img.naturalHeight;
   const enc=(max,q)=>{const s=Math.min(1,max/Math.max(iw,ih)),w=Math.round(iw*s),h=Math.round(ih*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);return{url:cv.toDataURL('image/jpeg',q),w,h}};
   let full;for(const[m,q]of[[1600,.82],[1600,.7],[1400,.65],[1200,.6],[1000,.55],[800,.5]]){full=enc(m,q);if(full.url.length<900000)break}
-  const th=enc(420,.7);return{url:full.url,w:full.w,h:full.h,thumb:th.url}}
+  const th=enc(thS,thQ);return{url:full.url,w:full.w,h:full.h,thumb:th.url}}
  finally{URL.revokeObjectURL(url)}
 }
 const defTitle=()=>'Photo '+new Date().toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -568,8 +804,15 @@ function openEd(id){
 }
 function closeEd(){if(!cur)return;flush();cur=null;meta=null;closeSheet();$('#xv').classList.remove('on');$('#ed').classList.remove('on');document.body.classList.remove('noscroll');hideLoupe()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
- if(h.startsWith('photo-')){const id=h.slice(6);if(byId(id))openEd(id);else pendingOpen=id;return}
- pendingOpen=null;closeEd();const nf=h.startsWith('folder-')?h.slice(7):null;if(nf!==curFolder){curFolder=nf;scrollTo(0,0)}renderGallery()}
+ if(h.startsWith('photo-')){closeReport(true);const id=h.slice(6);if(byId(id))openEd(id);else pendingOpen=id;return}
+ if(h.startsWith('report-')){closeEd();openReport(h.slice(7));return}
+ pendingOpen=null;closeEd();closeReport(true);
+ const prev=section+'|'+curFolder+'|'+curRF;
+ if(h==='folders'||h.startsWith('folder-')){section='measure';curFolder=h.startsWith('folder-')?h.slice(7):null}
+ else if(h==='reports'||h.startsWith('rfolder-')){section='reports';curRF=h.startsWith('rfolder-')?h.slice(8):null}
+ else section='home';
+ if(prev!==section+'|'+curFolder+'|'+curRF){fQ='';$('#q').value='';scrollTo(0,0)}
+ renderGallery()}
 const toFolderOf=p=>{location.hash=p?'folder-'+(folderOf(p)||'unfiled'):'folders'};
 addEventListener('hashchange',route);
 $('#eBack').onclick=()=>toFolderOf(meta);
@@ -598,6 +841,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 function render(){$('#its').innerHTML=itemsSvg(draft?items.concat([draft]):items,W,H);hud()}
 function handles(it){
  if(!it)return[];
+ if(it.t==='rect'||it.t==='ellipse')return[{k:['x1','y1'],x:+it.x1,y:+it.y1},{k:['x2','y1'],x:+it.x2,y:+it.y1},{k:['x1','y2'],x:+it.x1,y:+it.y2},{k:['x2','y2'],x:+it.x2,y:+it.y2}];
  if(it.t==='dim'||it.t==='arrow'||it.t==='line')return[{k:['x1','y1'],x:+it.x1,y:+it.y1},{k:['x2','y2'],x:+it.x2,y:+it.y2}];
  if(it.t==='angle')return[{k:['x','y'],x:+it.x,y:+it.y},{k:['ax','ay'],x:+it.ax,y:+it.ay},{k:['bx','by'],x:+it.bx,y:+it.by}];
  return[];
@@ -623,18 +867,22 @@ function hitTest(p,tol){
   if(it.t==='dim'||it.t==='arrow'||it.t==='line')hit=dSeg(p,it.x1,it.y1,it.x2,it.y2)<tol;
   else if(it.t==='angle')hit=dSeg(p,it.x,it.y,it.ax,it.ay)<tol||dSeg(p,it.x,it.y,it.bx,it.by)<tol;
   else if(it.t==='text'){const b=bbox(it,u);hit=p.x>b.x-tol&&p.x<b.x+b.w+tol&&p.y>b.y-tol&&p.y<b.y+b.h+tol}
+  else if(it.t==='rect')hit=[[it.x1,it.y1,it.x2,it.y1],[it.x2,it.y1,it.x2,it.y2],[it.x2,it.y2,it.x1,it.y2],[it.x1,it.y2,it.x1,it.y1]].some(a=>dSeg(p,...a)<tol);
+  else if(it.t==='ellipse'){const cx=(+it.x1+ +it.x2)/2,cy=(+it.y1+ +it.y2)/2,rx=Math.abs(it.x2-it.x1)/2||1,ry=Math.abs(it.y2-it.y1)/2||1,n=Math.hypot((p.x-cx)/rx,(p.y-cy)/ry);hit=Math.abs(n-1)*Math.min(rx,ry)<tol}
   else if(it.t==='pen'&&it.pts)for(let j=1;j<it.pts.length&&!hit;j++)hit=dSeg(p,it.pts[j-1][0],it.pts[j-1][1],it.pts[j][0],it.pts[j][1])<tol;
   if(hit)return it;}
  return null;
 }
-function mk(t,p){const b={id:uid(),t,c:color,sz:size};
+function mk(t,p){if(t==='shape')t=shapeKind;const b={id:uid(),t,c:color,sz:size};
+ if(t==='rect'||t==='ellipse')Object.assign(b,{x1:p.x,y1:p.y,x2:p.x,y2:p.y});
  if(t==='dim'||t==='arrow'||t==='line'){const q=snapEnd(p,null);Object.assign(b,{x1:q.x,y1:q.y,x2:q.x,y2:q.y,label:''})}
  else if(t==='angle')Object.assign(b,{x:p.x,y:p.y,ax:p.x,ay:p.y,bx:p.x,by:p.y,label:''});
  else if(t==='pen')b.pts=[[p.x,p.y]];
  else if(t==='text')Object.assign(b,{x:p.x,y:p.y,text:''});
  return b;}
 function grow(d,p,s){
- if(d.t==='dim'||d.t==='arrow'||d.t==='line'){const q=snapSeg(d.x1,d.y1,p,d.id);d.x2=q.x;d.y2=q.y}
+ if(d.t==='rect'||d.t==='ellipse'){d.x2=p.x;d.y2=p.y}
+ else if(d.t==='dim'||d.t==='arrow'||d.t==='line'){const q=snapSeg(d.x1,d.y1,p,d.id);d.x2=q.x;d.y2=q.y}
  else if(d.t==='angle'){d.ax=p.x;d.ay=p.y;d.bx=d.x-(p.y-d.y);d.by=d.y+(p.x-d.x)}
  else if(d.t==='pen'){const l=d.pts[d.pts.length-1];if(Math.hypot(p.x-l[0],p.y-l[1])>2.5/s)d.pts.push([p.x,p.y])}
 }
@@ -692,7 +940,7 @@ sv.addEventListener('pointermove',e=>{
  if(!gest.moved&&gest.t!=='new')return;
  const p=toImg(e);
  if(gest.t==='pan'){const s=scale();vb.x=gest.vx-(e.clientX-gest.sx)/s;vb.y=gest.vy-(e.clientY-gest.sy)/s;applyVB()}
- else if(gest.t==='h'){const it=getSel();if(!it)return;let q={x:p.x+gest.dx,y:p.y+gest.dy};if('x1' in it){const o=gest.k[0]==='x1'?[it.x2,it.y2]:[it.x1,it.y1];q=snapSeg(+o[0],+o[1],q,it.id)}const x=q.x,y=q.y;it[gest.k[0]]=x;it[gest.k[1]]=y;render();loupe({x,y},e)}
+ else if(gest.t==='h'){const it=getSel();if(!it)return;let q={x:p.x+gest.dx,y:p.y+gest.dy};if('x1' in it&&it.t!=='rect'&&it.t!=='ellipse'){const o=gest.k[0]==='x1'?[it.x2,it.y2]:[it.x1,it.y1];q=snapSeg(+o[0],+o[1],q,it.id)}const x=q.x,y=q.y;it[gest.k[0]]=x;it[gest.k[1]]=y;render();loupe({x,y},e)}
  else if(gest.t==='mv'){const it=getSel();if(it){moveIt(it,gest.o,p.x-gest.s.x,p.y-gest.s.y);render()}}
  else if(gest.t==='new'&&draft){grow(draft,p,scale());render();loupe(p,e)}
 });
@@ -715,9 +963,11 @@ sv.addEventListener('wheel',e=>{if(!cur)return;e.preventDefault();const r=sv.get
 $('#fitb').onclick=fit;
 
 /* ---------- tools & context bar ---------- */
-const HINT={line:'Drag to draw a line or wall — on plans it locks straight and joins other lines',sel:'Tap a mark to select it · drag to move · pinch to zoom',dim:'Press and drag across the part to dimension it',arrow:'Press and drag to draw an arrow',angle:'Drag along one edge, then move the third handle onto the other edge',text:'Tap where the note should go',pen:'Draw freehand with one finger'};
+let shapeKind='rect';
+$('#shapes').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;shapeKind=b.dataset.k;document.querySelectorAll('#shapes button').forEach(x=>x.classList.toggle('on',x===b))});
+const HINT={shape:'Drag to draw a rectangle or circle — pick the shape below',line:'Drag to draw a line or wall — on plans it locks straight and joins other lines',sel:'Tap a mark to select it · drag to move · pinch to zoom',dim:'Press and drag across the part to dimension it',arrow:'Press and drag to draw an arrow',angle:'Drag along one edge, then move the third handle onto the other edge',text:'Tap where the note should go',pen:'Draw freehand with one finger'};
 let hintT=0;
-function setTool(t,quiet){tool=t;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(!quiet){const h=$('#hint');h.textContent=HINT[t];h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),3200)}}
+function setTool(t,quiet){tool=t;$('#shapes').hidden=t!=='shape';document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(!quiet){const h=$('#hint');h.textContent=HINT[t];h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),3200)}}
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;setTool(tool===t&&t!=='sel'?'sel':t)});
 function ctx(){
  const it=locked?null:getSel(),el=$('#ctx');
