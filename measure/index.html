@@ -72,10 +72,20 @@ svg{display:block}
 .rl input,.rl textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;font-size:16px;color:var(--ink);font-weight:400}
 .rl textarea{min-height:150px;resize:vertical;line-height:1.5}
 .rmh{margin:18px 0 8px;font-size:14px}
+.rlh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--mut)}
+.dk{display:flex;gap:6px}
+.chipb{height:36px;padding:0 12px;border-radius:18px;background:var(--key);color:var(--pri);font-weight:600;font-size:14px;display:flex;align-items:center;gap:4px}.chipb .ic{width:18px;height:18px}
+.chipb.rec{background:#d0311f;color:#fff}
+.rta{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;font-size:16px;color:var(--ink);min-height:150px;resize:vertical;line-height:1.5}
+.trw{margin-top:10px}.trw .btn{width:100%;height:44px;font-size:15px;color:var(--pri)}
+.rview.tr{border-left:4px solid var(--green);font-size:15px}
+.aur{display:flex;align-items:center;gap:8px}.aur audio{flex:1;height:40px;min-width:0}.aur small{color:var(--mut);font-size:12px}
+.txb{height:34px;padding:0 12px;border-radius:17px;background:var(--key);color:var(--pri);font-weight:600;font-size:13px;flex:none}
+.tx{margin:6px 2px 2px;font-size:14px;line-height:1.5;white-space:pre-wrap}
 .rmed{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .mi{position:relative;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .mi img{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
-.mi.au{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 44px 6px 8px}.mi.au audio{flex:1;height:40px;min-width:0}.mi.au small{color:var(--mut);font-size:12px}
+.mi.au{grid-column:1/-1;display:block;padding:6px 44px 6px 8px}
 .mx{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px}
 .radd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .radd .btn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;height:48px}.radd .ic{width:20px;height:20px}
@@ -313,9 +323,9 @@ const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set
 
 /* ---------- storage: Firebase project arcwood-apps ---------- */
 const FB_CFG={apiKey:"AIzaSyA_9_dL9OrFjJOvDaSJ3p3Wr_iiHUPLuBI",authDomain:"arcwood-apps.firebaseapp.com",projectId:"arcwood-apps",storageBucket:"arcwood-apps.firebasestorage.app",messagingSenderId:"772248471002",appId:"1:772248471002:web:e6b56be27a393f5ce2ace3"};
-const TEAM_EMAIL='team@arcwoodmillwork.com',ADMIN_EMAIL='payam.arcwood@gmail.com',FBU='https://www.gstatic.com/firebasejs/11.0.2/';
+const TEAM_EMAIL='team@arcwoodmillwork.com',ADMIN_EMAIL='payam.arcwood@gmail.com',FBU='https://www.gstatic.com/firebasejs/12.0.0/';
 const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media'};
-let FS=null,FA=null,fdb=null,fauth=null,me=ls.get('am-name',''),mode='loading',unsubs=[];
+let fbApp=null,FS=null,FA=null,fdb=null,fauth=null,me=ls.get('am-name',''),mode='loading',unsubs=[];
 let deviceId=ls.get('am-device','');if(!deviceId){deviceId=uid()+uid();ls.set('am-device',deviceId)}
 const isAdmin=()=>!!(fauth&&fauth.currentUser&&fauth.currentUser.email===ADMIN_EMAIL);
 const canDel=p=>!!p&&(isAdmin()||(!!p.createdDevice&&p.createdDevice===deviceId));
@@ -391,7 +401,7 @@ $('#who').addEventListener('click',()=>nameSheet(false));
 (async()=>{
  try{
   const[A,Au,F]=await Promise.all([import(FBU+'firebase-app.js'),import(FBU+'firebase-auth.js'),import(FBU+'firebase-firestore.js')]);
-  FA=Au;FS=F;const app=A.initializeApp(FB_CFG);fauth=Au.getAuth(app);
+  FA=Au;FS=F;const app=A.initializeApp(FB_CFG);fbApp=app;fauth=Au.getAuth(app);
   try{fdb=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fdb=F.getFirestore(app)}
   Au.onAuthStateChanged(fauth,u=>{
    if(u){showLogin(false);$('#who').hidden=false;$('#who').textContent=(me||'Your name')+(isAdmin()?' · Admin':'');startData();renderGallery();if(!me)nameSheet(true)}
@@ -585,7 +595,7 @@ function renderHome(){
 }
 function rcard(r){
  const md=rMedia(r),ph=md.filter(m=>m.type==='photo'),au=md.filter(m=>m.type==='audio');
- return`<button class="rcard" data-r="${esc(r.id)}"><span class="rh"><b>${esc(r.createdBy||'Someone')}</b><small>${esc(when(r.createdAt))}${r.updatedAt&&r.createdAt&&r.updatedAt-r.createdAt>60000?' · edited':''}</small></span>${r.text?`<span class="rtx">${esc(String(r.text).slice(0,300))}</span>`:''}${md.length?`<span class="rth">${ph.slice(0,4).map(m=>`<img alt="" src="${esc(okImg(m.thumb))}">`).join('')}${ph.length>4?`<i>+${ph.length-4}</i>`:''}${au.length?`<i class="au">${IC.mic}${au.length}</i>`:''}</span>`:''}</button>`;
+ return`<button class="rcard" data-r="${esc(r.id)}"><span class="rh"><b>${esc(r.createdBy||'Someone')}</b><small>${esc(when(r.createdAt))}${r.updatedAt&&r.createdAt&&r.updatedAt-r.createdAt>60000?' · edited':''}</small></span>${r.text?`<span class="rtx" dir="auto">${esc(String(r.text).slice(0,300))}</span>`:''}${md.length?`<span class="rth">${ph.slice(0,4).map(m=>`<img alt="" src="${esc(okImg(m.thumb))}">`).join('')}${ph.length>4?`<i>+${ph.length-4}</i>`:''}${au.length?`<i class="au">${IC.mic}${au.length}</i>`:''}</span>`:''}</button>`;
 }
 function rlist(list){
  const by=new Map();list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.createdAt||0)-(a.createdAt||0)).forEach(r=>{const k=r.date||'';if(!by.has(k))by.set(k,[]);by.get(k).push(r)});
@@ -641,6 +651,78 @@ function rfolderMenu(fo){
 }
 async function removeReport(r){for(const m of rMedia(r))await del('rmedia',m.id).catch(()=>{});await del('reports',r.id)}
 
+/* ---------- AI: dictation, voice-note text, translation ---------- */
+let aiMod=null;
+async function ai(){if(aiMod)return aiMod;const M=await import(FBU+'firebase-ai.js');aiMod={M,a:M.getAI(fbApp,{backend:new M.GoogleAIBackend()})};return aiMod}
+const AI_MODELS=['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash'];
+async function gen(parts){
+ const{M,a}=await ai();let last;
+ for(const model of AI_MODELS){
+  try{const r=await M.getGenerativeModel(a,{model}).generateContent(parts);const t=r.response.text();if(t&&t.trim())return t.trim();last=new Error('empty')}
+  catch(e){last=e;if(e&&e.code==='api-not-enabled')throw e;if(!/not found|404|not supported|is not available|unsupported/i.test(String(e&&e.message||'')))throw e}
+ }
+ throw last||new Error('no model');
+}
+const aiErr=e=>{const m=String(e&&e.message||'');return e&&e.code==='api-not-enabled'||/SERVICE_DISABLED|has not been used|is disabled/i.test(m)?'AI isn’t switched on yet — the admin needs to turn on AI Logic in Firebase.':/429|quota|RESOURCE_EXHAUSTED|rate/i.test(m)?'Too many requests right now — try again in a minute.':/fetch|network|Failed to fetch/i.test(m)?'No internet connection.':'Couldn’t do that right now — try again.'};
+const isFa=s=>{const fa=(String(s).match(/[؀-ۿ]/g)||[]).length,la=(String(s).match(/[A-Za-z]/g)||[]).length;return fa>la};
+const hashS=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)};
+async function toWav16k(dataURL){
+ const buf=await(await fetch(dataURL)).arrayBuffer(),AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+ const audio=await new Promise((res,rej)=>ac.decodeAudioData(buf,res,rej));try{ac.close()}catch(e){}
+ const sr=16000,len=Math.max(1,Math.ceil(audio.duration*sr)),oc=new OfflineAudioContext(1,len,sr),s=oc.createBufferSource();
+ s.buffer=audio;s.connect(oc.destination);s.start();const ch=(await oc.startRendering()).getChannelData(0);
+ const b=new ArrayBuffer(44+ch.length*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+ch.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,ch.length*2,true);
+ for(let i=0;i<ch.length;i++){const x=Math.max(-1,Math.min(1,ch[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+ const u8=new Uint8Array(b);let bin='';for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(bin);
+}
+async function transcribe(m,btn){
+ btn.disabled=true;btn.textContent='Working…';
+ try{
+  const d=m.data||await loadMedia(m.id);if(!d)throw new Error('no audio');
+  const txt=await gen([{text:'This is a voice note from a millwork installer about their day on site. It may be in Persian (Farsi) or English, or a mix. Write down exactly what is said, in the language spoken. Return only the words, with no notes or headings.'},{inlineData:{mimeType:'audio/wav',data:await toWav16k(d)}}]);
+  m.tx=txt.slice(0,4000);
+  if(repOpen&&repOpen!=='new'&&!m.isNew){const r=reports.find(x=>x.id===repOpen);if(r){const media=rMedia(r).map(x=>x.id===m.id?{...x,tx:m.tx}:x);await upd('reports',r.id,{media})}}
+  drawMedia(!!$('#rText'));
+ }catch(e){btn.disabled=false;btn.textContent='Text';toast(aiErr(e))}
+}
+function repSource(){
+ const ta=$('#rText'),r=repOpen&&repOpen!=='new'?reports.find(x=>x.id===repOpen):null,text=ta?ta.value:(r&&r.text)||'';
+ const tx=repMedia.filter(m=>!m.removed&&m.type==='audio'&&m.tx).map((m,i)=>`Voice note ${i+1}: ${m.tx}`);
+ return[text.trim(),...tx].filter(Boolean).join('\n\n');
+}
+function setTrButton(){
+ const b=$('#rTr');if(!b)return;const src=repSource();b.hidden=!src;b.textContent=isFa(src)?'Translate to English':'ترجمه به فارسی';
+ const r=repOpen&&repOpen!=='new'?reports.find(x=>x.id===repOpen):null,o=$('#rTrOut');
+ if(r&&r.tr&&r.tr.of===hashS(src)&&typeof r.tr.text==='string'){o.hidden=false;o.textContent=r.tr.text;o.dir='auto'}else{o.hidden=true;o.textContent=''}
+}
+async function translateRep(){
+ const b=$('#rTr'),o=$('#rTrOut'),src=repSource();if(!src)return;const to=isFa(src)?'English':'Persian (Farsi)';
+ b.disabled=true;const lab=b.textContent;b.textContent='Translating…';
+ try{
+  const t=(await gen([{text:`Translate this end-of-day site report from a millwork company into ${to}. Keep measurements, numbers, names and product codes exactly as written. Return only the translation.\n\n${src}`}])).slice(0,8000);
+  o.hidden=false;o.textContent=t;o.dir='auto';
+  const r=repOpen&&repOpen!=='new'?reports.find(x=>x.id===repOpen):null;
+  if(r&&!repDirty)upd('reports',r.id,{tr:{to,of:hashS(src),text:t}}).catch(()=>{});
+ }catch(e){toast(aiErr(e))}
+ b.disabled=false;b.textContent=lab;
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dict=null,dictLang=ls.get('am-dlang','en-US')==='fa-IR'?'fa-IR':'en-US';
+function toggleDict(){
+ const btn=$('#dMic'),ta=$('#rText');if(!btn||!ta)return;
+ if(dict){dict.stop();return}
+ if(!SR){toast('This browser can’t dictate — use the microphone on your keyboard');return}
+ const r=new SR(),base=ta.value;let fin='';
+ r.lang=dictLang;r.continuous=true;r.interimResults=true;
+ const join=x=>(base+(base&&!/\s$/.test(base)?' ':'')+x);
+ r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t}ta.value=join(fin+tmp);repDirty=true;setTrButton()};
+ r.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'Allow the microphone to dictate':e.error==='language-not-supported'?'This phone can’t dictate in that language — use the keyboard microphone':e.error==='no-speech'?'Didn’t hear anything':'Dictation stopped')};
+ r.onend=()=>{dict=null;btn.classList.remove('rec');btn.querySelector('span').textContent='Dictate';ta.value=join(fin).replace(/\s+$/,'');setTrButton()};
+ dict=r;btn.classList.add('rec');btn.querySelector('span').textContent='Stop';
+ try{r.start()}catch(e){dict=null;btn.classList.remove('rec');btn.querySelector('span').textContent='Dictate';toast('Dictation couldn’t start')}
+}
+
 /* report page */
 let repOpen=null,repPending=null,repMedia=[],repDirty=false,repRec=null;
 const mediaCache=new Map();
@@ -660,31 +742,36 @@ function openReport(id){
  if(ed){
   b.innerHTML=`<label class="rl">Date<input type="date" id="rDate"></label>
   <p class="tip" style="margin:4px 0 0">Report by <b>${esc(isNew?me:(r.createdBy||''))}</b></p>
-  <label class="rl">What was done today<textarea id="rText" maxlength="5000" placeholder="Work done, any problems, materials needed…"></textarea></label>
+  <div class="rlh"><span>What was done today</span><span class="dk"><button class="chipb" id="dLang" aria-label="Dictation language"></button><button class="chipb" id="dMic">${IC.mic}<span>Dictate</span></button></span></div>
+  <textarea id="rText" class="rta" dir="auto" maxlength="5000" placeholder="Work done, any problems, materials needed… (or tap Dictate and speak)"></textarea>
+  <div class="trw"><button class="btn" id="rTr" hidden></button><div id="rTrOut" class="rview tr" hidden></div></div>
   <h4 class="rmh">Photos and voice notes</h4><div id="rMedia" class="rmed"></div>
   <div class="radd"><button class="btn" id="rCamB">${IC.cam}Photo</button><button class="btn" id="rLibB">${IC.pic}Gallery</button><button class="btn" id="rRec">${IC.mic}<span>Voice</span></button></div>
   <p class="tip">Up to 12 photos and voice notes. Voice notes can be up to 2 minutes.</p>
   ${isNew?'':'<div class="srow"><button class="btn warn" id="rDel">Delete report</button></div>'}`;
   b.querySelector('#rDate').value=r?r.date||todayStr():todayStr();b.querySelector('#rText').value=r?r.text||'':'';
-  b.querySelector('#rDate').onchange=b.querySelector('#rText').oninput=()=>{repDirty=true};
+  b.querySelector('#rDate').onchange=()=>{repDirty=true};b.querySelector('#rText').oninput=()=>{repDirty=true;setTrButton()};
+  const dl=b.querySelector('#dLang');dl.textContent=dictLang==='fa-IR'?'فا':'EN';dl.onclick=()=>{dictLang=dictLang==='fa-IR'?'en-US':'fa-IR';ls.set('am-dlang',dictLang);dl.textContent=dictLang==='fa-IR'?'فا':'EN';if(dict)dict.stop()};
+  b.querySelector('#dMic').onclick=toggleDict;
   b.querySelector('#rCamB').onclick=()=>$('#rCam').click();b.querySelector('#rLibB').onclick=()=>$('#rLib').click();
   b.querySelector('#rRec').onclick=toggleRec;
   const d=b.querySelector('#rDel');if(d)d.onclick=async()=>{if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='Tap again to delete this report';return}d.disabled=true;try{repDirty=false;const rr=r;closeReport(true);location.hash='rfolder-'+rr.folder;await removeReport(rr);toast('Report deleted')}catch(e){toast('Couldn’t delete — try again')}};
  }else{
   b.innerHTML=`<p class="rdate">${esc(dayLabel(r.date))}</p><p class="tip" style="margin:0">Report by <b>${esc(r.createdBy||'')}</b> · ${esc(new Date(+r.createdAt||Date.now()).toLocaleString())}</p>
-  ${r.text?`<div class="rview"></div>`:''}<div id="rMedia" class="rmed"></div><p class="tip">Only the phone that sent this report, or the admin, can change it.</p>`;
+  ${r.text?`<div class="rview" dir="auto"></div>`:''}<div class="trw"><button class="btn" id="rTr" hidden></button><div id="rTrOut" class="rview tr" hidden></div></div><div id="rMedia" class="rmed"></div><p class="tip">Only the phone that sent this report, or the admin, can change it.</p>`;
   if(r.text)b.querySelector('.rview').textContent=r.text;
  }
- drawMedia(ed);
+ drawMedia(ed);setTrButton();const trb=b.querySelector('#rTr');if(trb)trb.onclick=translateRep;
  $('#rep').classList.add('on');document.body.classList.add('noscroll');b.scrollTop=0;
 }
 function drawMedia(ed){
  const box=$('#rMedia');if(!box)return;const list=repMedia.filter(m=>!m.removed);
- box.innerHTML=list.length?list.map(m=>m.type==='photo'?`<div class="mi"><img alt="Photo" src="${esc(okImg(m.thumb))}" data-full="${esc(m.id)}">${ed?`<button class="mx" data-rm="${esc(m.id)}" aria-label="Remove">✕</button>`:''}</div>`:`<div class="mi au"><audio controls preload="none" data-au="${esc(m.id)}"></audio><small>${m.dur?Math.round(m.dur)+' s':''}</small>${ed?`<button class="mx" data-rm="${esc(m.id)}" aria-label="Remove">✕</button>`:''}</div>`).join(''):(ed?'':'<p class="tip">No photos or voice notes.</p>');
+ box.innerHTML=list.length?list.map(m=>m.type==='photo'?`<div class="mi"><img alt="Photo" src="${esc(okImg(m.thumb))}" data-full="${esc(m.id)}">${ed?`<button class="mx" data-rm="${esc(m.id)}" aria-label="Remove">✕</button>`:''}</div>`:`<div class="mi au"><div class="aur"><audio controls preload="none" data-au="${esc(m.id)}"></audio><small>${m.dur?Math.round(m.dur)+' s':''}</small>${m.tx?'':`<button class="txb" data-tx="${esc(m.id)}">Text</button>`}</div>${m.tx?`<p class="tx" dir="auto">${esc(m.tx)}</p>`:''}${ed?`<button class="mx" data-rm="${esc(m.id)}" aria-label="Remove">✕</button>`:''}</div>`).join(''):(ed?'':'<p class="tip">No photos or voice notes.</p>');
  box.querySelectorAll('audio[data-au]').forEach(a=>{const m=repMedia.find(x=>x.id===a.dataset.au);if(m.data)a.src=m.data;else loadMedia(m.id).then(u=>{if(u)a.src=u})});
 }
 $('#rBody').addEventListener('click',async e=>{
  const rm=e.target.closest('[data-rm]');if(rm){const m=repMedia.find(x=>x.id===rm.dataset.rm);if(m){if(m.isNew)repMedia=repMedia.filter(x=>x!==m);else m.removed=true;repDirty=true;drawMedia(true)}return}
+ const tb=e.target.closest('[data-tx]');if(tb){const m=repMedia.find(x=>x.id===tb.dataset.tx);if(m){await transcribe(m,tb);setTrButton()}return}
  const im=e.target.closest('[data-full]');if(im){const m=repMedia.find(x=>x.id===im.dataset.full);$('#lbImg').src=okImg(m.thumb);$('#lb').classList.add('on');const u=m.data||await loadMedia(m.id);if(u&&$('#lb').classList.contains('on'))$('#lbImg').src=u}
 });
 $('#lb').addEventListener('click',()=>$('#lb').classList.remove('on'));
@@ -720,7 +807,7 @@ $('#rSave').addEventListener('click',async()=>{
  try{
   const isNew=repOpen==='new',rid=isNew?uid():repOpen,now=Date.now();
   for(const m of repMedia){if(m.removed&&!m.isNew)await del('rmedia',m.id).catch(()=>{});else if(m.isNew&&!m.removed){await put('rmedia',m.id,{data:m.data,type:m.type,report:rid,createdAt:now});mediaCache.set(m.id,m.data)}}
-  const media=live.map(m=>m.type==='photo'?{id:m.id,type:'photo',thumb:m.thumb}:{id:m.id,type:'audio',dur:Math.round(m.dur||0)});
+  const media=live.map(m=>m.type==='photo'?{id:m.id,type:'photo',thumb:m.thumb}:Object.assign({id:m.id,type:'audio',dur:Math.round(m.dur||0)},m.tx?{tx:m.tx}:{}));
   if(isNew)await put('reports',rid,{folder:curRF,date,text:text.trim(),media,createdBy:me,createdDevice:deviceId,createdAt:now,updatedAt:now,updatedBy:me});
   else await upd('reports',rid,{date,text:text.trim(),media,updatedAt:now,updatedBy:me});
   repDirty=false;const f=curRF;closeReport(true);location.hash='rfolder-'+f;toast('Report saved');
@@ -730,6 +817,7 @@ function closeReport(force){
  if(!repOpen)return true;
  if(!force&&repDirty){sheet(`<div class="shh"><h3>Discard changes?</h3></div><p class="tip" style="margin-top:0">This report hasn’t been saved.</p><div class="srow"><button class="btn" data-close>Keep editing</button><button class="btn warn" id="dsc">Discard</button></div>`,r=>{r.querySelector('#dsc').onclick=()=>{repDirty=false;closeSheet();const f=curRF;closeReport(true);location.hash=f?'rfolder-'+f:'reports'}});return false}
  if(repRec){try{repRec.stop()}catch(e){}}
+ if(dict){try{dict.stop()}catch(e){}}
  repOpen=null;repMedia=[];repDirty=false;$('#rep').classList.remove('on');$('#lb').classList.remove('on');document.body.classList.remove('noscroll');$('#rBody').innerHTML='';return true;
 }
 $('#rBack').addEventListener('click',()=>{const f=curRF;if(closeReport(false))location.hash=f?'rfolder-'+f:'reports'});
