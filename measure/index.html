@@ -887,9 +887,9 @@ const myOpen=()=>myEntries.find(isOpen);
 setInterval(()=>{if(section!=='time')return;document.querySelectorAll('[data-live]').forEach(el=>{const e=myEntries.concat(allEntries).find(x=>x.id===el.dataset.live);if(e)el.textContent=durTxt(worked(e))})},15000);
 
 function tprojSelect(id,sel){return`<select id="${id}">${tprojects.length?'':'<option value="">No projects yet</option>'}${tprojects.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`}
-function entryRow(e,adm){
+function entryRow(e,adm,tap=adm){
  const open=isOpen(e),flags=[open?'<i class="tf on">On the clock</i>':'',e.auto?'<i class="tf au">Auto-closed</i>':'',e.editedAt?'<i class="tf ed">Edited</i>':'',(!e.startLoc&&!e.endLoc)?'<i class="tf nl">No location</i>':'',adm?siteFlag(e):''].join('');
- return`<${adm?'button':'div'} class="trow"${adm?` data-te="${esc(e.id)}"`:''}><span class="tl"><b>${adm?esc(e.person)+' · ':''}${esc(eProj(e))}</b><small>${tclock(e.start)} – ${open?'now':tclock(endOf(e))}${+e.breakMin?` · break ${+e.breakMin}m`:''}${adm?' · '+esc(dayName(ymd(e.start))):''}</small>${flags?`<span class="tfs">${flags}</span>`:''}${e.note?`<small class="tn">${esc(e.note)}</small>`:''}</span><span class="th"${open?` data-live="${esc(e.id)}"`:''}>${durTxt(worked(e))}</span></${adm?'button':'div'}>`;
+ return`<${tap?'button':'div'} class="trow"${tap?` data-te="${esc(e.id)}"`:''}><span class="tl"><b>${adm?esc(e.person)+' · ':''}${esc(eProj(e))}</b><small>${tclock(e.start)} – ${open?'now':tclock(endOf(e))}${+e.breakMin?` · break ${+e.breakMin}m`:''}${adm?' · '+esc(dayName(ymd(e.start))):''}</small>${flags?`<span class="tfs">${flags}</span>`:''}${e.note?`<small class="tn">${esc(e.note)}</small>`:''}</span><span class="th"${open?` data-live="${esc(e.id)}"`:''}>${durTxt(worked(e))}</span></${tap?'button':'div'}>`;
 }
 function renderTime(){
  const v=$('#view'),adm=isAdmin();$('#fab').hidden=true;if(adm)adminSub();
@@ -906,7 +906,7 @@ function renderTime(){
  ${status}
  ${adm?`<div class="sec"><h2>On the clock now</h2><small class="tmut">${onNow.length}</small></div>${onNow.length?`<div class="tlist">${onNow.map(e=>entryRow(e,true)).join('')}</div>`:'<p class="tip">Nobody is on the clock right now.</p>'}`:''}
  <div class="sec"><h2>My hours</h2><small class="tmut">This week ${durTxt(wkH)}</small></div>
- ${days.length?days.map(d=>{const l=mine.filter(e=>ymd(e.start)===d);return`<div class="tday"><span>${esc(dayName(d))}</span><span>${durTxt(l.reduce((s,e)=>s+worked(e),0))}</span></div><div class="tlist">${l.map(e=>entryRow(e,false)).join('')}</div>`}).join(''):'<p class="tip">No hours in the last 3 weeks.</p>'}
+ ${days.length?days.map(d=>{const l=mine.filter(e=>ymd(e.start)===d);return`<div class="tday"><span>${esc(dayName(d))}</span><span>${durTxt(l.reduce((s,e)=>s+worked(e),0))}</span></div><div class="tlist">${l.map(e=>entryRow(e,false,adm)).join('')}</div>`}).join(''):'<p class="tip">No hours in the last 3 weeks.</p>'}
  <p class="tip">If you forget to stop, the clock stops by itself at ${minTxt(autoMin())} and is marked for the admin to fix.</p>`;
  const q=s=>v.querySelector(s);
  if(q('#tName'))q('#tName').onclick=()=>nameSheet(false);
@@ -914,7 +914,7 @@ function renderTime(){
  if(q('#tProjs'))q('#tProjs').onclick=tprojList;
  if(q('#tStart'))q('#tStart').onclick=clockIn;
  if(q('#tStop'))q('#tStop').onclick=()=>clockOutSheet(op);
- v.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>entrySheet(allEntries.find(x=>x.id===b.dataset.te)));
+ v.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>entrySheet(allEntries.find(x=>x.id===b.dataset.te)||myEntries.find(x=>x.id===b.dataset.te)));
 }
 async function clockIn(){
  if(!me){nameSheet(false);return}if(myOpen()){toast('You are already on the clock');return}
