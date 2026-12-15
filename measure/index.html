@@ -69,6 +69,8 @@ svg{display:block}
 .tadm{display:flex;gap:6px;margin-left:auto}
 .tbr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.tbr button{height:44px;border-radius:10px;background:var(--key);font-weight:600;font-size:14px}.tbr button.on{background:var(--pri);color:#fff}
 .tloc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0;font-size:14px}.tloc span{flex:1 1 100%}.tloc a{font-weight:600}
+.tpmap{height:280px;border-radius:12px;overflow:hidden;margin-top:10px;border:1px solid var(--line);background:var(--key);position:relative;z-index:0;touch-action:none}.tpmap .tip{padding:12px}
+.tpin span{display:block;width:30px;height:30px;border-radius:50% 50% 50% 0;background:#d0311f;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .tpres{display:flex;flex-direction:column;gap:4px;margin-top:6px}.tpres button{text-align:start;padding:10px 12px;border-radius:10px;background:var(--key);font-size:14px}.tpres small{color:var(--mut);font-size:11px}
 .tpr span{flex:1;min-width:0;display:flex;flex-direction:column}.tpr small{color:var(--mut);font-size:12px}.tsh{margin:18px 0 4px;font-size:16px}
 #sh input[type=time]{display:block;width:100%;margin-top:4px;height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;font-size:16px;color:var(--ink)}
@@ -943,37 +945,65 @@ function siteFlag(e){const s=siteDist(e,'startLoc'),t=siteDist(e,'endLoc');if(!s
  if((!s||s.ok)&&(!t||t.ok))return'<i class="tf on">At site</i>';
  return[s&&!s.ok?`<i class="tf au">Start ${distTxt(s.d)} away</i>`:'',t&&!t.ok?`<i class="tf au">Stop ${distTxt(t.d)} away</i>`:''].join('')}
 const offSite=e=>{const s=siteDist(e,'startLoc'),t=siteDist(e,'endLoc');return!!((s&&!s.ok)||(t&&!t.ok))};
-function parseLatLng(s){s=String(s||'');let m=/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s)||/[?&](?:q|ll|query)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(s)||/^\s*(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/.exec(s);
+function parseLatLng(s){s=String(s||'');let m=/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(s)||/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s)||/(-?\d{1,3}\.\d{3,})\s*[, ]\s*(-?\d{1,3}\.\d{3,})/.exec(s)||/[?&](?:q|ll|query)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(s)||/^\s*(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/.exec(s);
  if(!m)return null;const lat=+m[1],lng=+m[2];return Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat:+lat.toFixed(6),lng:+lng.toFixed(6)}:null}
+let leafP=null;
+const loadLeaflet=()=>leafP||(leafP=new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='leaflet/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='leaflet/leaflet.js';s.onload=()=>res(window.L);s.onerror=()=>{leafP=null;rej(new Error('leaflet'))};document.head.appendChild(s)}));
+async function geoSearch(t){
+ const clean=t.replace(/\b(unit|suite|ste|apt|#)\s*[\w-]+\b,?/ig,'').replace(/^\s*\w+\s*-\s*(?=\d)/,'').replace(/\s+/g,' ').trim();
+ const out=[];
+ try{const r=await withTO(fetch('https://photon.komoot.io/api/?limit=6&lat=49.25&lon=-123.1&q='+encodeURIComponent(clean)).then(x=>x.json()),9000,'geo');
+  (r.features||[]).forEach(f=>{const p=f.properties||{},c=f.geometry&&f.geometry.coordinates;if(!c)return;out.push({lat:c[1],lng:c[0],addr:[p.housenumber&&p.street?p.housenumber+' '+p.street:p.name||p.street,p.city||p.district,p.state].filter(Boolean).join(', ')})})}catch(e){}
+ if(!out.length)try{const r=await withTO(fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=ca,us&q='+encodeURIComponent(clean)).then(x=>x.json()),9000,'geo');
+  r.forEach(g=>out.push({lat:+g.lat,lng:+g.lon,addr:String(g.display_name).split(',').slice(0,4).join(',')}))}catch(e){}
+ return out.map(x=>({lat:+(+x.lat).toFixed(6),lng:+(+x.lng).toFixed(6),addr:x.addr||''}));
+}
 function tprojSheet(p){
  if(!isAdmin()){toast('Only the admin can add or change projects');return}
- let loc=p&&p.loc?{...p.loc}:null;
+ let loc=p&&p.loc?{...p.loc}:null,map=null,mk=null,circ=null;
  sheet(`<div class="shh"><h3>${p?'Edit project':'New project'}</h3><button class="x" data-close>Cancel</button></div>
  <label>Project name<input type="text" id="tpn" maxlength="80" placeholder="e.g. NexxMD Clinic"></label>
  <label>Site location</label><div class="tloc" id="tpLoc"></div>
- <div style="display:flex;gap:6px"><input type="text" id="tpq" placeholder="Search an address" style="flex:1"><button class="btn" id="tpS" style="flex:none;width:84px;height:46px;margin-top:4px">Search</button></div>
+ <div style="display:flex;gap:6px"><input type="text" id="tpq" placeholder="Search: street address, city" style="flex:1"><button class="btn" id="tpS" style="flex:none;width:84px;height:46px;margin-top:4px">Search</button></div>
  <div id="tpR" class="tpres"></div>
+ <div id="tpMap" class="tpmap"><p class="tip">Loading map…</p></div>
+ <p class="tip" style="margin:4px 0 0">Tap the map to put the pin on the site. Drag the pin to adjust.</p>
  <div class="srow" style="margin-top:8px"><button class="btn" id="tpHere">📍 Use where I am now</button></div>
- <label>…or paste a Google Maps link or “lat, lng”<input type="text" id="tpll" placeholder="49.3196, -123.0724"></label>
+ <label>…or paste coordinates (“49.3196, -123.0724”) or a full Google Maps link<input type="text" id="tpll" placeholder="49.3196, -123.0724"></label><p id="tpllm" class="tip" style="margin:2px 0 0"></p>
  <label>Counts as “at site” within<select id="tpr">${[100,200,300,500,1000].map(r=>`<option value="${r}">${r<1000?r+' m':'1 km'}</option>`).join('')}</select></label>
  <div class="srow"><button class="btn pri" id="tpok">${p?'Save':'Create project'}</button></div>`,r=>{
   const q=s=>r.querySelector(s),i=q('#tpn');i.value=p?p.name||'':'';q('#tpr').value=String(loc&&loc.r||300);if(!p)setTimeout(()=>i.focus(),60);
-  const show=()=>{q('#tpLoc').innerHTML=loc?`<span>✅ ${esc(loc.addr||`${loc.lat}, ${loc.lng}`)}</span><a href="${mapLink(loc)}" target="_blank" rel="noopener">Check on map</a><button class="lnk warn" id="tpClr">Remove</button>`:'<span class="tmut">No location yet — hours can’t be checked against the site.</span>';const c=q('#tpClr');if(c)c.onclick=()=>{loc=null;show()}};show();
+  const rad=()=>+q('#tpr').value||300;
+  const show=()=>{q('#tpLoc').innerHTML=loc?`<span>✅ ${esc(loc.addr||`${loc.lat}, ${loc.lng}`)}</span><a href="${mapLink(loc)}" target="_blank" rel="noopener">Open in Google Maps</a><button class="lnk warn" id="tpClr">Remove</button>`:'<span class="tmut">No location yet — search, tap the map, or use where you are.</span>';const c=q('#tpClr');if(c)c.onclick=()=>{loc=null;show();drawPin(false)}};
+  const drawPin=(fly)=>{if(!map)return;const L=window.L;if(!loc){if(mk){map.removeLayer(mk);mk=null}if(circ){map.removeLayer(circ);circ=null}return}
+   const ll=[loc.lat,loc.lng];if(!mk){mk=L.marker(ll,{draggable:true,icon:L.divIcon({className:'tpin',html:'<span></span>',iconSize:[30,30],iconAnchor:[15,30]})}).addTo(map);mk.on('dragend',()=>{const g=mk.getLatLng();setLoc({lat:g.lat,lng:g.lng,addr:'Pin on map'},false)})}else mk.setLatLng(ll);
+   if(!circ)circ=L.circle(ll,{radius:rad(),color:'#1fa34a',weight:2,fillOpacity:.12}).addTo(map);else{circ.setLatLng(ll);circ.setRadius(rad())}
+   if(fly)map.setView(ll,Math.max(map.getZoom(),17))};
+  const setLoc=(l,fly=true)=>{loc={lat:+(+l.lat).toFixed(6),lng:+(+l.lng).toFixed(6),addr:l.addr||''};show();drawPin(fly)};
+  show();
+  q('#tpr').onchange=()=>drawPin(false);
+  loadLeaflet().then(L=>{const el=q('#tpMap');if(!el||!el.isConnected)return;el.innerHTML='';
+   map=L.map(el,{zoomControl:true,attributionControl:true}).setView(loc?[loc.lat,loc.lng]:[49.27,-123.1],loc?17:11);
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+   map.on('click',e=>setLoc({lat:e.latlng.lat,lng:e.latlng.lng,addr:'Pin on map'},false));drawPin(false);setTimeout(()=>map.invalidateSize(),300)})
+  .catch(()=>{const el=q('#tpMap');if(el)el.innerHTML='<p class="tip">The map couldn’t load. Use the search, your location, or coordinates.</p>'});
   const search=async()=>{const t=q('#tpq').value.trim();if(!t)return;const b=q('#tpS');b.disabled=true;b.textContent='…';
-   try{const res=await withTO(fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=ca,us&q='+encodeURIComponent(t),{headers:{'Accept-Language':'en'}}).then(x=>x.json()),10000,'geo');
-    q('#tpR').innerHTML=res.length?res.map((x,j)=>`<button data-gr="${j}">${esc(x.display_name)}</button>`).join('')+'<small>Search by © OpenStreetMap</small>':'<p class="tip">Nothing found — try adding the city, or use a Google Maps link.</p>';
-    q('#tpR').querySelectorAll('[data-gr]').forEach(x=>x.onclick=()=>{const g=res[+x.dataset.gr];loc={lat:+(+g.lat).toFixed(6),lng:+(+g.lon).toFixed(6),addr:String(g.display_name).split(',').slice(0,4).join(',')};q('#tpR').innerHTML='';show()})}
-   catch(e){q('#tpR').innerHTML='<p class="tip">Search isn’t working right now — use a Google Maps link instead.</p>'}
+   const res=await geoSearch(t);
+   q('#tpR').innerHTML=res.length?res.map((x,j)=>`<button data-gr="${j}">${esc(x.addr||x.lat+', '+x.lng)}</button>`).join('')+'<small>Pick one, then check the pin on the map. Search by © OpenStreetMap</small>':'<p class="tip">Nothing found. Zoom the map to the site and tap it instead.</p>';
+   q('#tpR').querySelectorAll('[data-gr]').forEach(x=>x.onclick=()=>{setLoc(res[+x.dataset.gr]);q('#tpR').innerHTML=''});
    b.disabled=false;b.textContent='Search'};
   q('#tpS').onclick=search;q('#tpq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search()}};
   q('#tpHere').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;b.textContent='Getting location…';const l=await getLoc();b.disabled=false;b.textContent='📍 Use where I am now';
-   if(!l){toast('Couldn’t get your location — allow location for this site');return}loc={lat:l.lat,lng:l.lng,addr:`Where I was on ${new Date().toLocaleDateString()} (±${l.acc} m)`};show()};
-  q('#tpll').oninput=()=>{const l=parseLatLng(q('#tpll').value);if(l){loc={...l,addr:''};show()}};
+   if(!l){toast('Couldn’t get your location — allow location for this site');return}setLoc({lat:l.lat,lng:l.lng,addr:`Where I was on ${new Date().toLocaleDateString()} (±${l.acc} m)`})};
+  q('#tpll').oninput=()=>{const v=q('#tpll').value.trim(),m=q('#tpllm'),l=parseLatLng(v);
+   if(l){setLoc({...l,addr:''});m.textContent='✅ Location set from what you pasted.'}
+   else if(/goo\.gl|maps\.app|g\.co\//i.test(v))m.textContent='Short share links can’t be read. In Google Maps, press and hold on the site — the numbers (like 49.3196, -123.0724) appear at the top. Copy those and paste them here.';
+   else m.textContent=v?'Couldn’t read a location from that.':''};
   const go=async()=>{const name=i.value.trim().slice(0,80);if(!name){i.focus();return}
    if(tprojects.some(x=>x.id!==(p&&p.id)&&pkey(x.name)===pkey(name))){toast('A project with that name already exists');return}
-   const L=loc?{lat:loc.lat,lng:loc.lng,r:+q('#tpr').value||300,addr:loc.addr||''}:null;
-   try{if(p){await upd('tprojects',p.id,{name,loc:L,updatedAt:Date.now()});toast('Project saved')}
-    else{const id=uid(),now=Date.now();await put('tprojects',id,{name,loc:L,createdAt:now,createdBy:me,updatedAt:now});ls.set('am-tproj',id);toast('Project created')}
+   const Lc=loc?{lat:loc.lat,lng:loc.lng,r:rad(),addr:loc.addr||''}:null;
+   try{if(p){await upd('tprojects',p.id,{name,loc:Lc,updatedAt:Date.now()});toast('Project saved')}
+    else{const id=uid(),now=Date.now();await put('tprojects',id,{name,loc:Lc,createdAt:now,createdBy:me,updatedAt:now});ls.set('am-tproj',id);toast('Project created')}
     tprojList()}
    catch(err){toast(err&&err.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t save — try again')}};
   q('#tpok').onclick=go;
