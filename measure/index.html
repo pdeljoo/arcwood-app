@@ -139,6 +139,27 @@ svg{display:block}
 .gva{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:12px;background:rgba(0,0,0,.45);color:#fff;font-size:36px;line-height:1;display:grid;place-items:center}
 .gva.l{left:6px}.gva.r{right:6px}@media(hover:none){.gva{display:none!important}}
 .gvh{margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#999}
+#trv{position:fixed;inset:0;z-index:64;background:#5b6573;display:none;flex-direction:column}#trv.on{display:flex}
+.trvb{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.trvb>button{height:44px;flex:none}.trvb #trvC{width:44px;border-radius:22px;display:grid;place-items:center;background:var(--key);color:var(--ink)}.trvb .btn{padding:0 16px;width:auto}
+.trvb .gvt small{color:var(--mut)}
+#trvPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 8px calc(16px + env(safe-area-inset-bottom))}
+.rp-stage{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:min-content}.trvb #trvZ{padding:0 12px}
+.rp-wrap{position:relative;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.35);background:#fff;overflow:hidden}
+.rp-wrap .rp-page{position:absolute;left:0;top:0;transform-origin:0 0}
+.rp-off{position:fixed;left:-20000px;top:0;width:816px}
+.rp-page{width:816px;height:1056px;background:#fff;color:#14202e;font:12px/1.35 Inter,system-ui,sans-serif;padding:40px 44px 30px;display:flex;flex-direction:column;box-sizing:border-box}
+.rp-body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:16px}.rp-body>*{flex:none}
+.rp-foot{flex:none;height:24px;box-sizing:border-box;font-size:10px;color:#7a8594;text-align:center;padding-top:8px;border-top:1px solid #e3e7ee}
+.rp-head{display:flex;align-items:center;gap:16px;border-bottom:3px solid #1f5aa6;padding-bottom:12px}.rp-head img{height:44px;width:148px;flex:none}.rp-head h1,.rp-head p{white-space:nowrap}
+.rp-head h1{margin:0;font:700 30px/1 'Barlow Condensed',sans-serif;color:#14202e}.rp-head p{margin:4px 0 0;font-size:14px;color:#3d4a5a}
+.rp-meta{margin-left:auto;display:flex;flex-direction:column;gap:2px;text-align:right;font-size:11px;color:#3d4a5a}
+.rp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rp-kpi div{border:1px solid #dfe4ec;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}.rp-kpi b{font:700 26px/1 'Barlow Condensed',sans-serif}.rp-kpi span{font-size:11px;color:#6b7686;margin-top:4px}.rp-kpi .w b{color:#b25d00}
+.rp-sec h3{margin:0 0 6px;font:700 17px/1.1 'Barlow Condensed',sans-serif;color:#1f5aa6}
+.rp-t{width:100%;border-collapse:collapse;font-size:11.5px}.rp-t th{background:#eef2f8;text-align:left;font-weight:700;padding:6px 7px;border-bottom:1px solid #cfd7e3}.rp-t td{padding:5px 7px;border-bottom:1px solid #edf0f4;vertical-align:top}
+.rp-t.num td:not(:first-child),.rp-t.num th:not(:first-child){text-align:right}.rp-t.dg{font-size:10.5px}.rp-t.dg td,.rp-t.dg th{padding:4px 5px}.rp-t.dg td:first-child{white-space:nowrap}.rp-t.ent td:first-child{white-space:nowrap}
+.rp-t.ent td:nth-child(7),.rp-t.ent th:nth-child(7){text-align:right;font-weight:700}.rp-t td small{display:block;color:#6b7686;font-style:italic}
+.rp-t tr:last-child td{border-bottom:0}.rp-w{color:#b25d00;font-weight:600}.rp-empty{color:#6b7686;font-size:14px}
 #lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain}
 #login{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #login[hidden]{display:none}
@@ -327,6 +348,7 @@ svg{display:block}
 </div>
 <section id="rep" aria-label="Daily report"><div class="top"><button class="ib" id="rBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="rHome" aria-label="Home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg></button><div class="ttl"><b id="rTitle">Report</b><small id="rSub"></small></div><button class="rsave" id="rSave">Save</button></div><div class="rbody" id="rBody"></div></section>
 <div id="lb" role="dialog" aria-label="Photo"><img id="lbImg" alt="Report photo"></div>
+<div id="trv" role="dialog" aria-label="Time report"><div class="trvb"><button id="trvC" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="gvt"><b>Time report</b><small id="trvN"></small></div><button class="btn" id="trvZ" aria-label="Zoom">🔍</button><button class="btn" id="trvX">Excel</button><button class="btn pri" id="trvP">PDF</button></div><div id="trvPages"></div></div>
 <div id="gv" role="dialog" aria-label="Photos"><div class="gvb"><button id="gvC" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="gvt"><b id="gvHead"></b><small><span id="gvN"></span> <span id="gvSub"></span></small></div><button id="gvEd" class="gve" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button></div><div id="gvStage"><div id="gvTrack"></div><button id="gvP" class="gva l" aria-label="Previous">‹</button><button id="gvX" class="gva r" aria-label="Next">›</button></div><p class="gvh">Swipe for more · pinch or double-tap to zoom</p></div>
 <input type="file" id="rCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="rLib" accept="image/*" multiple hidden>
@@ -1084,7 +1106,7 @@ function renderTimeReport(){
  <label>Project<select id="rJ"><option value="">All projects</option>${projs.map(([k,n])=>`<option value="${esc(k)}"${k===tRep.project?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
  <div class="trq"><button data-rq="week">This week</button><button data-rq="lweek">Last week</button><button data-rq="month">This month</button><button data-rq="lmonth">Last month</button></div>
  ${tRep.loading?'<p class="note">Loading…</p>':`
- <div class="ttot"><span><b>${durTxt(tot)}</b><small>${hrs(tot)} hours · ${ents(rows.length)}</small></span><button class="btn pri" id="rX" ${rows.length?'':'disabled'}>Download Excel</button></div>
+ <div class="ttot"><span><b>${durTxt(tot)}</b><small>${hrs(tot)} hours · ${ents(rows.length)}</small></span><button class="btn pri" id="rV">View report</button></div>
  ${flagged?`<p class="twarn">⚠ ${ents(flagged)} closed automatically — tap ${flagged===1?'it':'them'} below to set the real end time.</p>`:''}${away?`<p class="twarn">📍 ${ents(away)} started or stopped away from the project site.</p>`:''}
  <div class="seg tseg">${[['person','By person'],['project','By project'],['day','By day']].map(([k,l])=>`<button data-rg="${k}"${tRep.group===k?' class="on"':''}>${l}</button>`).join('')}</div>
  <div class="tsum">${g.map(x=>`<div class="tsr"><span>${esc(tRep.group==='day'?dayName(x.k):x.k)}${x.flag?' <i class="tf au">'+x.flag+' to check</i>':''}</span><small>${tRep.group==='day'?ents(x.n):plural(new Set([...x.days].map(d=>d.split('|')[0])).size,'day')}</small><b>${durTxt(x.h)}</b></div>`).join('')||'<p class="tip">No hours in this range.</p>'}</div>
@@ -1099,12 +1121,12 @@ function renderTimeReport(){
  v.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{tRep.group=b.dataset.rg;renderTimeReport()});
  v.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>entrySheet(rows.find(x=>x.id===b.dataset.te)));
  if(q('#rAdd'))q('#rAdd').onclick=()=>entrySheet(null);
- if(q('#rX'))q('#rX').onclick=()=>exportTimeXlsx(rows);
+ if(q('#rV'))q('#rV').onclick=()=>openTimeDoc(rows);
 }
 let xlsxP=null;
 const loadXlsx=()=>xlsxP||(xlsxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxP=null;rej(new Error('xlsx'))};document.head.appendChild(s)}));
-async function exportTimeXlsx(rows){
- const b=$('#rX');if(b){b.disabled=true;b.textContent='Preparing…'}
+async function exportTimeXlsx(rows,b){
+ const lab=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Making Excel…'}
  try{
   const X=await loadXlsx(),wb=X.utils.book_new(),pn=tRep.person?(rows[0]&&rows[0].person)||tRep.person:'Everyone',jn=tRep.project?eProj(rows[0]||{project:tRep.project}):'All projects';
   const st=e=>isOpen(e)?'On the clock':e.auto&&!e.editedAt?'Auto-closed — check':e.editedAt?'Edited by '+(e.editedBy||'admin'):'';
@@ -1121,13 +1143,93 @@ async function exportTimeXlsx(rows){
   const add=(aoa,name,w)=>{const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=w.map(x=>({wch:x}));X.utils.book_append_sheet(wb,ws,name)};
   add(sum,'Summary',[28,10,10,10]);add(grid,'By day',[22].concat(days.map(()=>11),[9]));add(ppr,'Person x Project',[22,28,9]);add(ent,'Entries',[11,6,18,26,7,7,10,7,20,30,14,14,8,34,34]);
   const name=`Arcwood-Time-${tRep.from}_to_${tRep.to}.xlsx`,blob=new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  const file=new File([blob],name,{type:blob.type});
-  if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iP(hone|ad|od)/.test(navigator.userAgent)){try{await navigator.share({files:[file],title:name})}catch(e){}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+  await saveBlob(blob,name);
  }catch(e){toast('Couldn’t make the Excel file — try again')}
- if(b){b.disabled=false;b.textContent='Download Excel'}
+ if(b){b.disabled=false;b.textContent=lab}
 }
 
+/* time report document: paged preview + PDF */
+async function saveBlob(blob,name){
+ const file=new File([blob],name,{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iP(hone|ad|od)/.test(navigator.userAgent)){try{await navigator.share({files:[file],title:name});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+}
+const fmtD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})};
+const fmtDs=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})};
+function trBlocks(rows){
+ const H=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+ const tot=rows.reduce((s,e)=>s+worked(e),0),people=[...new Set(rows.map(e=>e.person||'?'))].sort(),days=[...new Set(rows.map(e=>ymd(e.start)))].sort();
+ const pn=tRep.person?(rows[0]&&rows[0].person)||tRep.person:'Everyone',jn=tRep.project?(rows[0]?eProj(rows[0]):tpName(tRep.project)):'All projects';
+ const check=rows.filter(e=>e.auto&&!e.editedAt).length,away=rows.filter(offSite).length;
+ const tbl=(title,head,body,cls='')=>H(`<div class="rp-sec" data-split="1"><h3 data-t="${esc(title)}">${esc(title)}</h3><table class="rp-t ${cls}"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+ const B=[];
+ B.push(H(`<div class="rp-head"><img src="logo.png" alt="" width="148" height="44"><div><h1>Time Report</h1><p>${esc(fmtD(tRep.from))} – ${esc(fmtD(tRep.to))}</p></div><div class="rp-meta"><span><b>Person:</b> ${esc(pn)}</span><span><b>Project:</b> ${esc(jn)}</span><span>Made ${esc(new Date().toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}))} by ${esc(me||'admin')}</span></div></div>`));
+ B.push(H(`<div class="rp-kpi"><div><b>${hrs(tot)}</b><span>Total hours</span></div><div><b>${people.length}</b><span>${people.length===1?'Person':'People'}</span></div><div><b>${rows.length}</b><span>Entries</span></div><div class="${check||away?'w':''}"><b>${check+away}</b><span>To check</span></div></div>`));
+ if(!rows.length){B.push(H('<p class="rp-empty">No hours in this range.</p>'));return B}
+ const gp=groupRows(rows,'person'),gj=groupRows(rows,'project'),dcount=x=>new Set([...x.days].map(d=>d.split('|')[0])).size;
+ B.push(tbl('Hours by person',['Person','Days','Entries','Hours'],gp.map(x=>[esc(x.k),dcount(x),x.n,hrs(x.h)]).concat([['<b>Total</b>','',`<b>${rows.length}</b>`,`<b>${hrs(tot)}</b>`]]),'num'));
+ B.push(tbl('Hours by project',['Project','Days','Entries','Hours'],gj.map(x=>[esc(x.k),dcount(x),x.n,hrs(x.h)]).concat([['<b>Total</b>','',`<b>${rows.length}</b>`,`<b>${hrs(tot)}</b>`]]),'num'));
+ const cell=(p,d)=>{const h=rows.filter(e=>(e.person||'?')===p&&ymd(e.start)===d).reduce((s,e)=>s+worked(e),0);return h?hrs(h):'–'};
+ if(people.length<=days.length||days.length>7){
+  B.push(tbl('Daily hours',['Day'].concat(people.map(esc),['Total']),days.map(d=>[esc(fmtDs(d))].concat(people.map(p=>cell(p,d)),[`<b>${hrs(rows.filter(e=>ymd(e.start)===d).reduce((s,e)=>s+worked(e),0))}</b>`])).concat([['<b>Total</b>'].concat(people.map(p=>`<b>${hrs(rows.filter(e=>(e.person||'?')===p).reduce((s,e)=>s+worked(e),0))}</b>`),[`<b>${hrs(tot)}</b>`])]),'num dg'));
+ }else{
+  B.push(tbl('Daily hours',['Person'].concat(days.map(d=>esc(fmtDs(d))),['Total']),people.map(p=>[esc(p)].concat(days.map(d=>cell(p,d)),[`<b>${hrs(rows.filter(e=>(e.person||'?')===p).reduce((s,e)=>s+worked(e),0))}</b>`])),'num dg'));
+ }
+ const site=e=>{const a=siteDist(e,'startLoc'),z=siteDist(e,'endLoc');if(!a&&!z)return e.startLoc||e.endLoc?'—':'No GPS';return offSite(e)?`<span class="rp-w">${a&&!a.ok?'In '+distTxt(a.d):''}${a&&!a.ok&&z&&!z.ok?' / ':''}${z&&!z.ok?'Out '+distTxt(z.d):''} away</span>`:'At site'};
+ const st=e=>isOpen(e)?'On the clock':e.auto&&!e.editedAt?'<span class="rp-w">Auto-closed</span>':e.editedAt?'Edited':'';
+ B.push(tbl('All entries',['Date','Person','Project','In','Out','Break','Hours','Site','Status'],rows.map(e=>[esc(fmtDs(ymd(e.start))),esc(e.person||''),esc(eProj(e))+(e.note?`<small>${esc(e.note)}</small>`:''),tclock(e.start),isOpen(e)?'—':tclock(endOf(e)),+e.breakMin?e.breakMin+'m':'',hrs(worked(e)),site(e),st(e)]),'ent'));
+ return B;
+}
+function paginate(host,blocks){
+ const pages=[];let body;
+ const newPage=()=>{const pg=document.createElement('div');pg.className='rp-page';body=document.createElement('div');body.className='rp-body';pg.appendChild(body);const f=document.createElement('div');f.className='rp-foot';pg.appendChild(f);host.appendChild(pg);pages.push(pg)};
+ const over=()=>body.scrollHeight>body.clientHeight+1;
+ newPage();
+ for(const b of blocks){
+  body.appendChild(b);if(!over())continue;
+  if(!b.dataset.split){if(body.children.length>1){b.remove();newPage();body.appendChild(b)}continue}
+  const tb=b.querySelector('tbody'),rs=[...tb.children];tb.innerHTML='';let cur=b,ctb=tb,placed=0;
+  if(over()){b.remove();newPage();body.appendChild(b)}
+  for(const r of rs){ctb.appendChild(r);
+   if(over()){r.remove();
+    if(!placed){cur.remove();newPage();body.appendChild(cur);ctb.appendChild(r);placed=1;continue}
+    const c=cur.cloneNode(true),h3=c.querySelector('h3');h3.textContent=h3.dataset.t+' (continued)';ctb=c.querySelector('tbody');ctb.innerHTML='';newPage();body.appendChild(c);cur=c;ctb.appendChild(r);placed=1}
+   else placed++}
+ }
+ pages.forEach((p,i)=>p.querySelector('.rp-foot').textContent=`Arcwood Millwork · Time report ${fmtD(tRep.from)} – ${fmtD(tRep.to)} · Page ${i+1} of ${pages.length}`);
+ return pages;
+}
+async function rpFonts(){try{if(document.fonts){await Promise.all(["700 30px 'Barlow Condensed'","400 12px Inter","600 12px Inter","700 12px Inter"].map(f=>document.fonts.load(f)));await document.fonts.ready}}catch(e){}
+ await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='logo.png'})}
+function paginateOk(host,rows){let pages;for(let k=0;k<3;k++){host.innerHTML='';pages=paginate(host,trBlocks(rows));if(pages.every(p=>{const b=p.querySelector('.rp-body');return b.scrollHeight<=b.clientHeight+1}))break}return pages}
+async function openTimeDoc(rows){
+ await rpFonts();
+ const ov=$('#trv'),host=$('#trvPages');host.innerHTML='';ov.classList.add('on');document.body.classList.add('noscroll');
+ const stage=document.createElement('div');stage.className='rp-stage';host.appendChild(stage);
+ const pages=paginateOk(stage,rows);
+ let z=1;const fit=()=>{const w=host.clientWidth-16,s=Math.min(1,w/816)*z;pages.forEach(p=>{let wr=p.parentElement;if(!wr.classList.contains('rp-wrap')){wr=document.createElement('div');wr.className='rp-wrap';p.before(wr);wr.appendChild(p)}wr.style.width=816*s+'px';wr.style.height=1056*s+'px';p.style.transform=`scale(${s})`})};
+ const imgs=[...stage.querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))).then(fit);fit();
+ $('#trvN').textContent=pages.length===1?'1 page':pages.length+' pages';
+ $('#trvZ').onclick=()=>{z=z===1?2.2:1;$('#trvZ').classList.toggle('pri',z>1);fit()};$('#trvZ').classList.remove('pri');
+ $('#trvX').onclick=()=>exportTimeXlsx(rows,$('#trvX'));
+ $('#trvP').onclick=()=>exportTimePdf(rows,$('#trvP'));
+ $('#trvC').onclick=()=>{ov.classList.remove('on');host.innerHTML='';document.body.classList.remove('noscroll')};
+}
+let pdfP=null;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});
+const loadPdf=()=>pdfP||(pdfP=Promise.all([loadScript('pdf/jspdf.umd.min.js'),loadScript('pdf/html2canvas.min.js')]).catch(e=>{pdfP=null;throw e}));
+async function exportTimePdf(rows,b){
+ const lab=b?b.textContent:'';if(b){b.disabled=true;b.textContent='Making PDF…'}
+ const off=document.createElement('div');off.className='rp-off';document.body.appendChild(off);
+ try{
+  await loadPdf();await rpFonts();
+  const pages=paginateOk(off,rows);await Promise.all([...off.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const pdf=new window.jspdf.jsPDF({orientation:'p',unit:'pt',format:'letter',compress:true});
+  for(let i=0;i<pages.length;i++){const c=await window.html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,612,792)}
+  await saveBlob(pdf.output('blob'),`Arcwood-Time-${tRep.from}_to_${tRep.to}.pdf`);
+ }catch(e){toast('Couldn’t make the PDF — try again')}
+ off.remove();if(b){b.disabled=false;b.textContent=lab}
+}
 /* report page */
 let repOpen=null,repPending=null,repMedia=[],repDirty=false,repRec=null;
 const mediaCache=new Map();
