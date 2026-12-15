@@ -68,6 +68,10 @@ svg{display:block}
 .tmut{color:var(--mut);font-weight:600}
 .tadm{display:flex;gap:6px;margin-left:auto}
 .tbr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.tbr button{height:44px;border-radius:10px;background:var(--key);font-weight:600;font-size:14px}.tbr button.on{background:var(--pri);color:#fff}
+.tloc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0;font-size:14px}.tloc span{flex:1 1 100%}.tloc a{font-weight:600}
+.tpres{display:flex;flex-direction:column;gap:4px;margin-top:6px}.tpres button{text-align:start;padding:10px 12px;border-radius:10px;background:var(--key);font-size:14px}.tpres small{color:var(--mut);font-size:11px}
+.tpr span{flex:1;min-width:0;display:flex;flex-direction:column}.tpr small{color:var(--mut);font-size:12px}.tsh{margin:18px 0 4px;font-size:16px}
+#sh input[type=time]{display:block;width:100%;margin-top:4px;height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;font-size:16px;color:var(--ink)}
 .tpl{display:flex;flex-direction:column;gap:6px;margin-top:12px}.tpr{display:flex;align-items:center;gap:6px}.tpr b{flex:1;min-width:0}.lnk.warn{color:#d0311f}.lnk.warn.arm{background:#d0311f;color:#fff}
 .trf{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:6px}.trf label{font-size:13px;font-weight:600;color:var(--mut)}
 .trq{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px}.trq button{flex:none;height:36px;padding:0 12px;border-radius:18px;background:var(--key);color:var(--pri);font-weight:600;font-size:13px}
@@ -367,7 +371,7 @@ const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set
 const FB_CFG={apiKey:"AIzaSyA_9_dL9OrFjJOvDaSJ3p3Wr_iiHUPLuBI",authDomain:"arcwood-apps.firebaseapp.com",projectId:"arcwood-apps",storageBucket:"arcwood-apps.firebasestorage.app",messagingSenderId:"772248471002",appId:"1:772248471002:web:e6b56be27a393f5ce2ace3"};
 const RECAPTCHA_KEY='6LfqxUMuAAAAAJlc7hmQU5stjeqKdnzgiU4eenV4';
 const TEAM_EMAIL='team@arcwoodmillwork.com',ADMIN_EMAIL='payam.arcwood@gmail.com',FBU='https://www.gstatic.com/firebasejs/12.0.0/';
-const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media',tprojects:'time_projects',tentries:'time_entries'};
+const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media',tprojects:'time_projects',tentries:'time_entries',settings:'app_settings'};
 let fbApp=null,FS=null,FA=null,fdb=null,fauth=null,me=ls.get('am-name',''),mode='loading',unsubs=[];
 let deviceId=ls.get('am-device','');if(!deviceId){deviceId=uid()+uid();ls.set('am-device',deviceId)}
 const isAdmin=()=>!!(fauth&&fauth.currentUser&&fauth.currentUser.email===ADMIN_EMAIL);
@@ -843,7 +847,7 @@ function viewReportPhotos(startId){
 
 /* ---------- Time Clock ---------- */
 let tprojects=[],myEntries=[],allEntries=[],gotT=false,timeDenied=false,tMineUnsub=null,tAllUnsub=null,tView='main',tRep=null,tClosing=new Set();
-const ents=n=>n+(n===1?' entry':' entries'),AUTO_HOUR=23,ADMIN_DAYS=45;
+const ents=n=>n+(n===1?' entry':' entries'),ADMIN_DAYS=45;let tSet={};
 const pkey=s=>String(s||'').trim().toLowerCase();
 const ymd=t=>{const d=new Date(+t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const tclock=t=>t?new Date(+t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'—';
@@ -851,7 +855,7 @@ const hm=t=>{if(!t)return'';const d=new Date(+t);return String(d.getHours()).pad
 const dayName=s=>{const[y,m,d]=s.split('-').map(Number),dt=new Date(y,m-1,d),t=todayStr(),yd=ymd(Date.now()-864e5);return s===t?'Today':s===yd?'Yesterday':dt.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})};
 const durTxt=h=>{const m=Math.max(0,Math.round(h*60));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
 const hrs=h=>(Math.round(h*100)/100).toFixed(2);
-function autoEnd(e){const d=new Date(+e.start);d.setHours(AUTO_HOUR,0,0,0);if(d.getTime()<=+e.start){d.setHours(23,59,0,0)}return d.getTime()}
+function autoEnd(e){const d=new Date(+e.start),am=autoMin();d.setHours(Math.floor(am/60),am%60,0,0);if(d.getTime()<=+e.start){d.setHours(23,59,0,0)}return d.getTime()}
 const isOpen=e=>!e.end&&Date.now()<autoEnd(e);
 const endOf=e=>e.end||(isOpen(e)?Date.now():autoEnd(e));
 const worked=e=>Math.max(0,(endOf(e)-(+e.start))/36e5-(+e.breakMin||0)/60);
@@ -864,6 +868,7 @@ function getLoc(){return new Promise(res=>{if(!navigator.geolocation)return res(
  try{navigator.geolocation.getCurrentPosition(p=>fin({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0)}),()=>fin(null),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){fin(null)}})}
 const tfail=e=>{timeDenied=true;gotT=true;if(section==='time'||section==='home')renderGallery()};
 function startTime(){
+ unsubs.push(FS.onSnapshot(FS.doc(fdb,COL.settings,'time'),d=>{tSet=d.exists()?d.data()||{}:{};onTime()},()=>{}));
  unsubs.push(FS.onSnapshot(FS.collection(fdb,COL.tprojects),s=>{tprojects=s.docs.map(x=>({...x.data(),id:x.id})).sort(byName);timeDenied=false;gotT=true;onTime()},tfail));
  subMine();
  adminSub();
@@ -881,7 +886,7 @@ setInterval(()=>{if(section!=='time')return;document.querySelectorAll('[data-liv
 
 function tprojSelect(id,sel){return`<select id="${id}">${tprojects.length?'':'<option value="">No projects yet</option>'}${tprojects.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`}
 function entryRow(e,adm){
- const open=isOpen(e),flags=[open?'<i class="tf on">On the clock</i>':'',e.auto?'<i class="tf au">Auto-closed</i>':'',e.editedAt?'<i class="tf ed">Edited</i>':'',(!e.startLoc&&!e.endLoc)?'<i class="tf nl">No location</i>':''].join('');
+ const open=isOpen(e),flags=[open?'<i class="tf on">On the clock</i>':'',e.auto?'<i class="tf au">Auto-closed</i>':'',e.editedAt?'<i class="tf ed">Edited</i>':'',(!e.startLoc&&!e.endLoc)?'<i class="tf nl">No location</i>':'',adm?siteFlag(e):''].join('');
  return`<${adm?'button':'div'} class="trow"${adm?` data-te="${esc(e.id)}"`:''}><span class="tl"><b>${adm?esc(e.person)+' · ':''}${esc(eProj(e))}</b><small>${tclock(e.start)} – ${open?'now':tclock(endOf(e))}${+e.breakMin?` · break ${+e.breakMin}m`:''}${adm?' · '+esc(dayName(ymd(e.start))):''}</small>${flags?`<span class="tfs">${flags}</span>`:''}${e.note?`<small class="tn">${esc(e.note)}</small>`:''}</span><span class="th"${open?` data-live="${esc(e.id)}"`:''}>${durTxt(worked(e))}</span></${adm?'button':'div'}>`;
 }
 function renderTime(){
@@ -893,14 +898,14 @@ function renderTime(){
  const days=[...new Set(mine.map(e=>ymd(e.start)))];
  const status=!me?`<div class="tcard"><p>Add your name first, so your hours go under your name.</p><button class="btn pri big" id="tName">Add my name</button></div>`
   :op?`<div class="tcard on"><small class="tst">● On the clock</small><b class="tpn">${esc(eProj(op))}</b><div class="tbig" data-live="${esc(op.id)}">${durTxt(worked(op))}</div><small>Started ${tclock(op.start)}${op.startLoc?' · location saved':''}</small><button class="btn big tstop" id="tStop">Stop work</button></div>`
-  :`<div class="tcard"><small class="tst off">Not on the clock</small><label class="tlab">Project${tprojSelect('tProj',tprojects.some(p=>p.id===last)?last:'')}</label><button class="lnk tnew" id="tNewP">${IC.fplus}New project</button><button class="btn big tgo" id="tStart"${tprojects.length?'':' disabled'}>Start work</button><p class="tip">Your location is saved when you start and stop.</p></div>`;
+  :`<div class="tcard"><small class="tst off">Not on the clock</small><label class="tlab">Project${tprojSelect('tProj',tprojects.some(p=>p.id===last)?last:'')}</label>${adm?`<button class="lnk tnew" id="tNewP">${IC.fplus}New project</button>`:''}${tprojects.length?'':`<p class="tip">${adm?'Add your first project to start.':'No projects yet — ask the admin to add them.'}</p>`}<button class="btn big tgo" id="tStart"${tprojects.length?'':' disabled'}>Start work</button><p class="tip">Your location is saved when you start and stop.</p></div>`;
  const onNow=adm?allEntries.filter(isOpen).sort((a,b)=>a.start-b.start):[];
  v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button>${adm?`<span class="tadm"><button class="lnk" data-go2="time-report">Report</button><button class="lnk" id="tProjs">Projects</button></span>`:''}</div>
  ${status}
  ${adm?`<div class="sec"><h2>On the clock now</h2><small class="tmut">${onNow.length}</small></div>${onNow.length?`<div class="tlist">${onNow.map(e=>entryRow(e,true)).join('')}</div>`:'<p class="tip">Nobody is on the clock right now.</p>'}`:''}
  <div class="sec"><h2>My hours</h2><small class="tmut">This week ${durTxt(wkH)}</small></div>
  ${days.length?days.map(d=>{const l=mine.filter(e=>ymd(e.start)===d);return`<div class="tday"><span>${esc(dayName(d))}</span><span>${durTxt(l.reduce((s,e)=>s+worked(e),0))}</span></div><div class="tlist">${l.map(e=>entryRow(e,false)).join('')}</div>`}).join(''):'<p class="tip">No hours in the last 3 weeks.</p>'}
- <p class="tip">If you forget to stop, the clock stops by itself at ${AUTO_HOUR>12?AUTO_HOUR-12+' PM':AUTO_HOUR+' AM'} and is marked for the admin to fix.</p>`;
+ <p class="tip">If you forget to stop, the clock stops by itself at ${minTxt(autoMin())} and is marked for the admin to fix.</p>`;
  const q=s=>v.querySelector(s);
  if(q('#tName'))q('#tName').onclick=()=>nameSheet(false);
  if(q('#tNewP'))q('#tNewP').onclick=()=>tprojSheet(null);
@@ -915,7 +920,7 @@ async function clockIn(){
  const b=$('#tStart');b.disabled=true;b.textContent='Getting location…';
  const loc=await getLoc();b.textContent='Starting…';
  const id=uid(),now=Date.now();
- try{await put('tentries',id,{person:me,personKey:pkey(me),device:deviceId,project:p.id,projectName:p.name,start:now,end:null,breakMin:0,startLoc:loc,endLoc:null,auto:false,note:'',createdAt:now,updatedAt:now});ls.set('am-tproj',p.id);toast(loc?'Started — location saved':'Started — location wasn’t available')}
+ try{await put('tentries',id,{person:me,personKey:pkey(me),device:deviceId,project:p.id,projectName:p.name,start:now,end:null,breakMin:0,startLoc:loc,endLoc:null,auto:false,note:'',createdAt:now,updatedAt:now});ls.set('am-tproj',p.id);const sd=loc&&p.loc?haversine(p.loc,loc):null;toast(!loc?'Started — location wasn’t available':sd!=null&&sd>(+p.loc.r||300)+Math.min(loc.acc||0,500)?'Started — you seem to be '+distTxt(sd)+' from the site':'Started — location saved')}
  catch(e){b.disabled=false;b.textContent='Start work';toast(e&&e.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t start — check the connection and try again')}
 }
 function clockOutSheet(op){
@@ -931,26 +936,65 @@ function clockOutSheet(op){
    catch(e){b.disabled=false;b.textContent='Stop now';toast('Couldn’t save — check the connection and try again')}};
  });
 }
+function haversine(a,b){const R=6371e3,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng),s=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
+const distTxt=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(m<10000?1:0)+' km';
+function siteDist(e,which){const p=tprojects.find(x=>x.id===e.project),l=e[which];if(!p||!p.loc||!l||!isFinite(l.lat))return null;const d=haversine(p.loc,l);return{d,ok:d<=(+p.loc.r||300)+Math.min(+l.acc||0,500)}}
+function siteFlag(e){const s=siteDist(e,'startLoc'),t=siteDist(e,'endLoc');if(!s&&!t)return'';
+ if((!s||s.ok)&&(!t||t.ok))return'<i class="tf on">At site</i>';
+ return[s&&!s.ok?`<i class="tf au">Start ${distTxt(s.d)} away</i>`:'',t&&!t.ok?`<i class="tf au">Stop ${distTxt(t.d)} away</i>`:''].join('')}
+const offSite=e=>{const s=siteDist(e,'startLoc'),t=siteDist(e,'endLoc');return!!((s&&!s.ok)||(t&&!t.ok))};
+function parseLatLng(s){s=String(s||'');let m=/@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s)||/[?&](?:q|ll|query)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(s)||/^\s*(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/.exec(s);
+ if(!m)return null;const lat=+m[1],lng=+m[2];return Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat:+lat.toFixed(6),lng:+lng.toFixed(6)}:null}
 function tprojSheet(p){
- sheet(`<div class="shh"><h3>${p?'Rename project':'New project'}</h3><button class="x" data-close>Cancel</button></div><label>Project name<input type="text" id="tpn" maxlength="80" placeholder="e.g. NexxMD Clinic"></label><div class="srow"><button class="btn pri" id="tpok">${p?'Save':'Create project'}</button></div>`,r=>{
-  const i=r.querySelector('#tpn');i.value=p?p.name||'':'';setTimeout(()=>i.focus(),60);
+ if(!isAdmin()){toast('Only the admin can add or change projects');return}
+ let loc=p&&p.loc?{...p.loc}:null;
+ sheet(`<div class="shh"><h3>${p?'Edit project':'New project'}</h3><button class="x" data-close>Cancel</button></div>
+ <label>Project name<input type="text" id="tpn" maxlength="80" placeholder="e.g. NexxMD Clinic"></label>
+ <label>Site location</label><div class="tloc" id="tpLoc"></div>
+ <div style="display:flex;gap:6px"><input type="text" id="tpq" placeholder="Search an address" style="flex:1"><button class="btn" id="tpS" style="flex:none;width:84px;height:46px;margin-top:4px">Search</button></div>
+ <div id="tpR" class="tpres"></div>
+ <div class="srow" style="margin-top:8px"><button class="btn" id="tpHere">📍 Use where I am now</button></div>
+ <label>…or paste a Google Maps link or “lat, lng”<input type="text" id="tpll" placeholder="49.3196, -123.0724"></label>
+ <label>Counts as “at site” within<select id="tpr">${[100,200,300,500,1000].map(r=>`<option value="${r}">${r<1000?r+' m':'1 km'}</option>`).join('')}</select></label>
+ <div class="srow"><button class="btn pri" id="tpok">${p?'Save':'Create project'}</button></div>`,r=>{
+  const q=s=>r.querySelector(s),i=q('#tpn');i.value=p?p.name||'':'';q('#tpr').value=String(loc&&loc.r||300);if(!p)setTimeout(()=>i.focus(),60);
+  const show=()=>{q('#tpLoc').innerHTML=loc?`<span>✅ ${esc(loc.addr||`${loc.lat}, ${loc.lng}`)}</span><a href="${mapLink(loc)}" target="_blank" rel="noopener">Check on map</a><button class="lnk warn" id="tpClr">Remove</button>`:'<span class="tmut">No location yet — hours can’t be checked against the site.</span>';const c=q('#tpClr');if(c)c.onclick=()=>{loc=null;show()}};show();
+  const search=async()=>{const t=q('#tpq').value.trim();if(!t)return;const b=q('#tpS');b.disabled=true;b.textContent='…';
+   try{const res=await withTO(fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=ca,us&q='+encodeURIComponent(t),{headers:{'Accept-Language':'en'}}).then(x=>x.json()),10000,'geo');
+    q('#tpR').innerHTML=res.length?res.map((x,j)=>`<button data-gr="${j}">${esc(x.display_name)}</button>`).join('')+'<small>Search by © OpenStreetMap</small>':'<p class="tip">Nothing found — try adding the city, or use a Google Maps link.</p>';
+    q('#tpR').querySelectorAll('[data-gr]').forEach(x=>x.onclick=()=>{const g=res[+x.dataset.gr];loc={lat:+(+g.lat).toFixed(6),lng:+(+g.lon).toFixed(6),addr:String(g.display_name).split(',').slice(0,4).join(',')};q('#tpR').innerHTML='';show()})}
+   catch(e){q('#tpR').innerHTML='<p class="tip">Search isn’t working right now — use a Google Maps link instead.</p>'}
+   b.disabled=false;b.textContent='Search'};
+  q('#tpS').onclick=search;q('#tpq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search()}};
+  q('#tpHere').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;b.textContent='Getting location…';const l=await getLoc();b.disabled=false;b.textContent='📍 Use where I am now';
+   if(!l){toast('Couldn’t get your location — allow location for this site');return}loc={lat:l.lat,lng:l.lng,addr:`Where I was on ${new Date().toLocaleDateString()} (±${l.acc} m)`};show()};
+  q('#tpll').oninput=()=>{const l=parseLatLng(q('#tpll').value);if(l){loc={...l,addr:''};show()}};
   const go=async()=>{const name=i.value.trim().slice(0,80);if(!name){i.focus();return}
    if(tprojects.some(x=>x.id!==(p&&p.id)&&pkey(x.name)===pkey(name))){toast('A project with that name already exists');return}
-   try{if(p){await upd('tprojects',p.id,{name,updatedAt:Date.now()});toast('Project renamed')}
-    else{const id=uid(),now=Date.now();await put('tprojects',id,{name,createdAt:now,createdBy:me,updatedAt:now});ls.set('am-tproj',id)}
-    closeSheet();renderGallery()}
+   const L=loc?{lat:loc.lat,lng:loc.lng,r:+q('#tpr').value||300,addr:loc.addr||''}:null;
+   try{if(p){await upd('tprojects',p.id,{name,loc:L,updatedAt:Date.now()});toast('Project saved')}
+    else{const id=uid(),now=Date.now();await put('tprojects',id,{name,loc:L,createdAt:now,createdBy:me,updatedAt:now});ls.set('am-tproj',id);toast('Project created')}
+    tprojList()}
    catch(err){toast(err&&err.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t save — try again')}};
-  r.querySelector('#tpok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
+  q('#tpok').onclick=go;
  });
 }
+const autoMin=()=>{const v=+(tSet&&tSet.autoMin);return isFinite(v)&&v>0&&v<1440?v:19*60};
+const minTxt=m=>{const h=Math.floor(m/60),mm=m%60,d=new Date(2000,0,1,h,mm);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
 function tprojList(){
- sheet(`<div class="shh"><h3>Time Clock projects</h3><button class="x" data-close>Close</button></div><div class="srow" style="margin-top:0"><button class="btn pri" id="tplNew">${IC.fplus} New project</button></div>
- <div class="tpl">${tprojects.map(p=>`<div class="tpr"><b>${esc(p.name)}</b><button class="lnk" data-tpr="${esc(p.id)}">Rename</button><button class="lnk warn" data-tpd="${esc(p.id)}">Delete</button></div>`).join('')||'<p class="tip">No projects yet.</p>'}</div>
- <p class="tip">Deleting a project keeps its hours in the reports, under its old name.</p>`,r=>{
+ sheet(`<div class="shh"><h3>Projects & settings</h3><button class="x" data-close>Close</button></div>
+ <div class="srow" style="margin-top:0"><button class="btn pri" id="tplNew">+ New project</button></div>
+ <div class="tpl">${tprojects.map(p=>`<div class="tpr"><span><b>${esc(p.name)}</b><small>${p.loc?'📍 Location set · '+(+p.loc.r||300)+' m':'⚠ No location'}</small></span><button class="lnk" data-tpr="${esc(p.id)}">Edit</button><button class="lnk warn" data-tpd="${esc(p.id)}">Delete</button></div>`).join('')||'<p class="tip">No projects yet.</p>'}</div>
+ <p class="tip">Deleting a project keeps its hours in the reports, under its old name.</p>
+ <h4 class="tsh">Automatic stop</h4><p class="tip" style="margin-top:0">If someone forgets to tap Stop, their clock stops at this time and is marked for you to check.</p>
+ <div style="display:flex;gap:6px;align-items:flex-end"><label style="flex:1">Stop at<input type="time" id="tAuto" value="${String(Math.floor(autoMin()/60)).padStart(2,'0')}:${String(autoMin()%60).padStart(2,'0')}"></label><button class="btn" id="tAutoOk" style="flex:none;width:90px;height:46px">Save</button></div>`,r=>{
   r.querySelector('#tplNew').onclick=()=>tprojSheet(null);
   r.querySelectorAll('[data-tpr]').forEach(b=>b.onclick=()=>tprojSheet(tprojects.find(x=>x.id===b.dataset.tpr)));
   r.querySelectorAll('[data-tpd]').forEach(b=>b.onclick=async()=>{if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again';return}
    try{await del('tprojects',b.dataset.tpd);tprojList()}catch(e){toast('Couldn’t delete — only the admin can delete projects')}});
+  r.querySelector('#tAutoOk').onclick=async()=>{const[h,m]=String(r.querySelector('#tAuto').value||'').split(':').map(Number);if(!isFinite(h)||!isFinite(m)){toast('Choose a time');return}
+   const v=h*60+m;if(v<12*60){toast('Choose a time in the afternoon or evening');return}
+   try{await put('settings','time',{autoMin:v,updatedAt:Date.now(),updatedBy:me});toast('Automatic stop set to '+minTxt(v))}catch(e){toast(e&&e.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t save — try again')}};
  });
 }
 const dtl=t=>{if(!t)return'';const d=new Date(+t);return ymd(t)+'T'+hm(t)};
@@ -1003,7 +1047,7 @@ function renderTimeReport(){
  if(!tRep)tRep=repDefaults();const v=$('#view'),rows=repRows(),tot=rows.reduce((s,e)=>s+worked(e),0),g=groupRows(rows,tRep.group);
  const src=(tRep.rows||allEntries),persons=[...new Map(src.map(e=>[pkey(e.person),e.person])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
  const projs=[...new Map(src.map(e=>[e.project,eProj(e)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
- const flagged=rows.filter(e=>e.auto&&!e.editedAt).length;
+ const flagged=rows.filter(e=>e.auto&&!e.editedAt).length,away=rows.filter(offSite).length;
  v.innerHTML=`<div class="fhd"><button class="back" data-go2="time">${IC.back}Time Clock</button></div>
  <div class="trf"><label>From<input type="date" id="rF" value="${esc(tRep.from)}"></label><label>To<input type="date" id="rT" value="${esc(tRep.to)}"></label>
  <label>Person<select id="rP"><option value="">Everyone</option>${persons.map(([k,n])=>`<option value="${esc(k)}"${k===tRep.person?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
@@ -1011,7 +1055,7 @@ function renderTimeReport(){
  <div class="trq"><button data-rq="week">This week</button><button data-rq="lweek">Last week</button><button data-rq="month">This month</button><button data-rq="lmonth">Last month</button></div>
  ${tRep.loading?'<p class="note">Loading…</p>':`
  <div class="ttot"><span><b>${durTxt(tot)}</b><small>${hrs(tot)} hours · ${ents(rows.length)}</small></span><button class="btn pri" id="rX" ${rows.length?'':'disabled'}>Download Excel</button></div>
- ${flagged?`<p class="twarn">⚠ ${ents(flagged)} closed automatically — tap ${flagged===1?'it':'them'} below to set the real end time.</p>`:''}
+ ${flagged?`<p class="twarn">⚠ ${ents(flagged)} closed automatically — tap ${flagged===1?'it':'them'} below to set the real end time.</p>`:''}${away?`<p class="twarn">📍 ${ents(away)} started or stopped away from the project site.</p>`:''}
  <div class="seg tseg">${[['person','By person'],['project','By project'],['day','By day']].map(([k,l])=>`<button data-rg="${k}"${tRep.group===k?' class="on"':''}>${l}</button>`).join('')}</div>
  <div class="tsum">${g.map(x=>`<div class="tsr"><span>${esc(tRep.group==='day'?dayName(x.k):x.k)}${x.flag?' <i class="tf au">'+x.flag+' to check</i>':''}</span><small>${tRep.group==='day'?ents(x.n):plural(new Set([...x.days].map(d=>d.split('|')[0])).size,'day')}</small><b>${durTxt(x.h)}</b></div>`).join('')||'<p class="tip">No hours in this range.</p>'}</div>
  <div class="sec"><h2>Entries</h2><button class="lnk" id="rAdd">${IC.fplus}Add hours</button></div>
@@ -1034,7 +1078,7 @@ async function exportTimeXlsx(rows){
  try{
   const X=await loadXlsx(),wb=X.utils.book_new(),pn=tRep.person?(rows[0]&&rows[0].person)||tRep.person:'Everyone',jn=tRep.project?eProj(rows[0]||{project:tRep.project}):'All projects';
   const st=e=>isOpen(e)?'On the clock':e.auto&&!e.editedAt?'Auto-closed — check':e.editedAt?'Edited by '+(e.editedBy||'admin'):'';
-  const ent=[['Date','Day','Person','Project','Start','End','Break (min)','Hours','Status','Note','Start location','Stop location']].concat(rows.map(e=>[ymd(e.start),new Date(+e.start).toLocaleDateString('en-CA',{weekday:'short'}),e.person||'',eProj(e),hm(e.start),isOpen(e)?'':hm(endOf(e)),+e.breakMin||0,+hrs(worked(e)),st(e),e.note||'',mapLink(e.startLoc),mapLink(e.endLoc)]));
+  const ent=[['Date','Day','Person','Project','Start','End','Break (min)','Hours','Status','Note','Start distance from site (m)','Stop distance from site (m)','At site','Start location','Stop location']].concat(rows.map(e=>[ymd(e.start),new Date(+e.start).toLocaleDateString('en-CA',{weekday:'short'}),e.person||'',eProj(e),hm(e.start),isOpen(e)?'':hm(endOf(e)),+e.breakMin||0,+hrs(worked(e)),st(e),e.note||'',...(()=>{const a=siteDist(e,'startLoc'),z=siteDist(e,'endLoc');return[a?Math.round(a.d):'',z?Math.round(z.d):'',!a&&!z?'':offSite(e)?'No':'Yes']})(),mapLink(e.startLoc),mapLink(e.endLoc)]));
   const sum=[['Arcwood Millwork — Time report'],['From',tRep.from,'To',tRep.to],['Person',pn,'Project',jn],[],['By person','Days','Entries','Hours']];
   groupRows(rows,'person').forEach(x=>sum.push([x.k,new Set([...x.days].map(d=>d.split('|')[0])).size,x.n,+hrs(x.h)]));
   const tot=rows.reduce((s,e)=>s+worked(e),0);sum.push(['Total','',rows.length,+hrs(tot)],[],['By project','Days','Entries','Hours']);
@@ -1045,7 +1089,7 @@ async function exportTimeXlsx(rows){
   const days=[...new Set(rows.map(e=>ymd(e.start)))].sort(),people=[...new Set(rows.map(e=>e.person||'?'))].sort();
   const grid=[['Person'].concat(days,['Total'])].concat(people.map(p=>{const l=rows.filter(e=>(e.person||'?')===p);return[p].concat(days.map(d=>{const h=l.filter(e=>ymd(e.start)===d).reduce((s,e)=>s+worked(e),0);return h?+hrs(h):''}),[+hrs(l.reduce((s,e)=>s+worked(e),0))])}));
   const add=(aoa,name,w)=>{const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=w.map(x=>({wch:x}));X.utils.book_append_sheet(wb,ws,name)};
-  add(sum,'Summary',[28,10,10,10]);add(grid,'By day',[22].concat(days.map(()=>11),[9]));add(ppr,'Person x Project',[22,28,9]);add(ent,'Entries',[11,6,18,26,7,7,10,7,20,30,34,34]);
+  add(sum,'Summary',[28,10,10,10]);add(grid,'By day',[22].concat(days.map(()=>11),[9]));add(ppr,'Person x Project',[22,28,9]);add(ent,'Entries',[11,6,18,26,7,7,10,7,20,30,14,14,8,34,34]);
   const name=`Arcwood-Time-${tRep.from}_to_${tRep.to}.xlsx`,blob=new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const file=new File([blob],name,{type:blob.type});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iP(hone|ad|od)/.test(navigator.userAgent)){try{await navigator.share({files:[file],title:name})}catch(e){}}
