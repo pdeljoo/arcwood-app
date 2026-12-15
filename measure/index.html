@@ -49,7 +49,34 @@ svg{display:block}
 .whob{margin-left:auto;height:36px;padding:0 12px;border-radius:18px;background:#e8eef7;color:#185095;font-weight:600;font-size:13px;max-width:30vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
 .homeg{display:grid;gap:14px;margin-top:6px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:16px;padding:22px 20px;min-height:132px}
-.hcard+.hcard{border-left-color:var(--blue)}
+.hcard+.hcard{border-left-color:var(--blue)}.hcard.tc{border-left-color:var(--green)}
+.tcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.tcard.on{border-left-color:#1fa34a}.tcard p{margin:0 0 6px;color:var(--mut)}
+.tst{font-weight:700;color:#1fa34a;font-size:14px}.tst.off{color:var(--mut)}
+.tpn{font:700 26px/1.1 'Barlow Condensed',sans-serif}.tbig{font:700 54px/1 'Barlow Condensed',sans-serif;color:var(--ink);margin:4px 0}
+.tcard>small{color:var(--mut)}
+.btn.big{height:60px;font-size:19px;margin-top:8px;flex:none;width:100%}.btn.tgo{background:#1fa34a;color:#fff}.btn.tstop{background:#d0311f;color:#fff}
+.tlab{font-size:13px;font-weight:600;color:var(--mut)}.tlab select,.trf input,.trf select{display:block;width:100%;margin-top:4px;height:48px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;font-size:16px;color:var(--ink);appearance:auto}
+.tnew{align-self:flex-start}
+.tlist{display:flex;flex-direction:column;gap:6px}
+.trow{display:flex;align-items:center;gap:10px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;color:var(--ink)}
+.tl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tl b{font-size:15px}.tl small{color:var(--mut);font-size:13px}.tl .tn{font-style:italic}
+.th{font:700 20px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.tfs{display:flex;flex-wrap:wrap;gap:4px}.tf{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px;background:var(--key);color:var(--mut)}
+.tf.on{background:#d9f7e1;color:#146c31}.tf.au{background:#ffe9c7;color:#8a4b00}.tf.ed{background:#e1ebfb;color:#1b4d99}
+.tday{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--mut);margin:14px 2px 6px}
+.tmut{color:var(--mut);font-weight:600}
+.tadm{display:flex;gap:6px;margin-left:auto}
+.tbr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.tbr button{height:44px;border-radius:10px;background:var(--key);font-weight:600;font-size:14px}.tbr button.on{background:var(--pri);color:#fff}
+.tpl{display:flex;flex-direction:column;gap:6px;margin-top:12px}.tpr{display:flex;align-items:center;gap:6px}.tpr b{flex:1;min-width:0}.lnk.warn{color:#d0311f}.lnk.warn.arm{background:#d0311f;color:#fff}
+.trf{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:6px}.trf label{font-size:13px;font-weight:600;color:var(--mut)}
+.trq{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px}.trq button{flex:none;height:36px;padding:0 12px;border-radius:18px;background:var(--key);color:var(--pri);font-weight:600;font-size:13px}
+.ttot{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.ttot span{flex:1;display:flex;flex-direction:column}.ttot b{font:700 32px/1 'Barlow Condensed',sans-serif}.ttot small{color:var(--mut)}.ttot .btn{flex:none;padding:0 16px;height:46px}
+.twarn{background:#fff3df;color:#7a4300;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.tseg{margin:6px 0 8px}.tseg button{height:38px;border-radius:9px;font-weight:600;font-size:14px}.tseg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tsum{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tsr{display:flex;align-items:center;gap:10px;padding:10px 14px}.tsr+.tsr{border-top:1px solid var(--line)}.tsr span{flex:1;min-width:0;font-weight:600}.tsr small{color:var(--mut)}.tsr b{font:700 20px/1 'Barlow Condensed',sans-serif;min-width:70px;text-align:end}
+#sh input[type=datetime-local],#sh input[type=number]{display:block;width:100%;margin-top:4px;height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;font-size:16px;color:var(--ink)}
 .hcard .hic .ic{width:36px;height:36px;color:var(--navy);stroke-width:1.6}
 .hcard b{font:700 30px/1.05 'Barlow Condensed',sans-serif;color:var(--ink);margin-top:6px}.hcard small{color:var(--mut);font-size:14px}
 .plist{display:grid;gap:10px}
@@ -316,6 +343,7 @@ const FR=['1/16','1/8','3/16','1/4','5/16','3/8','7/16','1/2','9/16','5/8','11/1
 const SZ=[.7,1,1.5];
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
 const IC={
+ clock:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  lock:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
  unlock:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.5-2"/></svg>',
  edit:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>',
@@ -339,7 +367,7 @@ const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set
 const FB_CFG={apiKey:"AIzaSyA_9_dL9OrFjJOvDaSJ3p3Wr_iiHUPLuBI",authDomain:"arcwood-apps.firebaseapp.com",projectId:"arcwood-apps",storageBucket:"arcwood-apps.firebasestorage.app",messagingSenderId:"772248471002",appId:"1:772248471002:web:e6b56be27a393f5ce2ace3"};
 const RECAPTCHA_KEY='6LfqxUMuAAAAAJlc7hmQU5stjeqKdnzgiU4eenV4';
 const TEAM_EMAIL='team@arcwoodmillwork.com',ADMIN_EMAIL='payam.arcwood@gmail.com',FBU='https://www.gstatic.com/firebasejs/12.0.0/';
-const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media'};
+const COL={photos:'measure_photos',folders:'measure_folders',images:'measure_images',rfolders:'report_folders',reports:'reports',rmedia:'report_media',tprojects:'time_projects',tentries:'time_entries'};
 let fbApp=null,FS=null,FA=null,fdb=null,fauth=null,me=ls.get('am-name',''),mode='loading',unsubs=[];
 let deviceId=ls.get('am-device','');if(!deviceId){deviceId=uid()+uid();ls.set('am-device',deviceId)}
 const isAdmin=()=>!!(fauth&&fauth.currentUser&&fauth.currentUser.email===ADMIN_EMAIL);
@@ -389,9 +417,10 @@ function startData(){
  const rfail=e=>{repDenied=true;gotR=true;renderGallery()};
  unsubs.push(FS.onSnapshot(FS.query(FS.collection(fdb,COL.reports),FS.orderBy('updatedAt','desc'),FS.limit(1000)),s=>{gotR=true;repDenied=false;reports=s.docs.map(x=>({...x.data(),id:x.id}));onReports()},rfail));
  unsubs.push(FS.onSnapshot(FS.collection(fdb,COL.rfolders),s=>{rfolders=s.docs.map(x=>({...x.data(),id:x.id})).sort(byName);onReports()},rfail));
+ startTime();
  unsubs.push(FS.onSnapshot(FS.collection(fdb,COL.folders),s=>{gotF=true;mode='cloud';folders=s.docs.map(x=>({...x.data(),id:x.id})).sort(byName);onData()},fail));
 }
-function stopData(){unsubs.forEach(u=>u());unsubs=[];photos=[];folders=[];reports=[];rfolders=[];closeReport(true);mode='loading';imgCache.clear();closeEd();renderGallery()}
+function stopData(){unsubs.forEach(u=>u());unsubs=[];if(tMineUnsub){tMineUnsub();tMineUnsub=null}myEntries=[];allEntries=[];tprojects=[];gotT=false;timeDenied=false;tRep=null;photos=[];folders=[];reports=[];rfolders=[];closeReport(true);mode='loading';imgCache.clear();closeEd();renderGallery()}
 function showLogin(on){$('#login').hidden=!on;document.body.classList.toggle('noscroll',on);if(on)setTimeout(()=>$('#lpw').focus(),80)}
 $('#lf').addEventListener('submit',async e=>{
  e.preventDefault();const pw=$('#lpw').value,err=$('#lerr'),b=$('#lbtn');if(!pw||!FA)return;
@@ -403,7 +432,7 @@ $('#lf').addEventListener('submit',async e=>{
 function nameSheet(first){
  sheet(`<div class="shh"><h3>${first?'Welcome':'Your name'}</h3>${first?'':'<button class="x" data-close>Cancel</button>'}</div><p class="tip" style="margin-top:0">Your name goes on the photos you add, so the team knows who took them.</p><label>Your name<input type="text" id="nm" maxlength="40" placeholder="e.g. Payam"></label><div class="srow"><button class="btn pri" id="nmok">Save</button></div>${first?'':'<div class="srow"><button class="btn warn" id="so">Sign out of this phone</button></div>'+(isAdmin()?'<p class="tip">This phone is signed in as admin: you can delete any photo, report or project. Sign out to go back to the team login.</p>':'<div class="adm"><h4>Admin sign-in</h4><p class="tip" style="margin:0 0 6px">Only for the admin. Typing “Admin” as your name doesn’t make you admin.</p><div style="display:flex;gap:6px"><input type="password" id="apw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Admin password" aria-label="Admin password"><button class="btn" id="ashow" style="flex:none;width:72px;height:46px;margin-top:4px">Show</button></div><p id="aerr" class="tip" style="color:#e5533f"></p><div class="srow"><button class="btn" id="adm">Sign in as admin</button></div></div>')}`,r=>{
   const i=r.querySelector('#nm');i.value=me;setTimeout(()=>i.focus(),80);
-  const go=()=>{const v=i.value.trim().slice(0,40);if(!v){i.focus();return}me=v;ls.set('am-name',v);$('#who').textContent=v+(isAdmin()?' · Admin':'');closeSheet()};
+  const go=()=>{const v=i.value.trim().slice(0,40);if(!v){i.focus();return}me=v;ls.set('am-name',v);subMine();$('#who').textContent=v+(isAdmin()?' · Admin':'');closeSheet()};
   r.querySelector('#nmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
   const so=r.querySelector('#so');if(so)so.onclick=()=>{closeSheet();FA.signOut(fauth)};
   const ab=r.querySelector('#adm');if(ab)ab.onclick=async()=>{const pw=r.querySelector('#apw').value;if(!pw)return;ab.disabled=true;ab.textContent='Signing in…';
@@ -500,6 +529,7 @@ function renderGallery(){
  if(mode==='loading'){v.innerHTML='<p class="note">Loading…</p>';$('#fab').hidden=true;return}
  if(section==='home'){renderHome();return}
  if(section==='reports'){renderReports();return}
+ if(section==='time'){renderTime();return}
  $('#fab').lastChild.textContent='New';
  const groups=new Map(folders.map(x=>[x.id,[]]));groups.set('',[]);
  photos.forEach(p=>groups.get(folderOf(p)).push(p));
@@ -590,9 +620,9 @@ function onData(){
 
 /* ---------- app home and daily reports ---------- */
 function setHeader(){
- const t={home:['Arcwood','Site tools, shared with the shop'],measure:['Measure','Site photos with dimensions, shared with the shop'],reports:['Daily Report','End-of-day reports from the install team']}[section]||['Arcwood',''];
+ const t={home:['Arcwood','Site tools, shared with the shop'],measure:['Measure','Site photos with dimensions, shared with the shop'],reports:['Daily Report','End-of-day reports from the install team'],time:['Time Clock','Start and stop work on each project']}[section]||['Arcwood',''];
  $('.hd .app b').textContent=t[0];$('.hd .app small').textContent=t[1];
- $('.band .bar').hidden=section==='home';
+ $('.band .bar').hidden=section==='home'||section==='time';
  $('#homeB').hidden=section==='home';
  $('#q').placeholder=section==='reports'?'Search reports':'Search projects, photos, sizes';
 }
@@ -605,7 +635,8 @@ function renderHome(){
  const td=reports.filter(r=>r.date===todayStr()).length;
  $('#view').innerHTML=`<div class="homeg">
   <button class="hcard" data-go2="reports"><span class="hic">${IC.report}</span><b>Daily Report</b><small>${repDenied?'Needs a rules update by the admin':td?plural(td,'report')+' today':'End-of-day reports from site'}</small></button>
-  <button class="hcard" data-go2="folders"><span class="hic">${IC.ruler}</span><b>Measurement</b><small>${plural(photos.length,'photo')} and plans</small></button></div>`;
+  <button class="hcard" data-go2="folders"><span class="hic">${IC.ruler}</span><b>Measurement</b><small>${plural(photos.length,'photo')} and plans</small></button>
+  <button class="hcard tc" data-go2="time"><span class="hic">${IC.clock}</span><b>Time Clock</b><small>${timeDenied?'Needs a rules update by the admin':(()=>{const o=myOpen();return o?'On the clock · '+esc(eProj(o)):'Start and stop work on a project'})()}</small></button></div>`;
  $('#fab').hidden=true;
 }
 function rcard(r){
@@ -810,6 +841,219 @@ function viewReportPhotos(startId){
  openViewer(ph.map(m=>({id:null,html:`<img alt="Photo" src="${esc(okImg(m.thumb))}">`,sub:'',load:async()=>m.data||await loadMedia(m.id)})),i,'report',[r&&r.createdBy,dt].filter(Boolean).join(' · '));
 }
 
+/* ---------- Time Clock ---------- */
+let tprojects=[],myEntries=[],allEntries=[],gotT=false,timeDenied=false,tMineUnsub=null,tAllUnsub=null,tView='main',tRep=null,tClosing=new Set();
+const ents=n=>n+(n===1?' entry':' entries'),AUTO_HOUR=23,ADMIN_DAYS=45;
+const pkey=s=>String(s||'').trim().toLowerCase();
+const ymd=t=>{const d=new Date(+t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tclock=t=>t?new Date(+t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'—';
+const hm=t=>{if(!t)return'';const d=new Date(+t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const dayName=s=>{const[y,m,d]=s.split('-').map(Number),dt=new Date(y,m-1,d),t=todayStr(),yd=ymd(Date.now()-864e5);return s===t?'Today':s===yd?'Yesterday':dt.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})};
+const durTxt=h=>{const m=Math.max(0,Math.round(h*60));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+const hrs=h=>(Math.round(h*100)/100).toFixed(2);
+function autoEnd(e){const d=new Date(+e.start);d.setHours(AUTO_HOUR,0,0,0);if(d.getTime()<=+e.start){d.setHours(23,59,0,0)}return d.getTime()}
+const isOpen=e=>!e.end&&Date.now()<autoEnd(e);
+const endOf=e=>e.end||(isOpen(e)?Date.now():autoEnd(e));
+const worked=e=>Math.max(0,(endOf(e)-(+e.start))/36e5-(+e.breakMin||0)/60);
+const tpName=id=>{const p=tprojects.find(x=>x.id===id);return p?p.name:''};
+const eProj=e=>tpName(e.project)||e.projectName||'(deleted project)';
+const mapLink=l=>l&&isFinite(l.lat)?`https://maps.google.com/?q=${l.lat},${l.lng}`:'';
+function weekStart(t=Date.now()){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function closeStale(list){list.forEach(e=>{if(e.end||Date.now()<autoEnd(e)||tClosing.has(e.id))return;tClosing.add(e.id);upd('tentries',e.id,{end:autoEnd(e),auto:true,updatedAt:Date.now()}).catch(()=>tClosing.delete(e.id))})}
+function getLoc(){return new Promise(res=>{if(!navigator.geolocation)return res(null);let done=false;const fin=v=>{if(!done){done=true;res(v)}};setTimeout(()=>fin(null),12000);
+ try{navigator.geolocation.getCurrentPosition(p=>fin({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy||0)}),()=>fin(null),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){fin(null)}})}
+const tfail=e=>{timeDenied=true;gotT=true;if(section==='time'||section==='home')renderGallery()};
+function startTime(){
+ unsubs.push(FS.onSnapshot(FS.collection(fdb,COL.tprojects),s=>{tprojects=s.docs.map(x=>({...x.data(),id:x.id})).sort(byName);timeDenied=false;gotT=true;onTime()},tfail));
+ subMine();
+ adminSub();
+}
+function adminSub(){
+ if(!isAdmin()||tAllUnsub||!fdb)return;{tAllUnsub=FS.onSnapshot(FS.query(FS.collection(fdb,COL.tentries),FS.where('start','>=',Date.now()-ADMIN_DAYS*864e5)),s=>{allEntries=s.docs.map(x=>({...x.data(),id:x.id}));closeStale(allEntries);onTime()},tfail);unsubs.push(()=>{if(tAllUnsub){tAllUnsub();tAllUnsub=null}allEntries=[]})}
+}
+function subMine(){
+ if(tMineUnsub){tMineUnsub();tMineUnsub=null}myEntries=[];if(!fdb||!FS||!me)return;
+ tMineUnsub=FS.onSnapshot(FS.query(FS.collection(fdb,COL.tentries),FS.where('personKey','==',pkey(me))),s=>{myEntries=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>b.start-a.start);closeStale(myEntries);onTime()},tfail);
+}
+function onTime(){if(section==='time'||section==='home')renderGallery()}
+const myOpen=()=>myEntries.find(isOpen);
+setInterval(()=>{if(section!=='time')return;document.querySelectorAll('[data-live]').forEach(el=>{const e=myEntries.concat(allEntries).find(x=>x.id===el.dataset.live);if(e)el.textContent=durTxt(worked(e))})},15000);
+
+function tprojSelect(id,sel){return`<select id="${id}">${tprojects.length?'':'<option value="">No projects yet</option>'}${tprojects.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`}
+function entryRow(e,adm){
+ const open=isOpen(e),flags=[open?'<i class="tf on">On the clock</i>':'',e.auto?'<i class="tf au">Auto-closed</i>':'',e.editedAt?'<i class="tf ed">Edited</i>':'',(!e.startLoc&&!e.endLoc)?'<i class="tf nl">No location</i>':''].join('');
+ return`<${adm?'button':'div'} class="trow"${adm?` data-te="${esc(e.id)}"`:''}><span class="tl"><b>${adm?esc(e.person)+' · ':''}${esc(eProj(e))}</b><small>${tclock(e.start)} – ${open?'now':tclock(endOf(e))}${+e.breakMin?` · break ${+e.breakMin}m`:''}${adm?' · '+esc(dayName(ymd(e.start))):''}</small>${flags?`<span class="tfs">${flags}</span>`:''}${e.note?`<small class="tn">${esc(e.note)}</small>`:''}</span><span class="th"${open?` data-live="${esc(e.id)}"`:''}>${durTxt(worked(e))}</span></${adm?'button':'div'}>`;
+}
+function renderTime(){
+ const v=$('#view'),adm=isAdmin();$('#fab').hidden=true;if(adm)adminSub();
+ if(timeDenied){v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="note">${IC.clock}<h3>Time Clock isn’t switched on yet</h3><p>The admin needs to add the Time Clock rules in Firebase. Then reload this page.</p></div>`;return}
+ if(tView==='report'){if(!adm){location.hash='time';return}renderTimeReport();return}
+ const op=myOpen(),last=ls.get('am-tproj',''),wk=weekStart(),mine=myEntries.filter(e=>+e.start>=Date.now()-21*864e5);
+ const wkH=myEntries.filter(e=>+e.start>=wk).reduce((s,e)=>s+worked(e),0);
+ const days=[...new Set(mine.map(e=>ymd(e.start)))];
+ const status=!me?`<div class="tcard"><p>Add your name first, so your hours go under your name.</p><button class="btn pri big" id="tName">Add my name</button></div>`
+  :op?`<div class="tcard on"><small class="tst">● On the clock</small><b class="tpn">${esc(eProj(op))}</b><div class="tbig" data-live="${esc(op.id)}">${durTxt(worked(op))}</div><small>Started ${tclock(op.start)}${op.startLoc?' · location saved':''}</small><button class="btn big tstop" id="tStop">Stop work</button></div>`
+  :`<div class="tcard"><small class="tst off">Not on the clock</small><label class="tlab">Project${tprojSelect('tProj',tprojects.some(p=>p.id===last)?last:'')}</label><button class="lnk tnew" id="tNewP">${IC.fplus}New project</button><button class="btn big tgo" id="tStart"${tprojects.length?'':' disabled'}>Start work</button><p class="tip">Your location is saved when you start and stop.</p></div>`;
+ const onNow=adm?allEntries.filter(isOpen).sort((a,b)=>a.start-b.start):[];
+ v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button>${adm?`<span class="tadm"><button class="lnk" data-go2="time-report">Report</button><button class="lnk" id="tProjs">Projects</button></span>`:''}</div>
+ ${status}
+ ${adm?`<div class="sec"><h2>On the clock now</h2><small class="tmut">${onNow.length}</small></div>${onNow.length?`<div class="tlist">${onNow.map(e=>entryRow(e,true)).join('')}</div>`:'<p class="tip">Nobody is on the clock right now.</p>'}`:''}
+ <div class="sec"><h2>My hours</h2><small class="tmut">This week ${durTxt(wkH)}</small></div>
+ ${days.length?days.map(d=>{const l=mine.filter(e=>ymd(e.start)===d);return`<div class="tday"><span>${esc(dayName(d))}</span><span>${durTxt(l.reduce((s,e)=>s+worked(e),0))}</span></div><div class="tlist">${l.map(e=>entryRow(e,false)).join('')}</div>`}).join(''):'<p class="tip">No hours in the last 3 weeks.</p>'}
+ <p class="tip">If you forget to stop, the clock stops by itself at ${AUTO_HOUR>12?AUTO_HOUR-12+' PM':AUTO_HOUR+' AM'} and is marked for the admin to fix.</p>`;
+ const q=s=>v.querySelector(s);
+ if(q('#tName'))q('#tName').onclick=()=>nameSheet(false);
+ if(q('#tNewP'))q('#tNewP').onclick=()=>tprojSheet(null);
+ if(q('#tProjs'))q('#tProjs').onclick=tprojList;
+ if(q('#tStart'))q('#tStart').onclick=clockIn;
+ if(q('#tStop'))q('#tStop').onclick=()=>clockOutSheet(op);
+ v.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>entrySheet(allEntries.find(x=>x.id===b.dataset.te)));
+}
+async function clockIn(){
+ if(!me){nameSheet(false);return}if(myOpen()){toast('You are already on the clock');return}
+ const pid=$('#tProj')&&$('#tProj').value,p=tprojects.find(x=>x.id===pid);if(!p){toast('Choose a project first');return}
+ const b=$('#tStart');b.disabled=true;b.textContent='Getting location…';
+ const loc=await getLoc();b.textContent='Starting…';
+ const id=uid(),now=Date.now();
+ try{await put('tentries',id,{person:me,personKey:pkey(me),device:deviceId,project:p.id,projectName:p.name,start:now,end:null,breakMin:0,startLoc:loc,endLoc:null,auto:false,note:'',createdAt:now,updatedAt:now});ls.set('am-tproj',p.id);toast(loc?'Started — location saved':'Started — location wasn’t available')}
+ catch(e){b.disabled=false;b.textContent='Start work';toast(e&&e.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t start — check the connection and try again')}
+}
+function clockOutSheet(op){
+ if(!op)return;const h=(Date.now()-op.start)/36e5,def=h>5?30:0;
+ sheet(`<div class="shh"><h3>Stop work</h3><button class="x" data-close>Cancel</button></div><p class="tip" style="margin-top:0"><b>${esc(eProj(op))}</b> · started ${tclock(op.start)} · ${durTxt(h)} so far</p>
+ <label>Break / lunch today</label><div class="tbr">${[0,15,30,45,60].map(m=>`<button data-bm="${m}"${m===def?' class="on"':''}>${m?m+' min':'None'}</button>`).join('')}</div>
+ <label>Note (optional)<textarea id="tNote" maxlength="300" placeholder="Anything the office should know"></textarea></label>
+ <div class="srow"><button class="btn big tstop" id="tStopOk">Stop now</button></div>`,r=>{
+  let bm=def;r.querySelectorAll('[data-bm]').forEach(x=>x.onclick=()=>{bm=+x.dataset.bm;r.querySelectorAll('[data-bm]').forEach(y=>y.classList.toggle('on',y===x))});
+  r.querySelector('#tStopOk').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;b.textContent='Getting location…';
+   const loc=await getLoc(),now=Date.now();b.textContent='Saving…';
+   try{await upd('tentries',op.id,{end:now,breakMin:bm,endLoc:loc,note:r.querySelector('#tNote').value.trim().slice(0,300),updatedAt:now});closeSheet();toast('Stopped — '+durTxt(Math.max(0,(now-op.start)/36e5-bm/60)))}
+   catch(e){b.disabled=false;b.textContent='Stop now';toast('Couldn’t save — check the connection and try again')}};
+ });
+}
+function tprojSheet(p){
+ sheet(`<div class="shh"><h3>${p?'Rename project':'New project'}</h3><button class="x" data-close>Cancel</button></div><label>Project name<input type="text" id="tpn" maxlength="80" placeholder="e.g. NexxMD Clinic"></label><div class="srow"><button class="btn pri" id="tpok">${p?'Save':'Create project'}</button></div>`,r=>{
+  const i=r.querySelector('#tpn');i.value=p?p.name||'':'';setTimeout(()=>i.focus(),60);
+  const go=async()=>{const name=i.value.trim().slice(0,80);if(!name){i.focus();return}
+   if(tprojects.some(x=>x.id!==(p&&p.id)&&pkey(x.name)===pkey(name))){toast('A project with that name already exists');return}
+   try{if(p){await upd('tprojects',p.id,{name,updatedAt:Date.now()});toast('Project renamed')}
+    else{const id=uid(),now=Date.now();await put('tprojects',id,{name,createdAt:now,createdBy:me,updatedAt:now});ls.set('am-tproj',id)}
+    closeSheet();renderGallery()}
+   catch(err){toast(err&&err.code==='permission-denied'?'Not allowed — the admin needs to update the rules':'Couldn’t save — try again')}};
+  r.querySelector('#tpok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
+ });
+}
+function tprojList(){
+ sheet(`<div class="shh"><h3>Time Clock projects</h3><button class="x" data-close>Close</button></div><div class="srow" style="margin-top:0"><button class="btn pri" id="tplNew">${IC.fplus} New project</button></div>
+ <div class="tpl">${tprojects.map(p=>`<div class="tpr"><b>${esc(p.name)}</b><button class="lnk" data-tpr="${esc(p.id)}">Rename</button><button class="lnk warn" data-tpd="${esc(p.id)}">Delete</button></div>`).join('')||'<p class="tip">No projects yet.</p>'}</div>
+ <p class="tip">Deleting a project keeps its hours in the reports, under its old name.</p>`,r=>{
+  r.querySelector('#tplNew').onclick=()=>tprojSheet(null);
+  r.querySelectorAll('[data-tpr]').forEach(b=>b.onclick=()=>tprojSheet(tprojects.find(x=>x.id===b.dataset.tpr)));
+  r.querySelectorAll('[data-tpd]').forEach(b=>b.onclick=async()=>{if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again';return}
+   try{await del('tprojects',b.dataset.tpd);tprojList()}catch(e){toast('Couldn’t delete — only the admin can delete projects')}});
+ });
+}
+const dtl=t=>{if(!t)return'';const d=new Date(+t);return ymd(t)+'T'+hm(t)};
+const pdtl=s=>{if(!s)return null;const t=new Date(s).getTime();return isFinite(t)?t:null};
+function entrySheet(e){
+ const isNew=!e,persons=[...new Set(allEntries.map(x=>x.person).filter(Boolean))].sort();
+ e=e||{person:'',project:tprojects[0]?tprojects[0].id:'',start:null,end:null,breakMin:0,note:''};
+ sheet(`<div class="shh"><h3>${isNew?'Add hours':'Edit hours'}</h3><button class="x" data-close>Cancel</button></div>
+ <label>Person<input type="text" id="ePer" maxlength="40" list="ePerL"><datalist id="ePerL">${persons.map(p=>`<option value="${esc(p)}">`).join('')}</datalist></label>
+ <label>Project${tprojSelect('ePrj',e.project)}</label>
+ <label>Start<input type="datetime-local" id="eSt"></label>
+ <label>End<input type="datetime-local" id="eEn"></label>
+ <label>Break (minutes)<input type="number" id="eBr" min="0" max="600" step="5" inputmode="numeric"></label>
+ <label>Note<textarea id="eNo" maxlength="300"></textarea></label>
+ ${!isNew&&(e.startLoc||e.endLoc)?`<p class="tip">Location: ${e.startLoc?`<a href="${mapLink(e.startLoc)}" target="_blank" rel="noopener">start</a> (±${e.startLoc.acc} m)`:'start not saved'} · ${e.endLoc?`<a href="${mapLink(e.endLoc)}" target="_blank" rel="noopener">stop</a> (±${e.endLoc.acc} m)`:'stop not saved'}</p>`:''}
+ ${!isNew&&e.auto?'<p class="tip">⚠ This one was closed automatically — the person didn’t tap Stop. Set the real end time.</p>':''}
+ <div class="srow"><button class="btn pri" id="eOk">Save</button></div>${isNew?'':'<div class="srow"><button class="btn warn" id="eDel">Delete these hours</button></div>'}`,r=>{
+  const q=s=>r.querySelector(s);q('#ePer').value=e.person||'';q('#eSt').value=dtl(e.start);q('#eEn').value=dtl(e.end||(e.id&&!isOpen(e)?autoEnd(e):0));q('#eBr').value=+e.breakMin||0;q('#eNo').value=e.note||'';
+  if(!isNew&&e.project&&!tprojects.some(p=>p.id===e.project)){const o=document.createElement('option');o.value=e.project;o.textContent=e.projectName||'(deleted project)';o.selected=true;q('#ePrj').prepend(o)}
+  q('#eOk').onclick=async()=>{
+   const person=q('#ePer').value.trim().slice(0,40),start=pdtl(q('#eSt').value),end=pdtl(q('#eEn').value),br=Math.max(0,Math.min(600,Math.round(+q('#eBr').value||0))),pid=q('#ePrj').value;
+   if(!person){toast('Enter the person’s name');return}if(!start){toast('Enter the start time');return}
+   if(end&&end<=start){toast('The end must be after the start');return}
+   if(end&&(end-start)/6e4<br){toast('The break is longer than the shift');return}
+   const now=Date.now(),o={person,personKey:pkey(person),project:pid,projectName:tpName(pid)||e.projectName||'',start,end:end||null,breakMin:br,note:q('#eNo').value.trim().slice(0,300),updatedAt:now,editedBy:me,editedAt:now};
+   if(end&&e.auto&&end!==e.end)o.auto=false;
+   try{if(isNew)await put('tentries',uid(),{...o,device:'',startLoc:null,endLoc:null,auto:false,createdAt:now});else await upd('tentries',e.id,o);closeSheet();toast('Saved');if(tView==='report')loadTimeReport()}
+   catch(err){toast('Couldn’t save — try again')}};
+  const d=q('#eDel');if(d)d.onclick=async()=>{if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='Tap again to delete';return}
+   try{await del('tentries',e.id);closeSheet();toast('Deleted');if(tView==='report')loadTimeReport()}catch(err){toast('Couldn’t delete — try again')}};
+ });
+}
+/* report (admin) */
+function repDefaults(){const ws=weekStart();return{from:ymd(ws),to:todayStr(),person:'',project:'',group:'person',rows:null,loading:false}}
+const dayStart=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime()};
+async function loadTimeReport(){
+ if(!tRep)tRep=repDefaults();const f=dayStart(tRep.from),t=dayStart(tRep.to)+864e5;
+ if(f>=Date.now()-ADMIN_DAYS*864e5+3600e3){tRep.rows=null;renderTimeReport();return}
+ tRep.loading=true;renderTimeReport();
+ try{const s=await FS.getDocs(FS.query(FS.collection(fdb,COL.tentries),FS.where('start','>=',f),FS.where('start','<',t)));tRep.rows=s.docs.map(x=>({...x.data(),id:x.id}));}
+ catch(e){tRep.rows=[];toast('Couldn’t load that date range')}
+ tRep.loading=false;renderTimeReport();
+}
+function repRows(){const f=dayStart(tRep.from),t=dayStart(tRep.to)+864e5,src=tRep.rows||allEntries;
+ return src.filter(e=>+e.start>=f&&+e.start<t&&(!tRep.person||pkey(e.person)===tRep.person)&&(!tRep.project||(e.project===tRep.project)))
+  .sort((a,b)=>a.start-b.start)}
+function groupRows(rows,by){const m=new Map();rows.forEach(e=>{const k=by==='person'?(e.person||'?'):by==='project'?eProj(e):ymd(e.start);const g=m.get(k)||{k,h:0,n:0,days:new Set(),flag:0};g.h+=worked(e);g.n++;g.days.add(ymd(e.start)+'|'+pkey(e.person));if(e.auto||isOpen(e))g.flag++;m.set(k,g)});
+ return[...m.values()].sort((a,b)=>by==='day'?a.k.localeCompare(b.k):b.h-a.h)}
+function renderTimeReport(){
+ if(!tRep)tRep=repDefaults();const v=$('#view'),rows=repRows(),tot=rows.reduce((s,e)=>s+worked(e),0),g=groupRows(rows,tRep.group);
+ const src=(tRep.rows||allEntries),persons=[...new Map(src.map(e=>[pkey(e.person),e.person])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+ const projs=[...new Map(src.map(e=>[e.project,eProj(e)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+ const flagged=rows.filter(e=>e.auto&&!e.editedAt).length;
+ v.innerHTML=`<div class="fhd"><button class="back" data-go2="time">${IC.back}Time Clock</button></div>
+ <div class="trf"><label>From<input type="date" id="rF" value="${esc(tRep.from)}"></label><label>To<input type="date" id="rT" value="${esc(tRep.to)}"></label>
+ <label>Person<select id="rP"><option value="">Everyone</option>${persons.map(([k,n])=>`<option value="${esc(k)}"${k===tRep.person?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
+ <label>Project<select id="rJ"><option value="">All projects</option>${projs.map(([k,n])=>`<option value="${esc(k)}"${k===tRep.project?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+ <div class="trq"><button data-rq="week">This week</button><button data-rq="lweek">Last week</button><button data-rq="month">This month</button><button data-rq="lmonth">Last month</button></div>
+ ${tRep.loading?'<p class="note">Loading…</p>':`
+ <div class="ttot"><span><b>${durTxt(tot)}</b><small>${hrs(tot)} hours · ${ents(rows.length)}</small></span><button class="btn pri" id="rX" ${rows.length?'':'disabled'}>Download Excel</button></div>
+ ${flagged?`<p class="twarn">⚠ ${ents(flagged)} closed automatically — tap ${flagged===1?'it':'them'} below to set the real end time.</p>`:''}
+ <div class="seg tseg">${[['person','By person'],['project','By project'],['day','By day']].map(([k,l])=>`<button data-rg="${k}"${tRep.group===k?' class="on"':''}>${l}</button>`).join('')}</div>
+ <div class="tsum">${g.map(x=>`<div class="tsr"><span>${esc(tRep.group==='day'?dayName(x.k):x.k)}${x.flag?' <i class="tf au">'+x.flag+' to check</i>':''}</span><small>${tRep.group==='day'?ents(x.n):plural(new Set([...x.days].map(d=>d.split('|')[0])).size,'day')}</small><b>${durTxt(x.h)}</b></div>`).join('')||'<p class="tip">No hours in this range.</p>'}</div>
+ <div class="sec"><h2>Entries</h2><button class="lnk" id="rAdd">${IC.fplus}Add hours</button></div>
+ <div class="tlist">${rows.slice().reverse().map(e=>entryRow(e,true)).join('')}</div>`}`;
+ const q=s=>v.querySelector(s);
+ const chg=()=>{tRep.from=q('#rF').value||tRep.from;tRep.to=q('#rT').value||tRep.to;if(tRep.to<tRep.from)tRep.to=tRep.from;tRep.person=q('#rP').value;tRep.project=q('#rJ').value;loadTimeReport()};
+ ['#rF','#rT'].forEach(s=>q(s).onchange=chg);['#rP','#rJ'].forEach(s=>q(s).onchange=()=>{tRep.person=q('#rP').value;tRep.project=q('#rJ').value;renderTimeReport()});
+ v.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const n=new Date(),k=b.dataset.rq;let f,t;
+  if(k==='week'){f=weekStart();t=Date.now()}else if(k==='lweek'){f=weekStart()-7*864e5;t=weekStart()-864e5}else if(k==='month'){f=new Date(n.getFullYear(),n.getMonth(),1).getTime();t=Date.now()}else{f=new Date(n.getFullYear(),n.getMonth()-1,1).getTime();t=new Date(n.getFullYear(),n.getMonth(),0).getTime()}
+  tRep.from=ymd(f);tRep.to=ymd(t);loadTimeReport()});
+ v.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{tRep.group=b.dataset.rg;renderTimeReport()});
+ v.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>entrySheet(rows.find(x=>x.id===b.dataset.te)));
+ if(q('#rAdd'))q('#rAdd').onclick=()=>entrySheet(null);
+ if(q('#rX'))q('#rX').onclick=()=>exportTimeXlsx(rows);
+}
+let xlsxP=null;
+const loadXlsx=()=>xlsxP||(xlsxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxP=null;rej(new Error('xlsx'))};document.head.appendChild(s)}));
+async function exportTimeXlsx(rows){
+ const b=$('#rX');if(b){b.disabled=true;b.textContent='Preparing…'}
+ try{
+  const X=await loadXlsx(),wb=X.utils.book_new(),pn=tRep.person?(rows[0]&&rows[0].person)||tRep.person:'Everyone',jn=tRep.project?eProj(rows[0]||{project:tRep.project}):'All projects';
+  const st=e=>isOpen(e)?'On the clock':e.auto&&!e.editedAt?'Auto-closed — check':e.editedAt?'Edited by '+(e.editedBy||'admin'):'';
+  const ent=[['Date','Day','Person','Project','Start','End','Break (min)','Hours','Status','Note','Start location','Stop location']].concat(rows.map(e=>[ymd(e.start),new Date(+e.start).toLocaleDateString('en-CA',{weekday:'short'}),e.person||'',eProj(e),hm(e.start),isOpen(e)?'':hm(endOf(e)),+e.breakMin||0,+hrs(worked(e)),st(e),e.note||'',mapLink(e.startLoc),mapLink(e.endLoc)]));
+  const sum=[['Arcwood Millwork — Time report'],['From',tRep.from,'To',tRep.to],['Person',pn,'Project',jn],[],['By person','Days','Entries','Hours']];
+  groupRows(rows,'person').forEach(x=>sum.push([x.k,new Set([...x.days].map(d=>d.split('|')[0])).size,x.n,+hrs(x.h)]));
+  const tot=rows.reduce((s,e)=>s+worked(e),0);sum.push(['Total','',rows.length,+hrs(tot)],[],['By project','Days','Entries','Hours']);
+  groupRows(rows,'project').forEach(x=>sum.push([x.k,new Set([...x.days].map(d=>d.split('|')[0])).size,x.n,+hrs(x.h)]));
+  sum.push(['Total','',rows.length,+hrs(tot)]);
+  const pp=new Map();rows.forEach(e=>{const k=(e.person||'?')+'\u0000'+eProj(e);pp.set(k,(pp.get(k)||0)+worked(e))});
+  const ppr=[['Person','Project','Hours']].concat([...pp.entries()].sort().map(([k,h])=>{const[a,c]=k.split('\u0000');return[a,c,+hrs(h)]}));
+  const days=[...new Set(rows.map(e=>ymd(e.start)))].sort(),people=[...new Set(rows.map(e=>e.person||'?'))].sort();
+  const grid=[['Person'].concat(days,['Total'])].concat(people.map(p=>{const l=rows.filter(e=>(e.person||'?')===p);return[p].concat(days.map(d=>{const h=l.filter(e=>ymd(e.start)===d).reduce((s,e)=>s+worked(e),0);return h?+hrs(h):''}),[+hrs(l.reduce((s,e)=>s+worked(e),0))])}));
+  const add=(aoa,name,w)=>{const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=w.map(x=>({wch:x}));X.utils.book_append_sheet(wb,ws,name)};
+  add(sum,'Summary',[28,10,10,10]);add(grid,'By day',[22].concat(days.map(()=>11),[9]));add(ppr,'Person x Project',[22,28,9]);add(ent,'Entries',[11,6,18,26,7,7,10,7,20,30,34,34]);
+  const name=`Arcwood-Time-${tRep.from}_to_${tRep.to}.xlsx`,blob=new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const file=new File([blob],name,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iP(hone|ad|od)/.test(navigator.userAgent)){try{await navigator.share({files:[file],title:name})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+ }catch(e){toast('Couldn’t make the Excel file — try again')}
+ if(b){b.disabled=false;b.textContent='Download Excel'}
+}
+
 /* report page */
 let repOpen=null,repPending=null,repMedia=[],repDirty=false,repRec=null;
 const mediaCache=new Map();
@@ -994,7 +1238,8 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
  if(h.startsWith('report-')){closeEd();openReport(h.slice(7));return}
  pendingOpen=null;closeEd();closeReport(true);
  const prev=section+'|'+curFolder+'|'+curRF;
- if(h==='folders'||h.startsWith('folder-')){section='measure';curFolder=h.startsWith('folder-')?h.slice(7):null}
+ if(h==='time'||h==='time-report'){section='time';tView=h==='time-report'?'report':'main'}
+ else if(h==='folders'||h.startsWith('folder-')){section='measure';curFolder=h.startsWith('folder-')?h.slice(7):null}
  else if(h==='reports'||h.startsWith('rfolder-')){section='reports';curRF=h.startsWith('rfolder-')?h.slice(8):null}
  else section='home';
  if(prev!==section+'|'+curFolder+'|'+curRF){fQ='';$('#q').value='';scrollTo(0,0)}
