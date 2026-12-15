@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Arcwood Measure</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#185095">
 <meta name="apple-mobile-web-app-title" content="Arcwood Measure">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -668,17 +668,19 @@ async function removeReport(r){for(const m of rMedia(r))await del('rmedia',m.id)
 
 /* ---------- AI: dictation, voice-note text, translation ---------- */
 let aiMod=null,acReady=Promise.resolve();
-async function ai(){if(aiMod)return aiMod;await acReady;const M=await import(FBU+'firebase-ai.js');aiMod={M,a:M.getAI(fbApp,{backend:new M.GoogleAIBackend()})};return aiMod}
+const withTO=(p,ms,code)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>{const e=new Error(code);e.code=code;rej(e)},ms))]);
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function ai(){if(aiMod)return aiMod;await withTO(acReady,8000,'ac-timeout').catch(()=>{});const M=await import(FBU+'firebase-ai.js');aiMod={M,a:M.getAI(fbApp,{backend:new M.GoogleAIBackend()})};return aiMod}
 const AI_MODELS=['gemini-flash-latest','gemini-2.5-flash','gemini-2.0-flash'];
 async function gen(parts){
  const{M,a}=await ai();let last;
  for(const model of AI_MODELS){
-  try{const r=await M.getGenerativeModel(a,{model}).generateContent(parts);const t=r.response.text();if(t&&t.trim())return t.trim();last=new Error('empty')}
-  catch(e){last=e;if(e&&e.code==='api-not-enabled')throw e;if(!/not found|404|not supported|is not available|unsupported/i.test(String(e&&e.message||'')))throw e}
+  try{const r=await withTO(M.getGenerativeModel(a,{model}).generateContent(parts),60000,'ai-timeout');const t=r.response.text();if(t&&t.trim())return t.trim();last=new Error('empty')}
+  catch(e){last=e;if(e&&(e.code==='api-not-enabled'||e.code==='ai-timeout'))throw e;if(!/not found|404|not supported|is not available|unsupported/i.test(String(e&&e.message||'')))throw e}
  }
  throw last||new Error('no model');
 }
-const aiErr=e=>{const m=String(e&&e.message||'');return e&&e.code==='api-not-enabled'||/SERVICE_DISABLED|has not been used|is disabled/i.test(m)?'AI isn’t switched on yet — the admin needs to turn on AI Logic in Firebase.':/429|quota|RESOURCE_EXHAUSTED|rate/i.test(m)?'Too many requests right now — try again in a minute.':/fetch|network|Failed to fetch/i.test(m)?'No internet connection.':'Couldn’t do that right now — try again.'};
+const aiErr=e=>{const m=String(e&&e.message||'');return e&&e.code==='ai-timeout'?'No answer from the AI — check the connection and try again.':/app.?check|attestation|401|403|PERMISSION_DENIED/i.test(m)?'This phone couldn’t be verified (App Check) — try again, or tell the admin.':e&&e.code==='api-not-enabled'||/SERVICE_DISABLED|has not been used|is disabled/i.test(m)?'AI isn’t switched on yet — the admin needs to turn on AI Logic in Firebase.':/429|quota|RESOURCE_EXHAUSTED|rate/i.test(m)?'Too many requests right now — try again in a minute.':/fetch|network|Failed to fetch/i.test(m)?'No internet connection.':'Couldn’t do that right now — try again.'};
 const isFa=s=>{const fa=(String(s).match(/[؀-ۿ]/g)||[]).length,la=(String(s).match(/[A-Za-z]/g)||[]).length;return fa>la};
 const hashS=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)};
 async function toWav16k(dataURL){
@@ -691,11 +693,15 @@ async function toWav16k(dataURL){
  for(let i=0;i<ch.length;i++){const x=Math.max(-1,Math.min(1,ch[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
  const u8=new Uint8Array(b);let bin='';for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(bin);
 }
+async function audioPart(d){
+ try{return{inlineData:{mimeType:'audio/wav',data:await withTO(toWav16k(d),15000,'wav-timeout')}}}
+ catch(e){const mm=/^data:([^;,]+)/.exec(d),mt=mm?mm[1]:'audio/mp4';return{inlineData:{mimeType:/mp4|m4a|aac/.test(mt)?'audio/mp4':mt.split(';')[0],data:d.slice(d.indexOf(',')+1)}}}
+}
 async function transcribe(m,btn){
  btn.disabled=true;btn.textContent='Working…';
  try{
   const d=m.data||await loadMedia(m.id);if(!d)throw new Error('no audio');
-  const txt=await gen([{text:'This is a voice note from a millwork installer about their day on site. It may be in Persian (Farsi) or English, or a mix. Write down exactly what is said, in the language spoken. Return only the words, with no notes or headings.'},{inlineData:{mimeType:'audio/wav',data:await toWav16k(d)}}]);
+  const txt=await gen([{text:'This is a voice note from a millwork installer about their day on site. It may be in Persian (Farsi) or English, or a mix. Write down exactly what is said, in the language spoken. Return only the words, with no notes or headings.'},await audioPart(d)]);
   m.tx=txt.slice(0,4000);
   if(repOpen&&repOpen!=='new'&&!m.isNew){const r=reports.find(x=>x.id===repOpen);if(r){const media=rMedia(r).map(x=>x.id===m.id?{...x,tx:m.tx}:x);await upd('reports',r.id,{media})}}
   drawMedia(!!$('#rText'));
@@ -726,14 +732,14 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let dict=null,dictLang=ls.get('am-dlang','en-US')==='fa-IR'?'fa-IR':'en-US';
 function toggleDict(){
  const btn=$('#dMic'),ta=$('#rText');if(!btn||!ta)return;
- if(dict){dict.stop();return}
+ if(dict){const d0=dict;try{d0.stop()}catch(e){}setTimeout(()=>{if(dict===d0){try{d0.abort()}catch(e){}if(d0.onend)d0.onend()}},1500);return}
  if(!SR){toast('This browser can’t dictate — use the microphone on your keyboard');return}
  const r=new SR(),base=ta.value;let fin='';
- r.lang=dictLang;r.continuous=true;r.interimResults=true;
+ r.lang=dictLang;r.continuous=!IOS;r.interimResults=!IOS;let ended=false,wd=setTimeout(()=>{if(!ended)try{r.stop()}catch(e){}},IOS?20000:120000);
  const join=x=>(base+(base&&!/\s$/.test(base)?' ':'')+x);
  r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t}ta.value=join(fin+tmp);repDirty=true;setTrButton()};
- r.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'Allow the microphone to dictate':e.error==='language-not-supported'?'This phone can’t dictate in that language — use the keyboard microphone':e.error==='no-speech'?'Didn’t hear anything':'Dictation stopped')};
- r.onend=()=>{dict=null;btn.classList.remove('rec');btn.querySelector('span').textContent='Dictate';ta.value=join(fin).replace(/\s+$/,'');setTrButton()};
+ r.onerror=e=>{toast(IOS&&(e.error==='not-allowed'||e.error==='service-not-allowed')?'Dictation isn’t allowed here — tap the 🎤 on the keyboard instead':e.error==='not-allowed'||e.error==='service-not-allowed'?'Allow the microphone to dictate':e.error==='language-not-supported'?'This phone can’t dictate in that language — use the keyboard microphone':e.error==='no-speech'?'Didn’t hear anything':'Dictation stopped')};
+ r.onend=()=>{if(ended)return;ended=true;clearTimeout(wd);dict=null;btn.classList.remove('rec');btn.querySelector('span').textContent='Dictate';ta.value=join(fin).replace(/\s+$/,'');setTrButton()};
  dict=r;btn.classList.add('rec');btn.querySelector('span').textContent='Stop';
  try{r.start()}catch(e){dict=null;btn.classList.remove('rec');btn.querySelector('span').textContent='Dictate';toast('Dictation couldn’t start')}
 }
