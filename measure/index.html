@@ -160,7 +160,8 @@ svg{display:block}
 .rp-t.num td:not(:first-child),.rp-t.num th:not(:first-child){text-align:right}.rp-t.dg{font-size:10.5px}.rp-t.dg td,.rp-t.dg th{padding:4px 5px}.rp-t.dg td:first-child{white-space:nowrap}.rp-t.ent td:first-child{white-space:nowrap}
 .rp-t.ent td:nth-child(7),.rp-t.ent th:nth-child(7){text-align:right;font-weight:700}.rp-t td small{display:block;color:#6b7686;font-style:italic}
 .rp-t tr:last-child td{border-bottom:0}.rp-w{color:#b25d00;font-weight:600}.rp-empty{color:#6b7686;font-size:14px}
-#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb.on{display:flex}
+.pvs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 6px}.pvs img{flex:none;width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--key)}#lb img{max-width:100%;max-height:100%;object-fit:contain}
 #login{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #login[hidden]{display:none}
 .lbox{width:min(380px,100%);background:var(--card);border-radius:18px;padding:28px 22px;border-top:5px solid var(--green);box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center}
@@ -219,7 +220,7 @@ svg{display:block}
 </main>
 <button id="fab"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
 <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
-<input type="file" id="fLib" accept="image/*" hidden>
+<input type="file" id="fLib" accept="image/*" multiple hidden>
 
 <style>
 #ed{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:#0a0f16;color:#eef3f9;user-select:none;-webkit-user-select:none}
@@ -1361,8 +1362,26 @@ async function processImage(file,thS=420,thQ=.7){
  finally{URL.revokeObjectURL(url)}
 }
 const defTitle=()=>'Photo '+new Date().toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+async function onFiles(files){
+ closeSheet();const list=[...files].slice(0,20);if(files.length>20)toast('Only the first 20 photos were picked');else toast('Preparing '+list.length+' photos…');
+ const imgs=[];for(const f of list){try{imgs.push(await processImage(f))}catch(err){}}
+ if(!imgs.length){toast('Those files couldn’t be opened as photos');return}
+ const pre=curFolder&&curFolder!=='unfiled'?curFolder:'',base='Photo '+new Date().toLocaleDateString([],{month:'short',day:'numeric'});
+ sheet(`<div class="shh"><h3>${imgs.length} new photos</h3><button class="x" data-close>Cancel</button></div><div class="pvs">${imgs.map(i=>`<img alt="" src="${i.thumb||i.url}">`).join('')}</div><label>Title<input type="text" id="nt" maxlength="70"></label><p class="tip" style="margin:2px 0 0">They’ll be numbered: “${esc(base)} 1”, “${esc(base)} 2”…</p><label>Project${folderSelect('nf',pre)}</label><div class="srow"><button class="btn pri" id="nok">Save ${imgs.length} photos</button></div>`,r=>{
+  r.querySelector('#nt').value=base;wireFolderSelect(r,'nf');
+  r.querySelector('#nt').oninput=()=>{r.querySelector('.tip').textContent=`They’ll be numbered: “${r.querySelector('#nt').value.trim()||base} 1”, “${r.querySelector('#nt').value.trim()||base} 2”…`};
+  r.querySelector('#nok').onclick=async ev=>{
+   const b=ev.currentTarget;b.disabled=true;let fid,done=0;
+   try{fid=await readFolderSelect(r,'nf');const t=r.querySelector('#nt').value.trim()||base;
+    for(let k=0;k<imgs.length;k++){if(imgs[k].saved){done++;continue}b.textContent=`Uploading ${k+1} of ${imgs.length}…`;await createPhoto(imgs[k],t+' '+(k+1),fid);imgs[k].saved=1;done++}
+    onSheetClose=null;closeSheet();toast(imgs.length+' photos saved');location.hash=fid?'folder-'+fid:'folders'}
+   catch(err){b.disabled=false;b.textContent=done?`Try again (${done} of ${imgs.length} saved)`:'Try again';toast(err&&(err.code==='noname'||err.code==='nofolder')?folderErr(err):err&&err.code==='resource-exhausted'?'Storage is full — delete old photos first':'Upload failed — check the connection and try again')}
+  };
+ });
+}
 async function onFile(e){
- const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+ const fl=e.target.files;if(fl&&fl.length>1){const a=[...fl];e.target.value='';onFiles(a);return}
+ const file=fl&&fl[0];e.target.value='';if(!file)return;
  closeSheet();toast('Preparing photo…');
  let img;try{img=await processImage(file)}catch(err){toast('That file couldn’t be opened as a photo');return}
  const pv=img.url,pre=curFolder&&curFolder!=='unfiled'?curFolder:'';
