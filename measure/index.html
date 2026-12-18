@@ -403,7 +403,7 @@ let deviceId=ls.get('am-device','');if(!deviceId){deviceId=uid()+uid();ls.set('a
 const isAdmin=()=>!!(fauth&&fauth.currentUser&&fauth.currentUser.email===ADMIN_EMAIL);
 const canDel=p=>!!p&&(isAdmin()||(!!p.createdDevice&&p.createdDevice===deviceId));
 let section='home',reports=[],rfolders=[],curRF=null,repDenied=false,gotR=false;
-let photos=[],folders=[],pendingOpen=null,curFolder=null,fQ='',gotP=false,gotF=false;
+let curVisit=null,photos=[],folders=[],pendingOpen=null,curFolder=null,fQ='',gotP=false,gotF=false;
 let onSheetClose=null;
 let cur=null,meta=null,items=[],draft=null,sel=null,tool='sel',locked=false;
 let color=COLORS.includes(ls.get('am-color'))?ls.get('am-color'):COLORS[0],size=+ls.get('am-size',1)||1;
@@ -567,10 +567,26 @@ function renderGallery(){
  if(curFolder!==null){
   const id=curFolder==='unfiled'?'':curFolder;
   if(id&&!folders.some(x=>x.id===id)){if(gotF||mode==='local'){location.hash='folders'}return}
-  const list=(groups.get(id)||[]).filter(p=>!q||matches(p,q));
+  const all=groups.get(id)||[],vk=p=>ymd(p.createdAt||p.updatedAt)+'|'+whoKey(p);
+  if(curVisit&&!q){
+   const vl=all.filter(p=>vk(p)===curVisit),p0=vl[0];
+   if(!vl.length){location.hash='folder-'+curFolder;return}
+   v.innerHTML=`<div class="fhd"><button class="back" data-vback="1">${IC.back}${esc(id?folderName(id):'Unfiled')}</button></div>
+   <div class="ftl">${IC.folder}<h2>${esc(fmtDs(curVisit.split('|')[0]))} · ${esc(p0.createdBy||'Unknown')}<small>${plural(vl.length,'photo')}</small></h2></div>
+   <div class="grid">${vl.map(p=>card(p,false)).join('')}</div>`;
+  }else if(!q&&all.length){
+   const vm=new Map();all.forEach(p=>{const k=vk(p);if(!vm.has(k))vm.set(k,[]);vm.get(k).push(p)});
+   const vs=[...vm.entries()].sort((a,b)=>b[0].split('|')[0].localeCompare(a[0].split('|')[0])||Math.max(...b[1].map(p=>+p.createdAt||0))-Math.max(...a[1].map(p=>+p.createdAt||0)));
+   v.innerHTML=`<div class="fhd"><button class="back" data-go="home">${IC.back}All projects</button></div>
+   <div class="ftl">${IC.folder}<h2>${esc(id?folderName(id):'Unfiled')}<small>${plural(all.length,'photo')} · ${plural(vs.length,'visit')}</small></h2>${id?`<button class="ib2" id="fMenu" aria-label="Project options">${IC.more}</button>`:''}</div>
+   <div class="grid">${vs.map(([k,l])=>{const th=l.slice(0,4);return`<button class="fcard vcard" data-v="${esc(k)}"><div class="mos m${th.length}">${th.map(p=>{const w=+p.w||1000,h=+p.h||1000;return`<svg viewBox="0 0 ${f(w)} ${f(h)}" preserveAspectRatio="xMidYMid slice"><image href="${esc(src(p))}" width="${f(w)}" height="${f(h)}"/></svg>`}).join('')}</div><span class="ct"><b>${esc(fmtDs(k.split('|')[0]))}</b><small>${esc(l[0].createdBy||'Unknown')} · ${plural(l.length,'photo')}</small></span></button>`}).join('')}</div>
+   ${!id?'<p class="tip">New photos always go into a project. Move these into the right project with the ⋯ button on each photo.</p>':''}`;
+  }else{
+  const list=all.filter(p=>!q||matches(p,q));
   v.innerHTML=`<div class="fhd"><button class="back" data-go="home">${IC.back}All projects</button></div>
-  <div class="ftl">${IC.folder}<h2>${esc(id?folderName(id):'Unfiled')}<small>${plural((groups.get(id)||[]).length,'photo')}</small></h2>${id?`<button class="ib2" id="fMenu" aria-label="Project options">${IC.more}</button>`:''}</div>
+  <div class="ftl">${IC.folder}<h2>${esc(id?folderName(id):'Unfiled')}<small>${plural(all.length,'photo')}</small></h2>${id?`<button class="ib2" id="fMenu" aria-label="Project options">${IC.more}</button>`:''}</div>
   ${list.length?`<div class="grid">${list.map(p=>card(p,false)).join('')}</div>`:q?'<p class="note">No photos in this project match the search.</p>':id?`<div class="note">${IC.cam}<h3>No photos here yet</h3><p>Tap <b>New</b> to add a photo or draw a plan — it will be saved in this project.</p></div>`:'<p class="note">No unfiled photos.</p>'}${!id&&list.length?'<p class="tip">New photos always go into a project. Move these into the right project with the ⋯ button on each photo.</p>':''}`;
+  }
  }else if(q){
   const fl=folders.filter(x=>String(x.name||'').toLowerCase().includes(q)),pl=photos.filter(p=>matches(p,q));
   v.innerHTML=`${fl.length?`<div class="sec"><h2>Projects</h2></div><div class="grid">${fl.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}</div>`:''}
@@ -588,6 +604,8 @@ $('#q').addEventListener('input',e=>{fQ=e.target.value;renderGallery()});
 $('#view').addEventListener('click',e=>{
  const m=e.target.closest('.cm');if(m){photoMenu(byId(m.dataset.m));return}
  const c=e.target.closest('.card');if(c){location.hash='view-'+c.dataset.id;return}
+ const vc=e.target.closest('[data-v]');if(vc){location.hash='folder-'+curFolder+'~'+encodeURIComponent(vc.dataset.v);return}
+ const vb=e.target.closest('[data-vback]');if(vb){location.hash='folder-'+curFolder;return}
  const fc=e.target.closest('.fcard');if(fc){fQ='';$('#q').value='';location.hash='folder-'+fc.dataset.f;return}
  const go=e.target.closest('[data-go]');if(go){location.hash={apphome:'home',rhome:'reports'}[go.dataset.go]||'folders';return}
  if(reportsClick(e))return;
@@ -1435,7 +1453,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));
  pendingOpen=null;closeEd();closeReport(true);
  const prev=section+'|'+curFolder+'|'+curRF;
  if(h==='time'||h==='time-report'){section='time';tView=h==='time-report'?'report':'main'}
- else if(h==='folders'||h.startsWith('folder-')){section='measure';curFolder=h.startsWith('folder-')?h.slice(7):null}
+ else if(h==='folders'||h.startsWith('folder-')){section='measure';const fv=h.startsWith('folder-')?h.slice(7).split('~'):[null];curFolder=fv[0];curVisit=fv[1]?decodeURIComponent(fv[1]):null}
  else if(h==='reports'||h.startsWith('rfolder-')){section='reports';curRF=h.startsWith('rfolder-')?h.slice(8):null}
  else section='home';
  if(prev!==section+'|'+curFolder+'|'+curRF){fQ='';$('#q').value='';scrollTo(0,0)}
