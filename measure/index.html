@@ -547,6 +547,7 @@ function card(p,showFolder){
  const w=+p.w||1000,h=+p.h||1000,n=Array.isArray(p.items)?p.items.length:0,fn=folderName(folderOf(p));
  return`<div class="cw"><button class="card" data-id="${esc(p.id)}"><svg viewBox="0 0 ${f(w)} ${f(h)}" preserveAspectRatio="xMidYMid slice"><image href="${esc(src(p))}" width="${f(w)}" height="${f(h)}"/>${itemsSvg(p.items,w,h)}</svg><span class="ct"><b>${esc(p.title||'Untitled')}</b><small>${showFolder?esc(fn||'Unfiled')+' · ':''}${esc(when(p.updatedAt))}</small><small>${p.createdBy?esc(String(p.createdBy).split(' ')[0])+' · ':''}${n?plural(n,'mark'):''}</small></span>${p.locked?`<i class="lk">${IC.lock}</i>`:''}</button><button class="cm" data-m="${esc(p.id)}" aria-label="Photo options">${IC.more}</button></div>`;
 }
+function pfcard(id,name,list){const last=list.reduce((a,p)=>Math.max(a,+(p.createdAt||p.updatedAt)||0),0);return`<button class="pcard" data-f="${esc(id||'unfiled')}">${IC.folder}<span><b>${esc(name)}</b><small>${plural(list.length,'photo')}${last?' · last: '+esc(when(last)):''}</small></span></button>`}
 function fcard(id,name,list){
  const th=list.slice(0,4);
  const mos=th.length?`<div class="mos m${th.length}">${th.map(p=>{const w=+p.w||1000,h=+p.h||1000;return`<svg viewBox="0 0 ${f(w)} ${f(h)}" preserveAspectRatio="xMidYMid slice"><image href="${esc(src(p))}" width="${f(w)}" height="${f(h)}"/></svg>`}).join('')}</div>`:`<div class="mos empty">${IC.folder}</div>`;
@@ -589,12 +590,12 @@ function renderGallery(){
   }
  }else if(q){
   const fl=folders.filter(x=>String(x.name||'').toLowerCase().includes(q)),pl=photos.filter(p=>matches(p,q));
-  v.innerHTML=`${fl.length?`<div class="sec"><h2>Projects</h2></div><div class="grid">${fl.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}</div>`:''}
+  v.innerHTML=`${fl.length?`<div class="sec"><h2>Projects</h2></div><div class="plist">${fl.map(x=>pfcard(x.id,x.name,groups.get(x.id))).join('')}</div>`:''}
   <div class="sec"><h2>${plural(pl.length,'photo')}</h2></div>${pl.length?`<div class="grid">${pl.map(p=>card(p,true)).join('')}</div>`:'<p class="note">No photos match this search.</p>'}`;
  }else{
   const unf=groups.get('');
   v.innerHTML=`<div class="fhd"><button class="back" data-go="apphome">${IC.back}Home</button></div><div class="sec"><h2>Projects</h2><button class="lnk" id="newF">${IC.fplus}New project</button></div>
-  ${folders.length||unf.length?`<div class="grid">${folders.map(x=>fcard(x.id,x.name,groups.get(x.id))).join('')}${unf.length?fcard('','Unfiled',unf):''}</div>`:`<div class="note">${IC.fplus}<h3>Start with a project</h3><p>Make one project per job — for example the job name — then open it to add photos and plans.</p></div>`}
+  ${folders.length||unf.length?`<div class="plist">${folders.map(x=>pfcard(x.id,x.name,groups.get(x.id))).join('')}${unf.length?pfcard('','Unfiled',unf):''}</div>`:`<div class="note">${IC.fplus}<h3>Start with a project</h3><p>Make one project per job — for example the job name — then open it to add photos and plans.</p></div>`}
   ${photos.length?`<div class="sec"><h2>Recent photos</h2></div><div class="grid">${photos.slice(0,8).map(p=>card(p,true)).join('')}</div>`:''}`;
  }
  $('#fab').hidden=!(curFolder&&curFolder!=='unfiled'&&folders.some(x=>x.id===curFolder));
@@ -606,7 +607,7 @@ $('#view').addEventListener('click',e=>{
  const c=e.target.closest('.card');if(c){location.hash='view-'+c.dataset.id;return}
  const vc=e.target.closest('[data-v]');if(vc){location.hash='folder-'+curFolder+'~'+encodeURIComponent(vc.dataset.v);return}
  const vb=e.target.closest('[data-vback]');if(vb){location.hash='folder-'+curFolder;return}
- const fc=e.target.closest('.fcard');if(fc){fQ='';$('#q').value='';location.hash='folder-'+fc.dataset.f;return}
+ const fc=e.target.closest('.fcard,.pcard[data-f]');if(fc){fQ='';$('#q').value='';location.hash='folder-'+fc.dataset.f;return}
  const go=e.target.closest('[data-go]');if(go){location.hash={apphome:'home',rhome:'reports'}[go.dataset.go]||'folders';return}
  if(reportsClick(e))return;
  if(e.target.closest('#newF')){folderSheet(null);return}
